@@ -1,0 +1,16 @@
+WindLoose - gioco di ruolo d'azione 3D per browser
+
+COME PUBBLICARLO
+È un sito statico già pronto: non c'è niente da compilare o installare.
+Carica TUTTO il contenuto di questa cartella così com'è, tenendo le sottocartelle
+(art, f, fonts, m, t). La pagina da aprire è index.html.
+Va bene qualsiasi servizio per siti statici. I percorsi sono relativi, quindi
+funziona anche dentro una sottocartella.
+
+IMPORTANTE
+- Non basta un doppio clic su index.html: il browser blocca i modelli 3D aperti dal disco.
+  Per provarlo sul computer: "python3 -m http.server" nella cartella, poi http://localhost:8000
+- Non rinominare i file e non ridurre il progetto a un solo file HTML: mancherebbero modelli e immagini.
+- I salvataggi restano nel browser di chi gioca.
+
+Su telefono si gioca meglio con lo schermo in orizzontale.

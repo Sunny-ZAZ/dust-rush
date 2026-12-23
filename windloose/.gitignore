@@ -3,3 +3,4 @@ m
 *.bundle.js
 pub/b
 pub/gioco.js
+*.zip
