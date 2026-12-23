@@ -95,7 +95,7 @@ const up=dt=>{if(!X)return;X.T+=dt;for(const f of X.tieni){f.g.visible=true;f.an
 const inq=()=>{if(!X)return null;if(X.prova)return{...X.prova,foc:0,roll:0};if(!X.s)return null;const r=camera(X.s,cl(X.t/X.dur),X.t);return r||null};
 const fuoco=()=>{if(!X)return null;if(X.prova)return X.prova.b;const s=X.s;if(!s||X.film.mini)return X.q0.L(0,0,0);if(s.cam?.k=='xy'&&typeof s.cam.la!='string'){const p=X.q.L(...s.cam.la);return p}const a=X.A[s.cam?.w||s.cam?.la];return a?a.p:X.q.L(0,0,0)};
 el.addEventListener('click',e=>{if(e.target.dataset.s!=null)return scegli(+e.target.dataset.s);if(e.target.tagName=='BUTTON'){audio.s('clic');if(X?.vivo)salta();return}if(X?.s?.scelta)return;if(X?.vivo&&X.t>.35&&(X.s.say||X.t>.8)&&!X.chiude)avanti()});
-addEventListener('keydown',e=>{if(X?.vivo&&X.s?.scelta&&/^Digit[12]$/.test(e.code))scegli(+e.code[5]-1)});
+addEventListener('keydown',e=>{if(X?.vivo&&X.s?.scelta&&/^Digit[1-3]$/.test(e.code))scegli(+e.code[5]-1)});
 return{gira,up,inq,fuoco,avanti,scegli,vai:q=>mostra(X.shots[X.film.I[q]],X.film.I[q]),salta:()=>X?.vivo&&salta(),conv,get on(){return!!X},get X(){return X}}};
 /** un posto libero e piano vicino a (x,z), con il verso migliore per girare la scena */
 export const luogo=(x,z,r=1.5)=>{let b=null,d=1e9;for(let i=0;i<40;i++){const a=i*2.4,k=Math.sqrt(i)*1.1,px=x+S(a)*k,pz=z+Math.cos(a)*k,h=hAt(px,pz);let c=k*.35;for(let j=0;j<8;j++){const q=j*TAU/8,o=V(px,h+1.3,pz),e=V(px+S(q)*3.2,h+1.4,pz+Math.cos(q)*3.2);c+=(1-rayClear(o,e,.2))*2.5+Math.abs(hAt(px+S(q)*r,pz+Math.cos(q)*r)-h)*3}for(const f of FELCI){const l=Math.hypot(f[0]-px,f[1]-pz);if(l<4.4)c+=(4.4-l)*1.5}if(h<-.6)c+=20;if(c<d){d=c;b=[px,pz]}}return b};
