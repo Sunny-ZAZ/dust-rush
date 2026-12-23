@@ -28,7 +28,7 @@ export const rayClear=(a,b,pad=.25)=>{// frazione libera da a verso b
 const n=Math.ceil(a.distanceTo(b)/.35);for(let i=1;i<=n;i++){const t=i/n,x=lerp(a.x,b.x,t),y=lerp(a.y,b.y,t),z=lerp(a.z,b.z,t);if(y<hAt(x,z)+pad)return(i-1)/n;for(const c of near(x,z))if(!c.off&&!c.cam&&y>c.y0&&y<c.y1&&Math.hypot(x-c.x,z-c.z)<c.r+pad)return(i-1)/n}return 1};
 export async function world(r,s,Q){
 const W={},rn=rng(77),tl=new T.TextureLoader(),sfx=PHONE||Q.low?'_s':'';
-const tex=async(n,srgb)=>{const t=await tl.loadAsync('t/'+n+sfx+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=PHONE?4:8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t};
+const tex=async(n,srgb)=>{const t=await tl.loadAsync('t/'+n+(srgb&&!Q.low?'':sfx)+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=PHONE?6:8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t};
 const [eA,eN,rA,rN,tA,tN,pA,pN]=await Promise.all(['erba','erba_n','roccia','roccia_n','terra','terra_n','pietra','pietra_n'].map((n,i)=>tex(n,i%2==0)));
 // mappa altezze + maschere per la GPU
 const hd=new Float32Array((N+1)*(N+1)*4);for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const k=j*(N+1)+i,x=i*CELL-HALF,z=j*CELL-HALF,h=H[k],n=nAt(x,z),rg=region(x,z),pd=pathD(x,z),v=Math.hypot(x,z),nd=Math.hypot(x-PLACE.nodo[0],z-PLACE.nodo[1]);let g=ss(.66,.82,n.y)*ss(1.2,3.5,pd)*ss(9,13,v)*(Math.hypot(x-PLACE.lago[0],z-PLACE.lago[1])<62?ss(LAKE+.2,LAKE+1.2,h):1)*ss(30,34,nd)*(h>-12?1:0);const cy=ss(84,112,x)*ss(56,28,z)*ss(-215,-185,z);g*=1-cy*.86*(n2(x*.09,z*.09)>.42?1:.6);for(const f of ['faro1','faro2','faro3'])g*=ss(5,7,Math.hypot(x-PLACE[f][0],z-PLACE[f][1]));hd[k*4]=h;hd[k*4+1]=g;hd[k*4+2]=cl(ss(-60,-92,x)*ss(28,4,z)*ss(-205,-175,z));hd[k*4+3]=cy}

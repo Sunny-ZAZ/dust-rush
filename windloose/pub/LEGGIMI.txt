@@ -4,7 +4,7 @@ WindLoose - gioco di ruolo d'azione 3D per browser
 È un sito statico già pronto: non c'è niente da compilare o installare.
 Carica TUTTO il contenuto di questa cartella così com'è, tenendo le sottocartelle
 (art, f, fonts, m, t, v). La pagina da aprire è index.html.
-La cartella "v" contiene le voci: senza, i personaggi restano muti.
+La cartella "v" contiene oltre 1500 voci: caricala tutta, altrimenti i personaggi restano muti.
 Va bene qualsiasi servizio per siti statici, purché in https. I percorsi sono relativi.
 - Non basta un doppio clic su index.html: il browser blocca i modelli 3D aperti dal disco.
   Per provarlo sul computer: "python3 -m http.server" nella cartella, poi http://localhost:8000

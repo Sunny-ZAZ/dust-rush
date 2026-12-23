@@ -1,5 +1,5 @@
 // Il regista: monta le scene di film.js. Durante una scena guida lui attori e macchina da presa;
-// tutto viene caricato e disegnato una volta a schermo nero, così gli stacchi non fanno scatti
+import {pagine,pagina} from './pagine.js';// tutto viene caricato e disegnato una volta a schermo nero, così gli stacchi non fanno scatti
 import {T,V,cl,ss,lerp,damp,TAU,PHONE} from './kit.js';import {POSES,REST,CLIPS} from './anim.js';import {audio} from './audio.js';import {FILM,conv} from './film.js';import {foe} from './foes.js';import {hAt,collide,rayClear,FELCI} from './world.js';
 const S=Math.sin,R=REST,id=t=>POSES.idle(t);
 const POSA={idle:id,talk:POSES.talk,think:POSES.think,cross:POSES.cross,fly:t=>POSES.fly(t,.9,0),
@@ -24,7 +24,7 @@ afferra:t=>({...R,h:[-.12+.03*S(t*2),0,0],ra:[1.5,.05,-1.12+.03*S(t*5)],rf:[0,.1
 braccia:t=>({...id(t),ra:[1.15,.2,-1.15],rf:[0,.7,.6],la:[1.15,-.2,1.15],lf:[0,-.7,-.6],c:[.08,0,0],e:[.22,0,0]})};
 const ANG=a=>Math.atan2(S(a),Math.cos(a)),VOLTI=['neutro','sorriso','serio','triste'];
 export const regia=(g,o)=>{const {sc,cam,P}=o;let X=null;const el=document.createElement('div');el.id='film';el.hidden=true;el.innerHTML='<i class="su"></i><i class="gi"></i><p><b></b><span></span></p><h1><b></b><small></small></h1><em></em><button>Salta</button>';document.querySelector('#hud').after(el);const $=q=>el.querySelector(q),nero=v=>$('em').style.opacity=v,att=ms=>new Promise(r=>setTimeout(r,ms));
-const testo=l=>{const p=$('p');if(!l){p.classList.remove('on');return}p.className='on'+(l[0]=='narra'?' na':'');$('p b').textContent=l[0]=='narra'?'':l[0]=='Nadir Holm'?l[0]:g.TR.nome(l[0]);$('p span').textContent=l[1]};
+const testo=l=>{const p=$('p');X&&(X.pg=null);if(!l){p.classList.remove('on');return}p.className='on'+(l[0]=='narra'?' na':'');$('p b').textContent=l[0]=='narra'?'':l[0]=='Nadir Holm'?l[0]:g.TR.nome(l[0]);X.pg=pagine(l[1]);$('p span').textContent=X.pg[0][0]};
 const chi=w=>w=='Nadir Holm'?'nadir':w,vid=w=>w=='narra'?'n':w=='bro'?g.bro().id:w=='Nadir Holm'||w=='nadir'?'lino':w=='io'||!g.TR?g.S.trav||'lei':w;
 /** origine e verso della scena, con funzioni per passare alle coordinate del mondo */
 const quadro=(b,yaw)=>{const y=hAt(b[0],b[1]),c=Math.cos(yaw),s=S(yaw);return{b,yaw,y,L:(x,h,z)=>V(b[0]+x*c+z*s,y+h,b[1]-x*s+z*c)}};
@@ -66,7 +66,7 @@ if(F.fogli)fogli();if(F.sky){g.W.sky(F.sky,V(-.35,.42,-1));g.W.kk=1}
 for(const a of Object.values(X.A)){await P.comp(a.h.root,cam,sc);a.h.root.visible=true}for(const f of X.F)await P.comp(f.g,cam,sc);
 const v0=X.shots.filter(s=>s.cam?.k=='xy'&&typeof s.cam.la!='string');let qq=X.q0;for(const s of X.shots){if('base' in s)qq=s.base?quadro(s.base,0):X.q0;if(!v0.includes(s))continue;X.prova={a:qq.L(...s.cam.a),b:qq.L(...s.cam.la),fov:s.cam.fov||34};if(g.foto){g.step(.03)}else await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(X!=sh0)return}
 X.prova=null;for(const a of Object.values(X.A))a.h.root.visible=!a.fuori;audio.prepara(X.shots.filter(s=>s.say).slice(0,3).map(s=>[s.say[1],vid(s.say[0])]));if(F.mus!==0)audio.musica(.5,.6);X.vivo=1;mostra(X.shots[0],0)}catch(e){console.warn('scena '+e.stack);fine(1)}};
-const up=dt=>{if(!X)return;X.T+=dt;for(const f of X.tieni){f.g.visible=true;f.anim(dt,X.T)}if(!X.vivo)return;X.t+=dt;const s=X.s;for(const k in X.A){const a=X.A[k];if(s.act?.[k]&&a.fuori){a.fuori=0;a.h.root.visible=true}if(!a.fuori)posa(a,dt)}for(const [m,u] of X.pr)u?.(X.T);while(X.ev.length&&X.t>=X.ev[0][0])X.ev.shift()[1](X);s.up?.(X.t,X);if(X.t>=X.dur&&!X.chiude)avanti()};
+const up=dt=>{if(!X)return;X.T+=dt;for(const f of X.tieni){f.g.visible=true;f.anim(dt,X.T)}if(!X.vivo)return;X.t+=dt;const s=X.s;if(X.pg?.length>1){const v=pagina(X.pg,X.t/Math.max(.5,X.dur-.35)),e=$('p span');if(e.textContent!=v)e.textContent=v}for(const k in X.A){const a=X.A[k];if(s.act?.[k]&&a.fuori){a.fuori=0;a.h.root.visible=true}if(!a.fuori)posa(a,dt)}for(const [m,u] of X.pr)u?.(X.T);while(X.ev.length&&X.t>=X.ev[0][0])X.ev.shift()[1](X);s.up?.(X.t,X);if(X.t>=X.dur&&!X.chiude)avanti()};
 const inq=()=>{if(!X)return null;if(X.prova)return{...X.prova,foc:0,roll:0};if(!X.s)return null;const r=camera(X.s,cl(X.t/X.dur),X.t);return r||null};
 const fuoco=()=>{if(!X)return null;if(X.prova)return X.prova.b;const s=X.s;if(!s)return X.q0.L(0,0,0);if(s.cam?.k=='xy'&&typeof s.cam.la!='string'){const p=X.q.L(...s.cam.la);return p}const a=X.A[s.cam?.w||s.cam?.la];return a?a.p:X.q.L(0,0,0)};
 el.addEventListener('click',e=>{if(e.target.tagName=='BUTTON'){audio.s('clic');if(X?.vivo)fine(1);return}if(X?.vivo&&X.t>.35&&(X.s.say||X.t>.8)&&!X.chiude)avanti()});

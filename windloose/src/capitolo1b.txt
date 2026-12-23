@@ -325,6 +325,15 @@ io paura: Who was falling?
 notte triste: You were.
 io pianto: And who was flying?
 notte triste: You already know. You’ve known since the forest.
+-- lotta ; at=36,30 ; w=sentinella,sentinella,guscio/medusa,medusa,sentinella/alfiere,sentinella ; o=Apri la strada a Livia verso la piazza
+> vespro serio: They’re not after you. They’re after the pen.
+> notte ironico: Then they’ll have to queue. I was going to steal it first.
+> io rabbia: Get her to the square!
+-- difendi ; at=20,16 ; t=95 ; w=guscio,guscio,sentinella/medusa,medusa,medusa/sentinella,sentinella,guscio/alfiere,guscio ; o=Proteggi Livia mentre scrive gli otto nomi
+> vespro deciso: Tam. Corin. Mave. Don’t let them jog my elbow.
+> notte serio: Left side, Traveller! I’ve got the right. Don’t tell anyone that I helped.
+> vespro serio: Edda. Joss. Issa. The page is shaking.
+> vespro sollievo: Sorrel. And Wren. There. Let them try to rub that out.
 == libro ; cast=vespro ; at=30,8
 * cielo sera
 * tace io pianto

@@ -1,6 +1,8 @@
 import {lascia,T,C,V,TAU,cl,ss,lerp,rng,G,weave,blank,mat,paint,hx,mx,blade,grid,col,PHONE} from './kit.js';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';import {vesti,chiome} from './vesti.js';import {fili,ciocca,treccia,Molle} from './capelli.js';import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-const L=new GLTFLoader(),bufs={};L.register(p=>{p.textureLoader=new T.TextureLoader(p.options.manager);return{name:'wl_img'}});const load=async n=>{const b=await(bufs[n]??=fetch('m/'+n+'.glb').then(r=>r.arrayBuffer()));return(await L.parseAsync(b,'')).scene};
+const L=new GLTFLoader(),bufs={},tc=new Map();L.register(p=>{p.textureLoader=new T.TextureLoader(p.options.manager);return{name:'wl_img'}});const load=async n=>{const b=await(bufs[n]??=fetch('m/'+n+'.glb').then(r=>r.arrayBuffer()));const sc=(await L.parseAsync(b,'')).scene,V=new Map(),own=sc.userData.tx=[];
+// la stessa immagine serve a tutti i personaggi che usano quella base: una sola copia in memoria video
+sc.traverse(q=>{if(!q.isMesh)return;for(const m of[].concat(q.material)){const t=m.map;if(!t)continue;if(!V.has(t)){const k=n+':'+(t.name||t.source.data?.src||t.uuid);let c=tc.get(k);if(c){t.image?.close?.();t.dispose()}else tc.set(k,c={t,n:0});c.n++;own.push(k);V.set(t,c.t)}m.map=V.get(t)}});return sc},molla=sc=>{for(const k of sc?.userData.tx?.splice(0)||[]){const c=tc.get(k);if(c&&--c.n<=0){tc.delete(k);c.t.dispose();c.t.image?.close?.()}}};
 export const FEM_ORDER=0;const S0=Math.sin;
 const bonesOf=q=>{const B={};q.traverse(o=>{if(o.isBone&&/^J_Bip/.test(o.name))B[o.name.slice(6)]=o});return B};
 /* o = {f, hair, hc:[scuro,chiaro,punta], eye:[scuro,chiaro], a (principale), b (secondo), lin, leg, boot, gem, skirt, coat, cape, tip} */
@@ -9,14 +11,14 @@ export async function hero(o){
 const fem=!!o.f,M=await load(fem?'female':'male'),B=bonesOf(M),root=new T.Group();root.add(M);
 const [hs,face]=await Promise.all([load('h_'+o.hair),o.face?load('fc_'+o.face):fem?null:load('maleface')]);M.updateMatrixWorld(true);
 const wp=n=>B[n].getWorldPosition(V()),hd=wp('C_Head'),r=rng(o.seed||7);
-const dip=(...a)=>{const t=paint(...a);own.push(t);return t};const key=o.id||o.hc.join('')+o.eye.join('');const own=[],orig=new Set();
+const dip=(...a)=>{const t=paint(...a);own.push(t);return t};const key=o.id||o.hc.join('')+o.eye.join('');const own=[];
 const lum=(m,p=1)=>dip(m.map,m.name+(fem?'f':'m')+o.hair+'L'+p,L=>{const v=p<0?(o.hair=='corto'?.74:.62)+L*.5:Math.pow(L,p);return[v,v,v]});
 const pts=[],skin=[];M.traverse(q=>{if(!q.isMesh)return;const n=q.material.name,p=q.geometry.attributes.position,ix=q.geometry.index;if(/Face/.test(n)&&!/Body/.test(n))return;const s=new Set(ix?ix.array:[]);for(const k of s){const v=[p.getX(k),p.getY(k),p.getZ(k)];pts.push(v);if(/SKIN|Bottoms|Shoes/.test(n))skin.push(v)}});
 const ring=(y,lim=.3)=>{let a=.02,z0=0,z1=0;for(const p of pts)if(Math.abs(p[1]-y)<.022&&Math.abs(p[0])<lim){a=Math.max(a,Math.abs(p[0]));z0=Math.min(z0,p[2]);z1=Math.max(z1,p[2])}return[a,(z1-z0)/2,(z0+z1)/2]};
 const waist=fem?1.1:hd.y-.36;
 const u={uL:{value:0},uR:{value:0},uV:{value:V()},uF:{value:1},gT:G.t,gWi:G.wind};
 const hipY=wp('C_Hips').y,g1=C(o.gem);
-const conv=(m,isHead)=>{const n=m.name;m.map&&orig.add(m.map);let q;const hcY=(isHead=='face'?face.hy:hd.y)+.095;
+const conv=(m,isHead)=>{const n=m.name;let q;const hcY=(isHead=='face'?face.hy:hd.y)+.095;
 if(/Iris/.test(n))q=new T.MeshBasicMaterial({map:dip(m.map,'iris'+o.eye.join(''),L=>L<.22?mx(hx('#0a1018'),hx(o.eye[0]),L*4.5):mx(hx(o.eye[0]),hx(o.eye[1]),(L-.18)*1.6))});
 else if(/EYE|FaceMouth|Eyeline|Eyelash|FaceBrow/.test(n)){q=new T.MeshBasicMaterial({map:m.map});if(/White/.test(n))q.color.set('#ece6ee');if(/Brow|Eyelash|Eyeline/.test(n))q.map=dip(m.map,'lash'+n+o.hc[0],L=>mx(mx(hx('#1a0f1c'),hx(o.hc[0]),.4),hx(o.hc[1]),L*1.1));q.userData.unlit=1}
 else if(/Face_00_SKIN/.test(n)){const ey=hcY-.028;q=mat({map:m.map,roughness:.62,envMapIntensity:.5},{soft:.42,kind:'skin',hc:hcY,frag:`{vec2 k=vec2((abs(vP.x)-.047)/.030,(vP.y-${ey.toFixed(3)})/.017);float bl=exp(-dot(k,k)*1.1)*step(vP.z,.0);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.02,.70,.68),bl*.62);}`})}
@@ -155,6 +157,6 @@ const lg=fem?1.05:.97;B.C_Head.scale.setScalar(fem?.97:1.03);for(const k of ['L'
 M.scale.setScalar(o.h||1);M.rotation.y=Math.PI;// guarda verso +Z
 const base=B.C_Hips.position.clone();const mats=[];root.traverse(q=>q.isMesh&&mats.push(q.material));
 const occhi=[];for(const h of [M,face])h&&h.traverse(b=>{if(b.isBone&&/_FaceEye$/.test(b.name)){b.userData.q0=b.quaternion.clone();occhi.push(b)}});const H={occhi,root,M,B,u,faces,base,fem,o,mats,sk,hdY:hd.y,face(e){for(const f of faces)for(let i=0;i<24;i++)f.morphTargetInfluences[f.parent.order?.[i]??i]=e[i]||0},
-dispose(){root.removeFromParent();root.traverse(q=>{if(q.isMesh){q.geometry.dispose();q.material.dispose();q.skeleton?.dispose()}});own.splice(0).forEach(lascia);orig.forEach(t=>{t.dispose();t.image?.close?.()});orig.clear()}};
+dispose(){root.removeFromParent();root.traverse(q=>{if(q.isMesh){q.geometry.dispose();q.material.dispose();q.skeleton?.dispose()}});own.splice(0).forEach(lascia);[M,hs,face].forEach(molla)}};
 root.traverse(q=>{if(q.isMesh&&q.userData)q.parent&&(q.parent.order=q.parent.userData?.order||q.userData.order)});
 H.molle=new Molle(H,sway);return H}

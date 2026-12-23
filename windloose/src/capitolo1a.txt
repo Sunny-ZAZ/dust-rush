@@ -221,6 +221,11 @@ nadir pianto: Corin. His name was Corin. He taught me to hold a pencil. How do y
 io triste: I don’t think you forgot. I think somebody took it.
 * tace bro colpa
 nadir deciso: Then I shall be extremely difficult about it. Three lighthouses. We wake them, the island holds. And while it holds, we find out who’s been rubbing out my map.
+-- difendi ; at=-20,30 ; t=85 ; w=guscio,medusa,guscio/sentinella,sentinella/medusa,medusa,guscio/sentinella,guscio,guscio ; o=Proteggi Nadir mentre ridisegna la collina
+> lino deciso: Nobody breathes on the ink! I’m putting a house back where it belongs!
+> bro serio: They’re coming up from the lake! Hold them on the slope!
+> lino sforzo: Doorstep. Doorpost. Eleven little marks. There!
+> lino gioia: It’s staying! The ink is staying on the page!
 -- vai ; at=0,-14 ; o=Raggiungi {bro} al belvedere ; r=5
 == belvedere ; cast=bro ; at=0,-14
 * cielo notte
@@ -284,7 +289,7 @@ io deciso: Then let’s light it again. All of it. From the road to the tower.
 -- lotta ; at=84,46 ; w=guscio,guscio,guscio/sentinella,sentinella/guscio,sentinella,medusa ; o=Apri la strada verso il faro
 > filo paura: They’re drawn to the coils! Like moths! Large, angry, stone moths!
 > bro deciso: Keep Cosma behind us!
--- specchi ; at=78,34 ; n=4 ; o=Allinea gli specchi e porta la luce alla torre
+-- specchi ; at=90,40 ; n=4 ; o=Allinea gli specchi e porta la luce alla torre
 > filo serio: Four mirrors. Turn them until each one looks at the next. It’s like introducing shy people at a party.
 > filo entusiasta: That’s it! They’re talking to each other!
 == iscrizione ; cast=filo,bro ; at=74,42
