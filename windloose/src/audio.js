@@ -62,7 +62,7 @@ else if(n=='stella5'){const q=[74,77,81,86,89][i]||74;IN.vetro(mt(q),t,.24,o);IN
 else if(n=='taglio'){ns(t,.22,.26,o,700,3800,'bandpass',.8,.05);tam(t+.05,.22,o,120)}
 else if(n=='battito'){tam(t,.42,o,78);tam(t+.24,.26,o,70)}
 else if(n=='carta'){ns(t,.11,.14,o,2600,5200,'bandpass',1.2,.01);IN.vetro(mt([74,77,79,81,84,86,89,91,93,96][i%10]),t+.03,.06,o)}
-else if(n=='schianto'){tam(t,.95,o,170);tam(t+.03,.5,o,90);ns(t,1.5,.5,o,3200,90,'lowpass',.6,.004);os(41,'sine',t,.005,1.8,.4,o)}
+else if(n=='tonfo'){tam(t,.55,o,64);ns(t,.7,.32,o,420,50,'lowpass',.7,.006);os(36,'sine',t,.004,.7,.42,o)}else if(n=='schianto'){tam(t,.95,o,170);tam(t+.03,.5,o,90);ns(t,1.5,.5,o,3200,90,'lowpass',.6,.004);os(41,'sine',t,.005,1.8,.4,o)}
 else if(n=='el_gelo'){for(let k=0;k<14;k++)os(2200+Math.random()*4600,'sine',t+Math.random()*.7,.001,.4,.045,o);ns(t,1,.16,o,6000,2500,'highpass',1,.1);IN.vetro(mt(88),t,.12,rev)}
 else if(n=='el_brace'){ns(t,1.6,.5,o,140,600,'lowpass',.7,.25);ns(t+.1,1.4,.12,o,1200,2600,'bandpass',.6,.2);for(let k=0;k<9;k++)ns(t+.2+Math.random(),.03,.2,o,2500,1200)}
 else if(n=='el_folgore'){for(let k=0;k<7;k++){const a=t+k*.07+Math.random()*.05;ns(a,.05,.3,o,3500+Math.random()*3000,900,'bandpass',.8);os(90+Math.random()*60,'square',a,.001,.05,.1,o,{lp:3000})}ns(t+.1,1.4,.3,o,300,60,'lowpass',.6,.02)}

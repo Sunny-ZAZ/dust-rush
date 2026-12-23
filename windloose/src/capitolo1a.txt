@@ -138,6 +138,30 @@ narra: Somewhere below the island, in the dark, a rope as old as the sky lost on
 > lino paura: It said sixteen before breakfast!
 > io dubbio: Seventeen here. And the stake is leaning toward the edge.
 > lino triste: We aren’t only sinking. We’re tilting. Like a plate someone is clearing away.
+-- minuscolo ; at=-16,40 ; o=Cerca l’ultimo picchetto, caduto nell’erba alta
+> bro curioso: The last peg fell into a crack in the ground. You’d have to be the size of a beetle.
+> io deciso: Then I’ll be the size of a beetle.
+== piccolo1 ; cast=marmo,cenere,valanga ; mini=1 ; at=-16,40
+* prima
+io meraviglia: The grass is a forest. Every single blade of it.
+io curioso: Was that thunder?
+marmo pensa: A little more marble on the left. Now, where did I leave that block?
+io paura: She can’t see me. She’s not even looking down!
+* grida
+io grido: Stop! Down here! Look down!
+marmo sorpresa: Who said that?
+marmo meraviglia: Traveller? You’re smaller than my smallest chisel!
+io sollievo: And you’re taller than the lighthouse.
+marmo risata: I carve giants for a living. Nobody’s ever mistaken me for one!
+* stivale
+io deciso: If she won’t look down, I’m coming up!
+cenere serio: The lamps went out again last night. All of them, all at once.
+valanga pensa: On the ridge it was the bells. As if someone were untying the island, one rope at a time.
+marmo triste: And who’d believe three women and a cold pot of tea?
+io choc: One rope at a time. I have to get out of here.
+io serio: Untied. Not broken. Untied.
+* zitto
+marmo sorriso: Ah, there it is. What a lovely stone.
 -- lotta ; at=-40,30 ; w=medusa,guscio/medusa,medusa ; o=Libera l’ultimo picchetto
 > bro serio: Those float. Let them come down to you, then strike.
 == postina ; cast=menta,bro ; at=-40,30
@@ -390,6 +414,23 @@ io serio: Take us along it. As far as it goes.
 -- lotta ; at=-80,-112 ; w=medusa,medusa,sentinella/sentinella,sentinella/alfiere,medusa ; o=Respingi gli Immoti del valico
 > valanga grido: Now you can shout!
 > io deciso: Off this mountain!
+-- minuscolo ; at=-78,-108 ; o=Segui la crepa nella roccia, troppo stretta per chiunque
+> valanga serio: That crack goes somewhere. I’ve never been small enough to ask it where.
+> io sorriso: Give me a minute.
+== piccolo2 ; cast=valanga ; mini=1 ; at=-78,-108
+* prima
+io serio: Nothing but a draught. All that, for a draught.
+io dubbio: There it goes again. The whole ridge is shaking.
+valanga pensa: Three hundred and six, three hundred and seven. Good firm ground.
+io paura: She’s counting her steps. I’m going to be three hundred and eight!
+* grida
+io grido: Ylva! Don’t take another step!
+valanga sorpresa: Now the ground’s talking to me.
+valanga curioso: Oh. It’s you. You’ve shrunk in the cold.
+io ironico: It’s more of a talent than a condition.
+valanga risata: Up you come, then. I’ve lost count, and that’s your fault!
+* zitto
+valanga sorriso: Three hundred and eight. Good firm ground.
 == ulrica2 ; cast=valanga,neve ; at=-80,-114
 * vista 4,30,-222
 valanga serio: This is as far as I guide. Beyond here, the trail’s older than I am. There are ten of them, one on top of another. All going up.

@@ -154,6 +154,23 @@ bro triste: It doesn’t only take the person. It takes every place where they l
 io serio: You know the rules very well.
 bro colpa: Somebody had to read them.
 trivella paura: Quiet, the pair of you. The marching’s stopped.
+-- minuscolo ; at=118,-72 ; o=Passa sotto la porta della vecchia galleria
+> trivella ironico: The door’s been stuck for sixty years. There’s a gap underneath, if you’re a mouse.
+> io sorriso: Smaller than that.
+== piccolo3 ; cast=trivella ; mini=1 ; at=118,-72
+* prima
+io meraviglia: Pebbles the size of houses. So this is what an ant sees.
+io paura: Is that the marching?
+trivella serio: Mind the props. Mind the rails. Mind your head.
+io choc: Nobody’s minding me!
+* grida
+io grido: Dagny! Mind your feet!
+trivella sorpresa: Mind my what?
+trivella risata: Well, I’ll be! No helmet, either!
+io ironico: Do you make them in my size?
+trivella dolce: I’ve got a thimble. Now grow, before I lose you in my turn-ups.
+* zitto
+trivella serio: Good solid floor, this. My grandfather laid it.
 -- lotta ; at=130,-96 ; w=sentinella,sentinella/sentinella,sentinella,medusa/sentinella,sentinella,sentinella,guscio ; o=Rompi l’assedio nella gola
 > trivella deciso: Backs to the wall! It’s my wall, it’ll hold!
 > io deciso: Come on, then!
