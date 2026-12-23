@@ -13,4 +13,7 @@ IMPORTANTE
 - Non rinominare i file e non ridurre il progetto a un solo file HTML: mancherebbero modelli e immagini.
 - I salvataggi restano nel browser di chi gioca.
 
-Su telefono si gioca meglio con lo schermo in orizzontale.
+Su telefono il gioco resta sempre in orizzontale, anche con lo schermo in verticale:
+se ne occupa blocco.js, che apre index.html dentro una cornice della stessa pagina.
+Il server non deve quindi vietare le cornici dello stesso sito
+(X-Frame-Options: SAMEORIGIN va bene, DENY no).
