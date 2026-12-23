@@ -1,0 +1,12 @@
+// Aggiornamenti: se sul sito c'è una versione più nuova il gioco si ferma e chiede solo di aggiornare.
+// Al tocco scarica i soli file cambiati, saltando la memoria del browser, e riparte
+export const VERSIONE=typeof __V__=='number'?__V__:0;
+let on=0;const cima=()=>{try{void top.location.href;return top}catch{return window}};
+const leggi=async()=>{const r=await fetch('versione.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!(j.v>0))throw 0;return j};
+export const patch={VERSIONE,get on(){return !!on},prima(){},
+async controlla(){if(on||!VERSIONE)return on;let j;try{j=await leggi()}catch{return 0}if(j.v>VERSIONE)this.blocca(j);return on},
+blocca(j){on=1;try{this.prima()}catch{}const e=document.createElement('div');e.id='agg';e.setAttribute('role','alertdialog');e.innerHTML='<div><h2>Aggiornamento disponibile</h2><p></p><div class="b" hidden><i></i></div><button class="bt g">Aggiorna</button><button class="bt o" hidden>Continua con questa versione</button></div>';const p=e.querySelector('p'),b=e.querySelector('.g'),o=e.querySelector('.o'),br=e.querySelector('.b');p.textContent=j.note||'È pronta una nuova versione di WindLoose. I tuoi progressi restano al loro posto.';document.body.append(e);
+let gia=0;try{gia=+sessionStorage.wlagg==j.v}catch{}if(gia){p.textContent='Il sito sta ancora distribuendo la nuova versione. Riprova tra un minuto.';b.textContent='Riprova';o.hidden=false}
+o.onclick=()=>{e.remove();on=0;this.dopo?.();clearInterval(this.iv)};
+b.onclick=async()=>{b.disabled=true;o.hidden=true;br.hidden=false;p.textContent='Scarico la nuova versione…';try{j=await leggi();const F=Object.keys(j.f||{}).filter(k=>j.f[k]>VERSIONE);let n=0;const L=[...F];await Promise.all([0,1,2,3,4].map(async()=>{while(L.length){const f=L.shift();for(let t=0;;t++){try{const r=await fetch(f,{cache:'reload'});if(!r.ok)throw 0;await r.arrayBuffer();break}catch(x){if(t>1)throw x;await new Promise(r=>setTimeout(r,700))}}br.firstChild.style.width=++n/Math.max(1,F.length)*100+'%'}}));try{sessionStorage.wlagg=j.v}catch{}const w=cima(),u=new URL(w.location.href);u.searchParams.set('v',j.v);u.searchParams.delete('dentro');u.hash='';w.location.replace(u.href)}catch{p.textContent='Il download si è interrotto. Controlla la connessione e riprova.';b.disabled=false;b.textContent='Riprova';br.hidden=true}}},
+avvia(prima,dopo){this.prima=prima;this.dopo=dopo;this.iv=setInterval(()=>document.hidden||this.controlla(),24e4);document.addEventListener('visibilitychange',()=>document.hidden||this.controlla())}};

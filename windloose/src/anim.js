@@ -1,4 +1,4 @@
-import {T,V,TAU,cl,ss,lerp,damp,blade,G,C} from './kit.js';import {hAt} from './world.js';
+import {audio} from './audio.js';import {T,V,TAU,cl,ss,lerp,damp,blade,G,C} from './kit.js';import {hAt} from './world.js';
 // Pose: [x,y,z] per osso. a=braccio, f=avambraccio, m=mano, t=coscia, k=ginocchio, p=piede; r/l
 const N={h:'C_Hips',s:'C_Spine',c:'C_Chest',u:'C_UpperChest',n:'C_Neck',e:'C_Head',rs:'R_Shoulder',ls:'L_Shoulder',ra:'R_UpperArm',rf:'R_LowerArm',rm:'R_Hand',la:'L_UpperArm',lf:'L_LowerArm',lm:'L_Hand',rt:'R_UpperLeg',rk:'R_LowerLeg',rp:'R_Foot',lt:'L_UpperLeg',lk:'L_LowerLeg',lp:'L_Foot'};
 const Z=[0,0,0];export const REST={ra:[.06,0,-1.3],la:[.06,0,1.3],rf:[0,.28,0],lf:[0,-.28,0],lt:[0,.05,-.045],rt:[0,-.05,.045],lk:[-.04,0,0],rk:[-.04,0,0]};
@@ -67,6 +67,13 @@ export const GRIP=f=>({due:[1.25,1.25],pugni:[.05,.05],arco:[.12,.3]})[f]||[1.25
 export const SCUOLA={spada:'Lame',fioretto:'Lame',asta:'Aste',falce:'Aste',due:'Coppie',pugni:'Coppie',magia:'Correnti',arco:'Correnti'};
 const e0=new T.Euler(),q0=new T.Quaternion(),q1=new T.Quaternion(),v0=V(),v1=V(),v2=V(),Q=a=>q0.setFromEuler(e0.set(a[0],a[1],a[2]));
 /** Animatore: ogni osso insegue la posa con smorzamento, quindi non esistono scatti fra un gesto e l'altro */
+const NOMI='BRW_Angry BRW_Fun BRW_Joy BRW_Sorrow BRW_Surprised EYE_Close EYE_Close_R EYE_Close_L EYE_Joy EYE_Angry EYE_Sorrow EYE_Surprised MTH_Up MTH_Down MTH_Angry MTH_Fun MTH_Joy MTH_Sorrow MTH_Surprised MTH_A MTH_I MTH_U MTH_E MTH_O'.split(' '),IX=Object.fromEntries(NOMI.map((n,i)=>[n,i]));
+/** Espressioni: miscele di sopracciglia, occhi e bocca */
+export const EM={neutro:{},
+sorriso:{BRW_Fun:.5,MTH_Fun:.7,EYE_Joy:.10},dolce:{BRW_Sorrow:.22,BRW_Fun:.3,MTH_Fun:.5,EYE_Close:.14},gioia:{BRW_Joy:.8,EYE_Joy:.92,MTH_Joy:.6},entusiasta:{BRW_Surprised:.55,EYE_Surprised:.25,MTH_Joy:.85},risata:{BRW_Joy:1,EYE_Joy:1,MTH_Joy:1},ironico:{BRW_Angry:.28,BRW_Fun:.4,MTH_Fun:.65,EYE_Close_L:.22},occhiolino:{BRW_Fun:.6,EYE_Close_L:1,MTH_Fun:.8},
+triste:{BRW_Sorrow:.95,EYE_Sorrow:.6,MTH_Down:.55},pianto:{BRW_Sorrow:1,EYE_Sorrow:.9,EYE_Close:.35,MTH_Sorrow:.8},colpa:{BRW_Sorrow:.8,EYE_Sorrow:.4,EYE_Close:.25,MTH_Down:.4},nostalgia:{BRW_Sorrow:.5,EYE_Close:.3,MTH_Fun:.25},
+serio:{BRW_Angry:.38,EYE_Angry:.18,MTH_Down:.18},deciso:{BRW_Angry:.62,EYE_Angry:.38,MTH_Up:.2},rabbia:{BRW_Angry:1,EYE_Angry:.75,MTH_Angry:.6},grido:{BRW_Angry:1,EYE_Angry:.6,MTH_A:.85},sforzo:{BRW_Angry:.9,EYE_Close:.35,MTH_Angry:.8},dolore:{BRW_Angry:.5,BRW_Sorrow:.6,EYE_Close:.8,MTH_Angry:.7},
+sorpresa:{BRW_Surprised:.95,EYE_Surprised:.6,MTH_Surprised:.55},choc:{BRW_Surprised:.7,BRW_Sorrow:.35,EYE_Surprised:.9,MTH_O:.3},paura:{BRW_Sorrow:.9,EYE_Surprised:.65,MTH_Sorrow:.5},curioso:{BRW_Surprised:.5,EYE_Surprised:.12,MTH_Up:.2},pensa:{BRW_Angry:.22,BRW_Sorrow:.25,EYE_Close:.12,MTH_Down:.22},dubbio:{BRW_Angry:.35,BRW_Sorrow:.35,EYE_Close_R:.22,MTH_Down:.45},meraviglia:{BRW_Surprised:.65,EYE_Surprised:.35,MTH_Fun:.35},sollievo:{BRW_Sorrow:.35,EYE_Close:.45,MTH_Fun:.6},assorto:{EYE_Close:1,MTH_Fun:.12}};
 export class Anim{constructor(H){this.H=H;this.t=Math.random()*9;this.ph=0;this.b=Object.entries(N).map(([k,n])=>[k,H.B[n]]);this.lastV=V();this.sw=V();this.gy=0;this.lean=0;this.clip=null;this.grip=[0,0];this.blk=2;this.root0=V();this.sq=0;this.foot=[0,0];
 this.fg=['R','L'].map(s=>['Index','Middle','Ring','Little'].flatMap((f,i)=>[1,2,3].map(j=>[H.B[s+'_'+f+j],s=='R'?-1:1,j,i])).filter(x=>x[0]));this.hipR=H.B.C_Hips.position.clone();this.pose={};}
 play(keys,sp=1,o={}){this.clip={k:keys,t:0,sp,dur:keys.at(-1)[0]+(o.tail??.18),hold:o.hold}}
@@ -94,7 +101,22 @@ this.sv??=V();this.sv.addScaledVector(v1.copy(v0).sub(this.sw),dt*70).multiplySc
 const dx=b=>{e0.setFromQuaternion(b.quaternion,'XYZ');return e0.x};const hx=dx(H.B.C_Hips);H.u.uL.value=damp(H.u.uL.value,cl(dx(H.B.L_UpperLeg)+(air?hx*.3:0),-1.3,1.6),24,dt);H.u.uR.value=damp(H.u.uR.value,cl(dx(H.B.R_UpperLeg)+(air?hx*.3:0),-1.3,1.6),24,dt);
 const w=G.wind.value;for(let i=0;i<H.sway.length;i++){const l=H.sway[i];for(let j=1;j<l.length;j++){const [b,x,z]=l[j];b.rotation.x=x+cl(this.sw.z*.5+this.sw.y*.15,-.1,.55)*.55+S(this.t*2.1-j*.7+i)*.022*w;b.rotation.z=z-this.sw.x*.3+Co(this.t*1.7-j*.6+i*.7)*.018*w}}
 // battito di ciglia ed espressione
-this.bn=(this.bn??2)-dt;if(this.bn<0)this.bn=2+Math.random()*3.5;const bl=this.bn<.16?S(this.bn/.16*Math.PI):0,F=st.face||[0,0,0,0,0];this.fc??=[0,0,0,0,0];for(let i=0;i<5;i++)this.fc[i]=damp(this.fc[i],F[i],10,dt);H.face([Math.max(bl,this.fc[0]),this.fc[1],this.fc[2],this.fc[3],st.talk?Math.max(0,S(this.t*13)*.5+S(this.t*7.3)*.4)*.75:this.fc[4]])}}
+this.viso(dt,st)}
+/** Il viso: emozione, labiale dalla voce, battito delle palpebre, sguardo che si sposta */
+viso(dt,st){const H=this.H,W=this.fw??=new Float32Array(24),F=this.ft??=new Float32Array(24);F.fill(0);let em=st.em||'neutro',kk=st.ek??1;const o=st.face;if(o&&!st.em){if(o[1]>.5)em='gioia',kk=o[1];else if(o[1]>0)em='sorriso',kk=o[1]*2.2;else if(o[2]>0)em='rabbia',kk=o[2]*1.8;else if(o[3]>0)em='triste',kk=o[3]*1.7}
+let B=st.voce?audio.bocca(st.voce):null;if(!B&&st.talk){const t=this.t*6.4,n=t|0,h=x=>Math.abs(S(x*127.1)*43758.5)%1,k=Math.pow(Math.max(0,S((t-n)*Math.PI)),.8)*(h(n)<.2?0:.45+.4*h(n+.3));B=[0,0,0,0,0];B[h(n+.7)*5|0]=k}
+const par=B?1:0;this.pk=damp(this.pk||0,par,8,dt);const E=EM[em]||EM.neutro;for(const n in E){const i=IX[n];F[i]=E[n]*kk*(i>=12?1-.72*this.pk:1)}
+/* piccole espressioni spontanee quando non succede nulla */
+if(em=='neutro'){this.mt=(this.mt??3)-dt;if(this.mt<0){this.mt=3+Math.random()*6;this.mi=Math.random()<.55?null:['sorriso','dolce','pensa','curioso'][Math.random()*4|0]}if(this.mi)for(const n in EM[this.mi]){const i=IX[n];F[i]+=EM[this.mi][n]*.45*(i>=12?1-this.pk:1)}}
+let ac=0;if(B)for(let i=0;i<5;i++){F[19+i]=Math.min(1,F[19+i]*.3+B[i]);ac+=B[i]}
+/* sopracciglia che accompagnano gli accenti della voce */
+this.ac=damp(this.ac||0,ac,5,dt);F[4]+=Math.max(0,ac-this.ac)*.55*this.pk;
+for(let i=0;i<24;i++)W[i]=damp(W[i],F[i],i>=19?38:i>=12?11:7,dt);
+/* battito: chiusura veloce, un istante chiuse, apertura più lenta; ogni tanto doppio */
+this.bn=(this.bn??1+Math.random()*3)-dt;if(this.bn<=0&&this.bt==null){this.bt=0;this.bd=Math.random()<.14}let bl=0;if(this.bt!=null){this.bt+=dt;const t=this.bt;bl=t<.075?ss(0,.075,t):t<.115?1:1-ss(.115,.30,t);if(t>.30){this.bt=null;this.bn=this.bd?.07:Math.min(9,1.6-Math.log(1-Math.random()*.95)*(par?1.6:2.6));this.bd=0}}
+const ch=Math.max(bl,o?.[0]||0,st.occhi||0),j=W[8];this.fo??=new Float32Array(24);this.fo.set(W);this.fo[5]=Math.min(1,Math.max(W[5],ch*(1-.9*Math.min(1,j))));if(ch>.02){const q=1-ch;this.fo[9]*=q;this.fo[10]*=q;this.fo[11]*=q;this.fo[6]*=q;this.fo[7]*=q}H.face(this.fo);
+/* occhi: brevi scatti dello sguardo, con un battito quando lo spostamento è grande */
+if(H.occhi?.length){this.sg=(this.sg??1)-dt;if(this.sg<0){const g=Math.random()<.24;this.sg=g?.5+Math.random()*1.1:.7+Math.random()*2.4;const x=(Math.random()-.5)*(g?.34:.07),y=(Math.random()-.5)*(g?.14:.04);if(g&&Math.random()<.45&&this.bn>.3)this.bn=.01;this.so=[x,y]}const so=this.so||[0,0],lx=cl(so[0]+(st.sguardo?.[0]||0),-.3,.3),ly=cl(so[1]+(st.sguardo?.[1]||0),-.16,.16);this.sx=damp(this.sx||0,lx,34,dt);this.sy=damp(this.sy||0,ly,34,dt);q1.setFromEuler(e0.set(this.sy,this.sx,0));for(const b of H.occhi)b.quaternion.copy(b.userData.q0).multiply(q1)}}}
 /** Tiene l'arma fuori dal corpo: se un punto entra nella sagoma, la ruota verso l'esterno */
 export const keepOut=(W,H)=>{W.quaternion.copy(W.userData.q);const L=W.userData.len;if(!L||!W.visible)return;const h=H.B.C_Hips.getWorldPosition(v0).clone(),hd=H.B.C_Neck.getWorldPosition(v1).clone(),ax=hd.clone().sub(h),al=ax.length();ax.normalize();const g=v2,side=W.userData.side||1;for(let it=0;it<9;it++){W.updateWorldMatrix(true,false);let bad=0,push=V();for(let i=0;i<=6;i++){const p=V(0,0,lerp(W.userData.from||0,L,i/6)).applyMatrix4(W.matrixWorld),d=p.clone().sub(h),t=d.dot(ax);if(t<-.75||t>al+.32)continue;const rad=t<0?.23:t>al?.15:.20,o=d.addScaledVector(ax,-t),q=o.length();if(q<rad){bad=1;push.addScaledVector(q>.01?o.divideScalar(q):o.set(side,0,0),rad-q)}}if(!bad)break;const c=W.getWorldPosition(V()),dir=V(0,0,1).transformDirection(W.matrixWorld),to=dir.clone().addScaledVector(push.lengthSq()>1e-6?push.normalize():push,.28).normalize(),qq=new T.Quaternion().setFromUnitVectors(dir,to),pw=W.parent.getWorldQuaternion(new T.Quaternion());W.quaternion.premultiply(pw.clone().invert().multiply(qq).multiply(pw))}};
 /** Ali di Vento: vetro e ottone, tre segmenti per lato che si aprono a ventaglio */

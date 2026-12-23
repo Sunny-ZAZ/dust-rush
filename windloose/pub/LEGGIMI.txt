@@ -1,19 +1,40 @@
 WindLoose - gioco di ruolo d'azione 3D per browser
 
-COME PUBBLICARLO
+1. COME PUBBLICARLO
 È un sito statico già pronto: non c'è niente da compilare o installare.
 Carica TUTTO il contenuto di questa cartella così com'è, tenendo le sottocartelle
-(art, f, fonts, m, t). La pagina da aprire è index.html.
-Va bene qualsiasi servizio per siti statici. I percorsi sono relativi, quindi
-funziona anche dentro una sottocartella.
-
-IMPORTANTE
+(art, f, fonts, m, t, v). La pagina da aprire è index.html.
+La cartella "v" contiene le voci: senza, i personaggi restano muti.
+Va bene qualsiasi servizio per siti statici, purché in https. I percorsi sono relativi.
 - Non basta un doppio clic su index.html: il browser blocca i modelli 3D aperti dal disco.
   Per provarlo sul computer: "python3 -m http.server" nella cartella, poi http://localhost:8000
-- Non rinominare i file e non ridurre il progetto a un solo file HTML: mancherebbero modelli e immagini.
-- I salvataggi restano nel browser di chi gioca.
+- Non rinominare i file e non ridurre il progetto a un solo file HTML.
+- Il server non deve vietare le cornici dello stesso sito
+  (X-Frame-Options: SAMEORIGIN va bene, DENY no): blocco.js tiene lo schermo in orizzontale così.
 
-Su telefono il gioco resta sempre in orizzontale, anche con lo schermo in verticale:
-se ne occupa blocco.js, che apre index.html dentro una cornice della stessa pagina.
-Il server non deve quindi vietare le cornici dello stesso sito
-(X-Frame-Options: SAMEORIGIN va bene, DENY no).
+2. AGGIORNAMENTI
+Quando esce una nuova versione, sostituisci i file SULLO STESSO SITO, ALLO STESSO INDIRIZZO.
+Il gioco legge versione.json all'avvio, ogni 4 minuti e quando si torna nell'app: se la versione
+del sito è più alta si blocca e mostra "Aggiorna". Un tocco scarica i soli file cambiati e riparte.
+Chi gioca non reinstalla nulla e non perde i progressi.
+- Carica versione.json per ultimo, quando tutti gli altri file sono già online.
+- Tieni il config.js già compilato: quello nello zip nuovo è vuoto.
+- Un indirizzo nuovo sarebbe un gioco nuovo: niente avviso e niente progressi da ospite.
+- Se il servizio lo permette, imposta "Cache-Control: no-cache" per versione.json e index.html.
+
+3. ACCESSO CON GOOGLE, APPLE, EMAIL E ALTRI
+La schermata c'è già, ma serve un server che custodisca gli account. Il gioco è pronto per Supabase:
+a) crea un progetto su supabase.com;
+b) in SQL Editor incolla ed esegui salvataggi.sql (salvataggi online, ognuno vede solo il proprio);
+c) in Authentication > URL Configuration metti l'indirizzo del sito in Site URL e in Redirect URLs;
+d) in Authentication > Sign In / Providers attiva gli accessi che vuoi. L'email funziona subito.
+   Google, Facebook, Discord, Microsoft e X chiedono un'app gratuita creata sul loro sito sviluppatori.
+   Apple richiede l'iscrizione a pagamento all'Apple Developer Program;
+e) in config.js scrivi l'indirizzo del progetto e la chiave PUBBLICA (anon o publishable) e lascia
+   nell'elenco "accessi" solo quelli attivati. Non usare mai la chiave segreta (service_role).
+Finché config.js è vuoto si gioca come ospite, con i progressi salvati sul dispositivo.
+salvataggi.sql non serve al sito: puoi non pubblicarlo.
+
+4. CREDITI
+Voci sintetiche: modello Kokoro (licenza Apache 2.0). Basi dei modelli: esempi VRoid in CC0.
+Motore grafico: three.js (MIT). Caratteri: Forum e Alegreya Sans (SIL OFL).
