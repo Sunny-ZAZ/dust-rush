@@ -1,6 +1,8 @@
 acquaviva ɑ k w ə v ˈ i v ə
 aldara ɑ l d ˈ ɑ ɹ ə
 alfieri ɑ l f j ˈ ɛ ɹ i
+ambra ˈ ɑ m b ɹ ə
+anybody's ˈ ɛ n i b ˌ ɑ d i z
 ardesi ɑ ɹ d ˈ A z i
 astolfi ə s t ˈ O l f i
 azzardi ə d z ˈ ɑ ɹ d i
@@ -12,9 +14,11 @@ bolla b ˈ O l ə
 braziers b ɹ ˈ A ʒ ə ɹ z
 briscola b ɹ ˈ i s k O l ə
 bruna b ɹ ˈ u n ə
+bruno b ɹ ˈ u n O
 captain's k ˈ æ p t ᵊ n z
 carries k ˈ ɛ ɹ i z
 carrying k ˈ ɛ ɹ i ɪ ŋ
+chair's ʧ ˈ ɛ ɹ z
 child's ʧ ˈ I l d z
 choir's k w ˈ I ə ɹ z
 coil's k ˈ Y l z
@@ -31,6 +35,7 @@ dozens d ˈ ʌ z ᵊ n z
 edda's ˈ ɛ d ə z
 elena ˈ ɛ l A n ə
 elio ˈ ɛ l i O
+else's ˈ ɛ l s ɪ z
 enea A n ˈ A ə
 engraved ɪ n ɡ ɹ ˈ A v d
 essenza A s ˈ ɛ n z ə
@@ -42,6 +47,7 @@ footprints f ˈ ʊ t p ɹ ˌ ɪ n t s
 footsteps f ˈ ʊ t s t ˌ ɛ p s
 forest's f ˈ ɔ ɹ ə s t s
 forni f ˈ ɔ ɹ n i
+fusco f ˈ u s k O
 galleries ɡ ˈ æ l ə ɹ i z
 gate's ɡ ˈ A t s
 gets ɡ ˈ ɛ t s
@@ -52,12 +58,14 @@ groove's ɡ ɹ ˈ u v z
 handprints h ˈ æ n d p ɹ ˌ ɪ n t s
 harbour's h ˈ ɑ ɹ b ə ɹ z
 hated h ˈ A t ɪ d
+hill's h ˈ ɪ l z
 humming's h ˈ ʌ m ɪ ŋ z
 isaura i z ˈ W ɹ ə
 isaura's i z ˈ W ɹ ə z
 island's ˈ I l ə n d z
 jury's ʤ ˈ ʊ ɹ i z
 keeper's k ˈ i p ə ɹ z
+label's l ˈ A b ə l z
 lamini l ɑ m ˈ i n i
 lamplighters l ˈ æ m p l ˌ I t ə ɹ z
 lasco l ˈ ɑ s k O
@@ -70,12 +78,14 @@ livia l ˈ ɪ v i ə
 luca l ˈ u k ə
 lucia l u ʧ ˈ i ə
 macina m ˈ ɑ ʧ i n ə
+makes m ˈ A k s
 marching's m ˈ ɑ ɹ ʧ ɪ ŋ z
 marr m ˈ ɑ ɹ
 marta m ˈ ɑ ɹ t ə
 mattoni m ə t ˈ O n i
 mave m ˈ A v
 mave's m ˈ A v z
+mayor's m ˈ A ə ɹ z
 mended m ˈ ɛ n d ɪ d
 mina m ˈ i n ə
 minutes m ˈ ɪ n ə t s
@@ -108,9 +118,12 @@ perrin's p ˈ ɛ ɹ ɪ n z
 petra's p ˈ ɛ t ɹ ə z
 pockets p ˈ ɑ k ə t s
 polsi p ˈ O l s i
+promised p ɹ ˈ ɑ m ə s t
+pudding's p ˈ ʊ d ɪ ŋ z
 quarzi k w ˈ ɑ ɹ t s i
 razzi ɹ ˈ ɑ t s i
 realised ɹ ˈ i ə l I z d
+regrets ɹ ə ɡ ɹ ˈ ɛ t s
 remembered ɹ ə m ˈ ɛ m b ə ɹ d
 remembers ɹ ə m ˈ ɛ m b ə ɹ z
 renzi ɹ ˈ ɛ n z i
@@ -120,6 +133,8 @@ rocco ɹ ˈ ɑ k O
 rocco's ɹ ˈ ɑ k O z
 rosalba ɹ O z ˈ ɑ l b ə
 ruggeri ɹ u ʤ ˈ ɛ ɹ i
+sacrificed s ˈ æ k ɹ ə f ˌ I s t
+saverio s ə v ˈ ɛ ɹ i O
 scafi s k ˈ ɑ f i
 senn s ˈ ɛ n
 shh ʃ ʃ ʃ
@@ -132,6 +147,7 @@ solchi s ˈ O l k i
 somebody's s ˈ ʌ m b ə d i z
 something's s ˈ ʌ m θ ˌ ɪ ŋ z
 sopranos s ə p ɹ ˈ æ n O z
+soriani s ɔ ɹ i ˈ ɑ n i
 sorrel's s ˈ ɔ ɹ ə l z
 soup's s ˈ u p s
 spina s p ˈ i n ə
@@ -147,6 +163,7 @@ there'll ð ˌ ɛ ɹ ə l
 thinking's θ ˈ ɪ ŋ k ɪ ŋ z
 throw's θ ɹ ˈ O z
 tighter t ˈ I t ə ɹ
+tonight's t ə n ˈ I t s
 trail's t ɹ ˈ A l z
 tramonti t ɹ ə m ˈ O n t i
 trapezi t ɹ ɑ p ˈ A t s i
@@ -157,9 +174,11 @@ ulrica ˈ u l ɹ i k ə
 vasco v ˈ ɑ s k O
 velaria v A l ˈ ɑ ɹ j ə
 venn v ˈ ɛ n
+village's v ˈ ɪ l ɪ ʤ ɪ z
 visits v ˈ ɪ z ə t s
 vittoria v i t ˈ ɔ ɹ j ə
 wanted w ˈ ɑ n t ɪ d
+wants w ˈ ɑ n t s
 washed w ˈ ɔ ʃ t
 water's w ˈ ɔ ɾ ə ɹ z
 what's w ˌ ʌ t s

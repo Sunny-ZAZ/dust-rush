@@ -1,0 +1,193 @@
+# Le api non dormono | The Bees Don’t Sleep | Ambra
+== ambra1 ; cast=miele ; at=60,-50
+* largo
+miele serio: No sudden moves. They’re watching you.
+io paura: Who is?
+miele dolce: Four thousand of my closest friends. Ambra Fusco. I keep the high hives. And since the wind stopped, they’ve been dancing at night.
+io curioso: Is that bad?
+miele triste: Bees dance to tell each other the way home. They’re dancing the same map, over and over, and there’s no hive at the end of it. Somebody moved one, and nobody told them.
+io deciso: Then let’s go and find it for them.
+-- segui ; npc=miele ; path=64,-58/70,-66/78,-68/84,-60 ; o=Segui Ambra e le sue api
+> miele dolce: Walk slowly, speak sweetly, and nobody gets stung.
+> io ironico: And if I sneeze?
+> miele serio: Then it’s been lovely knowing you.
+-- cerca ; o=Raccogli la cera lasciata dallo sciame ; p=90,-52/84,-46/76,-50/70,-40
+> miele meraviglia: This wax is old. It’s got a thumbprint in it.
+> io dolce: Somebody was looking after them, before you.
+-- difendi ; at=74,-48 ; t=70 ; w=guscio,guscio/sentinella,guscio/sentinella,sentinella ; o=Proteggi lo sciame che trasloca
+> miele deciso: Don’t you dare step on that queen!
+== ambra2 ; cast=miele ; at=74,-46
+miele gioia: They’ve stopped dancing. Do you hear that? That’s four thousand people being relieved.
+io sorriso: What will you call the hive?
+miele dolce: Whatever they tell me to. Here. Honey. It’s older than both of us, and it’s never gone off. Some things just wait for you.
+# Prova generale | Dress Rehearsal | Ottavia
+== ottavia1 ; cast=sipario ; at=-20,-34
+* gru
+sipario entusiasta: At last! My audience! You’re late, sit down, don’t cough!
+io dubbio: There aren’t any chairs.
+sipario ironico: Imagine them. I do. Ottavia Quinta, lead actress. Tonight’s play has three acts, and I’ve lost the props, the lights, and the villain.
+io ironico: That sounds like most of it.
+sipario triste: I’ve still got the ending. I’ve had the ending for years. It’s the only page that didn’t blow away.
+-- cerca ; o=Recupera gli oggetti di scena ; p=-30,-42/-40,-36/-44,-24/-36,-14/-26,-20
+> sipario entusiasta: The crown! It’s cardboard! Bow anyway!
+> sipario gioia: The letter from act two! Don’t read it, you’ll spoil it for me!
+> io curioso: There’s a second script here. With someone else’s notes.
+-- luci ; o=Accendi le luci della ribalta ; p=-24,-34/-28,-40/-20,-44/-14,-38
+> sipario deciso: More! I want to be seen from the other islands!
+-- lotta ; at=-22,-40 ; w=guscio,guscio,guscio/alfiere ; o=Affronta il cattivo del terzo atto
+> sipario grido: The villain! He’s improvising! Marvellous!
+== ottavia2 ; cast=sipario ; at=-20,-36
+* cielo sera
+sipario triste: And then the queen says: ‘Leave the door open. I’m not finished being missed.’ Curtain.
+io dolce: That’s beautiful.
+sipario pianto: Isn’t it? Now you may applaud.
+# Tutti i gatti di Velaria | Every Cat in Velaria | Mina
+== mina1 ; cast=gatto ; at=18,24
+* largo
+gatto serio: Shh. You’re standing in somebody’s territory.
+io curioso: Whose?
+gatto ironico: Mister Pudding’s. He’s very strict. Mina Soriani. I look after the roofs, and everyone who naps on them.
+gatto triste: Five of mine haven’t come home. Cats don’t get lost. They get stubborn. But never five at once.
+io deciso: Where do they like to go?
+gatto pensa: Wherever they’ve been told not to.
+-- cerca ; o=Trova i cinque gatti testardi ; p=34,30/44,18/30,44/8,40/-10,34
+> gatto gioia: That’s Button! She’ll follow you. No, she won’t. Well, she’ll follow herself.
+> io sorriso: This one’s asleep on a shell of the Unmoved.
+> gatto risata: Then it wasn’t an enemy. It was a cushion.
+-- anelli ; p=8,14,30/20,18,24/32,20,14/40,20,0/34,18,-12/20,16,-16/6,14,-8 ; t=60 ; o=Insegui Mister Pudding sui tetti
+> gatto grido: He’s showing off! Don’t let him know that you’re impressed!
+== mina2 ; cast=gatto ; at=16,22
+gatto dolce: All home. They were guarding something, you know. A blanket, in the grass. Someone small used to sleep there.
+io triste: Tam, perhaps.
+gatto dolce: Cats never forget who scratched them behind the ears. The Knot should have asked them.
+# Ghiaccio sottile | Thin Ice | Greta
+== greta1 ; cast=pattini ; at=-30,-70
+* largo
+pattini entusiasta: Out of the way! I can’t stop!
+io paura: Why can’t you stop?
+pattini risata: Because I never learned how! Greta Lamini, queen of the frozen lake! I only do forwards!
+pattini serio: Only, there’s a crack in the ice. It’s been following me. I turn left, it turns left. I think it wants to race.
+io ironico: You’ve got strange friends.
+pattini sorriso: I’ve got one now, haven’t I?
+-- anelli ; p=-30,10,-74/-42,13,-84/-56,15,-88/-68,15,-80/-70,14,-66/-58,13,-56/-42,11,-58 ; t=55 ; o=Corri contro la crepa nel ghiaccio
+> pattini gioia: Faster! It’s gaining on you!
+-- lotta ; at=-46,-72 ; w=medusa,medusa/medusa,sentinella,medusa/alfiere ; o=Scopri cosa si muove sotto il ghiaccio
+> pattini paura: It’s not a crack! It’s a tail!
+== greta2 ; cast=pattini ; at=-40,-70
+pattini gioia: Did you see that? I stopped! I stopped all by myself!
+io risata: You hit a tree.
+pattini dolce: Yes. But I meant to.
+# Farina e tempesta | Flour and Storm | Nora
+== nora1 ; cast=mulino ; at=60,72
+* gru
+mulino serio: No wind, no mill. No mill, no flour. No flour, and Bruna starts throwing pans.
+io curioso: Can’t you turn it by hand?
+mulino ironico: I did. Yesterday. Look at my arms. Nora Macina. I’ve got a mill the size of a chapel, and a stone that’s heavier than my regrets.
+mulino pensa: There’s an old trick. You catch a gust in a mirror, my father used to say. I thought he’d been at the cider.
+io deciso: Let’s find out.
+-- specchi ; at=64,66 ; n=4 ; o=Cattura una folata con gli specchi del mulino
+> mulino dubbio: It’s only light, though. Light doesn’t push.
+> mulino sorpresa: It’s turning. It’s turning! I owe that man an apology!
+-- difendi ; at=58,64 ; t=75 ; w=guscio,guscio,guscio/sentinella,guscio/sentinella,sentinella ; o=Difendi il mulino finché macina
+> mulino deciso: Twenty sacks! Then they can have the shed!
+== nora2 ; cast=mulino ; at=58,70
+mulino gioia: Twenty sacks, and one for you. Don’t say that I never gave you anything that makes you sneeze.
+io dolce: What was his name? Your father?
+mulino sorriso: Bruno. And I remember every single thing about him. You’ve made me rather proud of that.
+# La partita sospesa | The Adjourned Game | Ginevra
+== ginevra1 ; cast=scacco ; at=26,-46
+* largo
+scacco serio: Sit. You’re playing black.
+io dubbio: I don’t know how to play.
+scacco ironico: Good. Then you won’t be disappointed. Ginevra Alfieri. Undefeated. Except for this one, which was never finished.
+io curioso: Who were you playing?
+scacco triste: That’s the trouble. The other chair’s been empty for as long as I remember, and I keep finding that it’s my move.
+-- eco ; at=30,-52 ; n=5 ; o=Ricostruisci le mosse mancanti
+> scacco serio: Each bell is a square. Listen to how they thought.
+> scacco sorpresa: They sacrificed the queen? Who does that?
+> scacco meraviglia: Somebody who was winning.
+-- lotta ; at=30,-54 ; w=guscio,guscio,guscio,guscio/sentinella,sentinella/alfiere,alfiere ; o=Sconfiggi i pezzi di pietra
+> scacco deciso: Pawns first! Then the towers! Then the knights!
+== ginevra2 ; cast=scacco ; at=26,-46
+scacco risata: Checkmate in four. Against me! After all this time!
+io sorriso: You’ve lost, and you’re laughing.
+scacco pianto: I’ve been waiting years to lose to them. Now I can finally ask for a rematch.
+# Bucato difficile | A Difficult Wash | Lidia
+== lidia1 ; cast=sapone ; at=-40,48
+* largo
+sapone entusiasta: Mind the sheets! That’s the whole village’s dignity on that line!
+io curioso: How do you dry it, without any wind?
+sapone triste: I don’t. It’s been damp since the day everything stopped. Lidia Bolla. My good wind’s gone, and people are starting to smell of soup.
+sapone pensa: There’s a shirt here that isn’t anybody’s. I’ve washed it every week for years. I can’t find who it fits.
+io dolce: Let’s chase you up a breeze. Then we’ll worry about the shirt.
+-- anelli ; p=-40,12,44/-30,16,34/-18,18,26/-24,20,12/-38,20,6/-50,18,16/-54,15,30 ; t=60 ; o=Riporta un filo di vento ai panni stesi
+> sapone gioia: They’re moving! The pillowcases are moving!
+-- cerca ; o=Recupera i panni volati via ; p=-58,36/-64,28/-54,14/-44,8/-34,20
+> sapone paura: Those are the mayor’s! Don’t look at them!
+> io ironico: I’ve already forgotten them.
+== lidia2 ; cast=sapone ; at=-40,46
+sapone meraviglia: It’s got a name inside the collar, now that it’s dry. Perrin. It’s been wet for so long that I couldn’t read it.
+io dolce: Hang it by the bench. He’ll know where to look.
+sapone pianto: I ironed it. It seemed only right.
+# L’assedio delle rose | The Siege of the Roses | Rosalba
+== rosalba1 ; cast=rosa ; at=-6,58
+* gru
+rosa serio: Not on the grass. The grass is sleeping.
+io paura: Sorry!
+rosa dolce: Rosalba Spina. My roses have won three sieges. They’re about to lose to an infestation of walking rockery.
+io curioso: You could move them.
+rosa ironico: You don’t move a rose. You negotiate. And this one hasn’t bloomed since before I was born. I’ve promised her that I’d be here when she does.
+-- difendi ; at=-10,64 ; t=85 ; w=guscio,guscio,guscio/sentinella,guscio,guscio/sentinella,sentinella/alfiere ; o=Quarto assedio: difendi il roseto
+> rosa grido: That’s a thirty-year-old climber, you brute!
+> io deciso: Not one petal!
+> rosa risata: You’ve got the makings of a gardener! Or a wall!
+-- luci ; o=Scalda le radici con le lanterne ; p=-2,70/-12,74/-20,66/-16,56
+> rosa dolce: Gently. They don’t like being rushed. Who does?
+== rosalba2 ; cast=rosa ; at=-8,62
+* luce
+rosa meraviglia: Look. Look at her. She’s white. I’d always wondered.
+io dolce: What’s she called?
+rosa pianto: The label’s been blank for years. It’s just come up again, like ink. ‘For Mave, who lights the way.’
+# Il muro storto | The Crooked Wall | Oreste
+== oreste1 ; cast=muro ; at=44,56
+* largo
+muro serio: It’s not crooked. The hill’s crooked.
+io ironico: The hill’s leaning on it.
+muro ironico: That’s called teamwork. Oreste Mattoni. I build towers that shouldn’t stand, and they do, out of spite.
+muro triste: But this wall falls down every night. Same stone, same place. I put it back, and in the morning it’s lying in the grass, very politely, to one side.
+io curioso: As if somebody had moved it.
+muro pensa: As if somebody wanted to get through.
+-- cerca ; o=Trova le pietre spostate con cura ; p=52,62/60,54/56,44/40,46/36,60
+> muro dubbio: This one’s been dusted. Who dusts a stone?
+> io pensa: They’re in a line. It’s not a pile. It’s a path.
+> muro sorpresa: There was a gate here. I built over a gate!
+-- lotta ; at=48,60 ; w=guscio,guscio/guscio,sentinella,guscio/sentinella,sentinella ; o=Affronta chi bussa al muro ogni notte
+> muro grido: Mind the mortar! It’s still wet!
+== oreste2 ; cast=muro ; at=46,54
+muro sorriso: Right. A gate it is. I’ll make it crooked, so that it feels at home.
+io dolce: What if they come back, whoever it was?
+muro dolce: Then they won’t have to knock.
+# Turno di notte | The Night Shift | Saverio
+== saverio1 ; cast=cura ; at=-18,20
+* cielo notte
+* largo
+cura serio: Sit down. Say ‘ah’. How long have you been falling out of the sky?
+io risata: Only the once!
+cura ironico: That’s what they all say. Saverio Polsi, doctor on call. I’ve been on call for eleven years. Nobody’s come to relieve me.
+cura triste: There’s a patient in my notes that I can’t place. ‘Checks on the others before sitting down. Prescribe rest. Will not listen.’ There isn’t a name.
+io dolce: That sounds like a lot of people I know.
+cura pensa: It does, doesn’t it? Help me with my rounds. I’d like to be sure that I haven’t lost anybody else.
+-- luci ; o=Fai il giro delle case con il dottore ; p=-24,28/-34,22/-32,8/-24,-4/-16,-12
+> cura dolce: One light on means they’re well. Two means bring soup.
+> io sorriso: This one’s got three.
+> cura risata: That’s Rocco. Three means he’s practising. Walk faster.
+-- cerca ; o=Raccogli le erbe del turno di notte ; p=-40,30/-46,18/-42,2/-30,-12
+> cura serio: The bitter one’s for fevers. The sweet one’s for people who say that they’re fine.
+> io ironico: Who gets the thorny one?
+> cura ironico: The ones who don’t come back for their check-up.
+-- difendi ; at=-26,14 ; t=75 ; w=medusa,guscio/sentinella,medusa/sentinella,guscio,guscio ; o=Proteggi l’infermeria
+> cura deciso: This is a place of healing! Hit them quietly!
+== saverio2 ; cast=cura ; at=-20,20
+cura sorriso: Everyone accounted for. Do you know, that’s the first time I’ve ever written that?
+io dolce: You should rest.
+cura risata: ‘Will not listen.’ Ah. So that’s who the patient was.
