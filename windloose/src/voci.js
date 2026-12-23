@@ -49,6 +49,16 @@ specchio:['The one on the left is me. No, the other left.','Look at me.','Elena.
 mulino:['Today we grind it fine. Very, very fine.','Turn!','Nora Macina. No wind, no flour. So I’ve got a personal grudge.',3,.92,1.02],
 gatto:['Wasn’t it mine? It is now.','Mine now.','Mina. The roofs are mine. You may use the stairs.',10,1.03,.98],
 funi:['The net? I gave it away.','Up we go!','Sofia Trapezi! Rule one: never look down. Rule two: smile!',7,1.02,1.08],
-cura:['Breathe in. Good. Now stop.','This may sting.','Doctor Polsi, night shift. You’re not dying. Not on my watch.',24,1,.98]};
+cura:['Breathe in. Good. Now stop.','This may sting.','Doctor Polsi, night shift. You’re not dying. Not on my watch.',24,1,.98],
+te:['Sit. The water is ready, and so am I.','Mind the steam.','Camelia Infusi. I keep a tea house that only opens at midnight. You look like someone who’s been walking a long time.',21,1,0.95],
+origami:['One sheet. A thousand wings.','Fold, and fly!','Ilaria Pieghi. I fold paper cranes. The others laugh, right up until they take off.',10,1,1],
+carillon:['Wind me one last time.','Watch me turn!','Odette Molla. I danced inside a music box for a very long time. The spring broke. I didn’t.',3,1,1],
+binario:['Eleven fifty-nine. Stand clear of the tracks.','Right on time.','Corrado Binari, last conductor on the night line. Tickets, please. Oh, I’m joking. Get on.',12,1,1],
+fungo:['Careful where you step. They’re waking up.','Up you go!','Silvia Boleti! I study mushrooms. This one’s safe, this one’s safe, and that one, please put that down.',4,1,1],
+nuvola:['Something big is biting. Hold on to me!','Got you!','Marina Lenza. I fish for clouds. You need patience, a long line, and somebody to hold your boots.',7,1,1],
+marmo:['A thousand years standing. Now fall.','Chip away!','Bianca Cavallari, sculptor. I don’t make statues. I just remove everything that isn’t one.',9,1,1],
+vessilli:['Raise them all! Let the whole sky see us!','Hold this ground!','Aurora Vessilli, standard bearer. When you can’t see the way, look for my colours.',2,1,1],
+pallone:['Up, up, up! No, wait. Down!','Brace yourself!','Ettore Quota, aeronaut. Entirely by accident. I was only holding the rope.',18,1,1],
+corvo:['The court is seated. The verdict is unanimous.','They remember faces.','Morgana Nerelli. I speak for the crows. They’ve been discussing you. Mostly kindly.',6,1,1]};
 /** Chiave stabile di una battuta: stesso testo, stesso file */
 export const chiave=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619)>>>0;return h.toString(36)};

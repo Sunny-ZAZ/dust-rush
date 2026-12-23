@@ -7,7 +7,7 @@ import shutil
 try: F=shutil.which('ffmpeg') or __import__('imageio_ffmpeg').get_ffmpeg_exe()
 except Exception: F='ffmpeg'
 for i,r in enumerate(json.load(open(J))):
-    if i%n!=k: continue
+    if i%n!=k or r.get('b',0)!=(int(sys.argv[6]) if len(sys.argv)>6 else 0): continue
     p=os.path.join(O,r['f']+'.mp3')
     if os.path.exists(p): continue
     g=t.generate(re.sub(r'(?<=[.,!?a-z])’(?=$|[\s.,?!])','',r['t'].replace('‘','')).replace('’',"'").replace('…','... '),sid=r['sid'],speed=r['sp']/r['pi']);x=np.array(g.samples,dtype=np.float32);sr=g.sample_rate
