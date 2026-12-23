@@ -1,0 +1,6 @@
+// Prepara la cartella per l'artefatto: voci in pacchi, niente file da sito. node tools/artefatto.mjs elenco.json cartella
+import fs from 'fs';const [,,el,out]=process.argv,P=new URL('../pub/',import.meta.url).pathname;
+fs.mkdirSync(out+'/v',{recursive:true});for(const d of['art','f','fonts','m','t'])fs.cpSync(P+d,out+'/'+d,{recursive:true,dereference:true});for(const f of['gioco.js','stile.css','blocco.js'])fs.copyFileSync(P+f,out+'/'+f);
+fs.writeFileSync(out+'/index.html',fs.readFileSync(P+'index.html','utf8').replace('<link rel="manifest" href="app.webmanifest">',''));
+fs.writeFileSync(out+'/config.js',"// Nell'artefatto si gioca come ospite; le voci stanno in pacchi (v/indice.json)\nwindow.WLC={url:'',chiave:'',accessi:['google','apple','facebook','discord','azure','twitter','email']};window.WLP=1;\n"+'');
+const I={};let n=0,b=[],l=0;const giu=()=>{if(l){fs.writeFileSync(`${out}/v/p${n++}.mp3`,Buffer.concat(b));b=[];l=0}};for(const k of new Set(JSON.parse(fs.readFileSync(el)).map(r=>r.f))){const d=fs.readFileSync(P+'v/'+k+'.mp3');I[k]=[n,l,d.length];b.push(d);l+=d.length;if(l>9e5)giu()}giu();fs.writeFileSync(out+'/v/indice.json',JSON.stringify(I));console.log(n,'pacchi',Object.keys(I).length,'voci');
