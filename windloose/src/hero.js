@@ -1,6 +1,6 @@
 import {T,C,V,TAU,cl,ss,lerp,rng,G,weave,blank,mat,paint,hx,mx,blade,grid,col,PHONE} from './kit.js';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-const L=new GLTFLoader(),bufs={};const load=async n=>{const b=await(bufs[n]??=fetch('m/'+n+'.glb').then(r=>r.arrayBuffer()));return(await L.parseAsync(b,'')).scene};
+const L=new GLTFLoader(),bufs={};L.register(p=>{p.textureLoader=new T.TextureLoader(p.options.manager);return{name:'wl_img'}});const load=async n=>{const b=await(bufs[n]??=fetch('m/'+n+'.glb').then(r=>r.arrayBuffer()));return(await L.parseAsync(b,'')).scene};
 export const FEM_ORDER=0;
 const bonesOf=q=>{const B={};q.traverse(o=>{if(o.isBone&&/^J_Bip/.test(o.name))B[o.name.slice(6)]=o});return B};
 /* o = {f, hair, hc:[scuro,chiaro,punta], eye:[scuro,chiaro], a (principale), b (secondo), lin, leg, boot, gem, skirt, coat, cape, tip} */
