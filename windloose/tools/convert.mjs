@@ -18,4 +18,4 @@ for(const t of R.listTextures()){const u=R.listMaterials().filter(m=>m.getBaseCo
 doc.createExtension(ALL_EXTENSIONS.find(e=>e.EXTENSION_NAME=='EXT_texture_webp')).setRequired(false);
 await doc.transform(prune({keepLeaves:true,keepAttributes:false}),dedup(),weld());
 await doc.transform(quantize({pattern:/^(NORMAL|TEXCOORD|JOINTS|WEIGHTS)/,quantizeNormal:10,quantizeTexcoord:14,quantizeWeight:8}));
-const b=await io.writeBinary(doc);fs.writeFileSync('pub/m/'+out+'.glb',b);console.log(out,(b.length/1e6).toFixed(2)+'MB',R.listMeshes().map(m=>m.getName()+':'+m.listPrimitives().length).join(' '),R.listMaterials().map(m=>m.getName().replace(/.*_00_/,'')).join())}));
+const b=await io.writeBinary(doc);fs.writeFileSync('modelli/m/'+out+'.glb',b);console.log(out,(b.length/1e6).toFixed(2)+'MB',R.listMeshes().map(m=>m.getName()+':'+m.listPrimitives().length).join(' '),R.listMaterials().map(m=>m.getName().replace(/.*_00_/,'')).join())}));

@@ -1,5 +1,5 @@
 // Storia originale. Il gemello scelto come compagno si chiama con il nome di un vento
-export const BRO={lei:{id:'lui',n:'Levante'},lui:{id:'lei',n:'Bora'}};
+export const BRO={lei:{id:'lui',n:'Aeron'},lui:{id:'lei',n:'Aera'}};
 const B='bro',N='Nadir',I='io';
 export const PROL=['Velaria has not touched the ground in a thousand years.','The islands stay aloft because the Great Wind holds them, and the Great Wind is held in place by a Knot.','One night, someone cut it.','Where the air stood still, the stone learned to walk. People call them the Unmoved.'];
 export const Q=[

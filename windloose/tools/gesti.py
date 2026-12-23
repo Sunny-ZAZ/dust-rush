@@ -45,6 +45,9 @@ def pezzo(k,a,b,passo=2,fine=0):
         d=np.array([(r@(P[f,I['lfoot']]-P[f,I['rfoot']]))[0] for f,r in zip(range(i,j),R)]);m=np.median(d);a_=np.clip((.25-m)/2/.86,0,.2);rz=lambda a:np.array([[np.cos(a),-np.sin(a),0],[np.sin(a),np.cos(a),0],[0,0,1.]])
         for l,sg in (('l',1),('r',-1)):
             for b_ in ('t','k'):G[l+b_]=rz(sg*a_)@G[l+b_]
+        # il viso resta all'altezza di chi ascolta: si toglie l'inclinazione media (gli attori leggevano a terra), non il movimento
+        p=np.arcsin(np.clip(G['e'][:,1,2],-1,1));d=-.02+.6*(p-p.mean())-p;rx=lambda a:np.stack([np.stack([1+0*a,0*a,0*a],-1),np.stack([0*a,np.cos(a),-np.sin(a)],-1),np.stack([0*a,np.sin(a),np.cos(a)],-1)],-2)
+        G['n']=G['n']@rx(-d*.45);G['e']=G['e']@rx(-d)
     q=locali(G)
     ft=(P[i:j,I['lfoot']]+P[i:j,I['rfoot']])/2;c=ft[-10:].mean(0) if fine else np.median(ft,0);o=((P[i:j,0]-c)[:,None]@np.swapaxes(R,-1,-2))[:,0]
     # leggera pulizia del tremolio dei marcatori
