@@ -6,8 +6,8 @@ const S=Math.sin,Co=Math.cos;
 export const POSES={
 idle:t=>({...REST,h:[0,.10,.025],s:[-.01+.012*S(t*1.7),0,-.03],c:[.02*S(t*1.7),-.06,0],u:[.012*S(t*1.7+.3),0,0],n:[0,.03,.01],e:[.01*S(t*.9),.07*S(t*.43),.02],rs:[0,0,.02*S(t*1.7)],ls:[0,0,-.02*S(t*1.7)],rt:[.02,-.10,.02],lt:[-.03,.16,-.08],lk:[-.08,0,0],lp:[.06,.08,0],rk:[-.03,0,0],ra:[.03+.02*S(t*1.7),0,-1.31],la:[.03-.02*S(t*1.7),0,1.31]}),
 run:(p,k,ln)=>{// p fase, k 0 camminata..1 corsa..1.6 scatto
-const s=S(p),c=Co(p),A=lerp(.42,.82,cl(k)),kn=q=>-(.12+lerp(.75,1.45,cl(k))*Math.pow(Math.max(0,S(q)),1.4)+.12*Math.max(0,-S(q+.6)));const L=lerp(.05,.20,cl(k))+Math.max(0,k-1)*.16,arm=lerp(.42,.75,cl(k)),bend=lerp(.45,1.45,cl(k));
-return{h:[-L*.55,-s*.13*(.6+k*.4),c*.045],s:[-L*.4,s*.10,-c*.03],c:[-L*.3,s*.16,-c*.02],u:[0,s*.08,0],n:[L*.45,-s*.09,0],e:[L*.6,-s*.12,0],rt:[c*A+L*.55+.12*cl(k),-.02,.02],lt:[-c*A+L*.55+.12*cl(k),.02,-.02],rk:[kn(p+2.55),0,0],lk:[kn(p+2.55+Math.PI),0,0],rp:[.25*Math.max(0,c)-.34*Math.max(0,-c),0,0],lp:[.25*Math.max(0,-c)-.34*Math.max(0,c),0,0],ra:[-c*arm+.05,.0,-1.24],la:[c*arm+.05,0,1.24],rf:[0,bend+.2*-c,0],lf:[0,-bend-.2*c,0],rs:[0,-c*.08,0],ls:[0,-c*.08,0]}},
+const s=S(p),c=Co(p),A=lerp(.40,.66,cl(k))+Math.max(0,k-1)*.12,/* ginocchio: si chiude mentre la gamba torna avanti, si distende poco prima dell'appoggio, cede appena sotto il peso */kn=q=>-(.08+lerp(.92,1.60,cl(k))*Math.pow(.5+.5*Co(q+1.2),2.2)+lerp(.08,.14,cl(k))*Math.max(0,S(q-.25)));const L=lerp(.05,.20,cl(k))+Math.max(0,k-1)*.16,arm=lerp(.42,.75,cl(k)),bend=lerp(.45,1.45,cl(k));
+return{h:[-L*.55,-s*.13*(.6+k*.4),c*.045],s:[-L*.4,s*.10,-c*.03],c:[-L*.3,s*.16,-c*.02],u:[0,s*.08,0],n:[L*.45,-s*.09,0],e:[L*.6,-s*.12,0],rt:[c*A+L*.55+.10*cl(k),-.02,.02],lt:[-c*A+L*.55+.10*cl(k),.02,-.02],rk:[kn(p),0,0],lk:[kn(p+Math.PI),0,0],rp:[.22*Math.max(0,Co(p-.5))-.52*Math.max(0,Co(p+2.6)),0,0],lp:[.22*Math.max(0,-Co(p-.5))-.52*Math.max(0,-Co(p+2.6)),0,0],ra:[-c*arm+.05,.0,-1.24],la:[c*arm+.05,0,1.24],rf:[0,bend+.2*-c,0],lf:[0,-bend-.2*c,0],rs:[0,-c*.08,0],ls:[0,-c*.08,0]}},
 jump:{h:[-.05,0,0],s:[-.05,0,0],c:[.05,0,0],e:[.05,0,0],ra:[-.35,0,-1.0],la:[.9,0,1.15],rf:[0,.7,0],lf:[0,-.9,0],rt:[1.05,0,0],rk:[-1.45,0,0],lt:[-.25,0,0],lk:[-.35,0,0],rp:[-.4,0,0],lp:[-.6,0,0]},
 fall:t=>({h:[-.12,0,0],s:[-.05,0,0],c:[.08,0,0],e:[-.12,0,0],ra:[-.2,.1,-.45+.05*S(t*7)],la:[-.2,-.1,.45-.05*S(t*7)],rf:[0,.45,0],lf:[0,-.45,0],rt:[.35,0,.06],rk:[-.65,0,0],lt:[.05,0,-.08],lk:[-.35,0,0],rp:[-.35,0,0],lp:[-.5,0,0]}),
 land:{h:[-.32,0,0],s:[-.2,0,0],c:[-.1,0,0],e:[.3,0,0],ra:[-.5,0,-1.0],la:[-.5,0,1.0],rf:[0,.4,0],lf:[0,-.4,0],rt:[1.35,-.12,.05],rk:[-1.75,0,0],rp:[.68,0,0],lt:[1.1,.14,-.05],lk:[-1.6,0,0],lp:[.75,0,0]},
@@ -65,6 +65,14 @@ export const DUE=f=>f=='due'||f=='pugni',LONT=f=>f=='magia'||f=='arco';
 export const GRIP=f=>({due:[1.25,1.25],pugni:[.05,.05],arco:[.12,.3]})[f]||[1.25,.45];
 /** Quattro scuole: un'arma dell'Anemoscopio va a chi combatte in quel modo */
 export const SCUOLA={spada:'Lame',fioretto:'Lame',asta:'Aste',falce:'Aste',due:'Coppie',pugni:'Coppie',magia:'Correnti',arco:'Correnti'};
+/** Peso delle parti: il bacino comanda, busto e testa seguono, mani per ultime. È quello che toglie l'aria da burattino */
+const PESO={h:1.25,s:1.1,c:.95,u:.88,n:.78,e:.72,rs:.95,ls:.95,ra:.92,la:.92,rf:.78,lf:.78,rm:.62,lm:.62,rt:1.25,lt:1.25,rk:1.25,lk:1.25,rp:1.1,lp:1.1};
+/** Gesti spontanei da fermo */
+const I0=t=>POSES.idle(t),mis=(o,k=1)=>({...I0(0),...o}),GESTI=[
+[[0,I0(0)],[.7,mis({s:[0,.12,0],c:[0,.16,0],n:[0,.22,0],e:[-.04,.42,.05]})],[2.1,mis({s:[0,.12,0],c:[0,.17,0],n:[.02,.22,0],e:[-.02,.46,.05]})],[2.9,mis({s:[0,-.10,0],c:[0,-.15,0],n:[0,-.2,0],e:[-.10,-.38,-.05]})],[4.2,mis({s:[0,-.10,0],c:[0,-.15,0],n:[0,-.2,0],e:[-.06,-.42,-.05]})],[5.1,I0(0)]],
+[[0,I0(0)],[.8,mis({h:[0,-.10,-.05],s:[0,.05,.05],c:[0,.06,.04],rt:[-.03,-.18,.09],lt:[.03,.08,.02],e:[.06,-.1,-.06]})],[3.4,mis({h:[0,-.10,-.05],s:[.02,.05,.05],c:[.02,.06,.04],rt:[-.03,-.18,.09],lt:[.03,.08,.02],e:[.02,.14,-.04]})],[4.3,I0(0)]],
+[[0,I0(0)],[.8,mis({ra:[.5,.1,-1.15],rf:[0,1.7,.2],rm:[.1,0,.1],la:[.42,-.1,1.15],lf:[0,-1.55,-.2],n:[.12,0,0],e:[.26,-.12,0]})],[2.4,mis({ra:[.52,.1,-1.13],rf:[0,1.78,.2],rm:[-.3,0,.1],la:[.42,-.1,1.15],lf:[0,-1.55,-.2],n:[.12,0,0],e:[.28,-.06,.03]})],[3.4,I0(0)]],
+[[0,I0(0)],[.6,mis({c:[-.08,0,0],u:[-.08,0,0],rs:[0,0,.14],ls:[0,0,-.14],e:[-.12,0,0],ra:[-.12,0,-1.2],la:[-.12,0,1.2]})],[1.5,mis({c:[-.10,0,0],u:[-.10,0,0],rs:[0,0,.18],ls:[0,0,-.18],e:[-.16,0,.02],ra:[-.16,0,-1.16],la:[-.16,0,1.16]})],[2.4,mis({c:[.04,0,0],u:[.03,0,0],rs:[0,0,-.05],ls:[0,0,.05],e:[.06,0,0]})],[3.2,I0(0)]]];
 const e0=new T.Euler(),q0=new T.Quaternion(),q1=new T.Quaternion(),v0=V(),v1=V(),v2=V(),Q=a=>q0.setFromEuler(e0.set(a[0],a[1],a[2]));
 /** Animatore: ogni osso insegue la posa con smorzamento, quindi non esistono scatti fra un gesto e l'altro */
 const NOMI='BRW_Angry BRW_Fun BRW_Joy BRW_Sorrow BRW_Surprised EYE_Close EYE_Close_R EYE_Close_L EYE_Joy EYE_Angry EYE_Sorrow EYE_Surprised MTH_Up MTH_Down MTH_Angry MTH_Fun MTH_Joy MTH_Sorrow MTH_Surprised MTH_A MTH_I MTH_U MTH_E MTH_O'.split(' '),IX=Object.fromEntries(NOMI.map((n,i)=>[n,i]));
@@ -79,21 +87,26 @@ this.fg=['R','L'].map(s=>['Index','Middle','Ring','Little'].flatMap((f,i)=>[1,2,
 play(keys,sp=1,o={}){this.clip={k:keys,t:0,sp,dur:keys.at(-1)[0]+(o.tail??.18),hold:o.hold}}
 sample(k,t){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const u=(t-k[i-1][0])/(k[i][0]-k[i-1][0]),f=i==1?u*u*(2.2-1.2*u):1-Math.pow(1-u,3),a=k[i-1][1],b=k[i][1],o={};for(const n in N){const x=a[n]||REST[n]||Z,y=b[n]||REST[n]||Z;o[n]=[lerp(x[0],y[0],f),lerp(x[1],y[1],f),lerp(x[2],y[2],f)]}return o}return k.at(-1)[1]}
 /** st: {mode, speed, k, guard, pose, lean, look, vel, climb, sp} */
-update(dt,st){const H=this.H;this.t+=dt;let p,k=13,air=0;if(this.clip){const c=this.clip;c.t+=dt*c.sp;p=this.sample(c.k,c.t);k=c.t<.05?20:30;if(c.t>c.dur&&!c.hold)this.clip=null}
+update(dt,st){const H=this.H;this.t+=dt;let p,k=13,air=0;
+{const q=st.mode=='idle'&&!st.guard&&!st.pose&&!st.air&&!st.talk;if(this.clip?.gesto&&!q)this.clip=null;if(!q||this.clip)this.fermo=0;else if((this.fermo=(this.fermo||0)+dt)>(this.pausa??=5+Math.random()*5)){this.pausa=6+Math.random()*7;this.gn=((this.gn??Math.random()*4|0)+1+(Math.random()*3|0))%4;this.play(GESTI[this.gn]);this.clip.gesto=1}}if(this.clip){const c=this.clip;c.t+=dt*c.sp;p=this.sample(c.k,c.t);k=c.gesto?6:c.t<.05?20:30;if(c.t>c.dur&&!c.hold)this.clip=null}
 else if(st.pose){p=typeof st.pose=='function'?st.pose(this.t):st.pose;k=st.k||9}
 else if(st.mode=='run'){const sp=st.speed,w=sp<3?sp/3*.0+lerp(5.2,8.2,cl(sp/3.2)):lerp(8.6,13.2,cl((sp-3)/7));this.ph+=dt*w;const kk=sp<3.2?sp/3.2*.45:lerp(.75,1.6,cl((sp-3.2)/6.5));p=POSES.run(this.ph,kk);k=16}
 else if(st.mode=='air'){p=st.vy>0?POSES.jump:POSES.fall(this.t);k=9;air=1}
 else if(st.mode=='fly'){p=POSES.fly(this.t,st.sp,st.climb);k=6;air=1}
 else p=st.guard?POSES['g_'+(st.guard)](this.t):POSES.idle(this.t);
 if(st.air)air=1;
-this.lean=damp(this.lean,st.lean||0,7,dt);const f=1-Math.exp(-k*dt);
-for(const [n,b] of this.b){const a=p[n]||REST[n]||Z;Q(a);if(n=='h'&&this.lean){q1.setFromEuler(e0.set(0,0,this.lean));q0.premultiply(q1)}if(n=='e'||n=='n'){const L=st.look;if(L){q1.setFromEuler(e0.set(L[1]*.5,L[0]*.5,0));q0.multiply(q1)}}b.quaternion.slerp(q0,f)}
+this.lean=damp(this.lean,st.lean||0,7,dt);const pesi=this.clip&&!this.clip.gesto?.35:1;
+// spinta e frenata: il corpo va avanti quando accelera e resta indietro quando si ferma
+{const v=st.vel;if(v&&!st.air&&dt>0){const y=H.root.rotation.y,fw=v.x*Math.sin(y)+v.z*Math.cos(y),a=cl((fw-(this.vf??fw))/dt/38,-1,1);this.vf=fw;this.acc=damp(this.acc||0,a,a*(this.acc||0)<0?16:7,dt)}else this.acc=damp(this.acc||0,0,8,dt)}
+// lo sguardo arriva prima degli occhi e poi della testa, senza scatti
+{const L=st.look;this.lk??=[0,0];this.lk[0]=damp(this.lk[0],L?L[0]:0,6,dt);this.lk[1]=damp(this.lk[1],L?L[1]:0,6,dt)}
+for(const [n,b] of this.b){const a=p[n]||REST[n]||Z;Q(a);if(n=='h'&&this.lean){q1.setFromEuler(e0.set(0,0,this.lean));q0.premultiply(q1)}if((n=='h'||n=='s')&&Math.abs(this.acc)>.01&&!this.clip){q1.setFromEuler(e0.set(-this.acc*(n=='h'?.20:.12),0,0));q0.multiply(q1)}if(n=='e'||n=='n'){const L=this.lk;if(L[0]||L[1]){q1.setFromEuler(e0.set(L[1]*.5,L[0]*.5,0));q0.multiply(q1)}}b.quaternion.slerp(q0,1-Math.exp(-k*lerp(1,PESO[n]||1,pesi)*dt))}
 for(let i=0;i<2;i++){this.grip[i]=damp(this.grip[i],st.grip?.[i]??.28,14,dt);for(const [b,s,j,fi] of this.fg[i])b.rotation.set(0,0,s*this.grip[i]*(1+fi*.05)*(j==1?.9:1.15))}
 // bacino all'altezza del piede più basso + piedi adattati al pendio
 const hips=H.B.C_Hips;hips.position.x=this.hipR.x;hips.position.z=this.hipR.z;hips.position.y=this.hipR.y;
-H.root.updateMatrixWorld(true);const ry=H.root.position.y;const L=H.B.L_Foot.getWorldPosition(v0),R=H.B.R_Foot.getWorldPosition(v1),tl=H.B.L_ToeBase.getWorldPosition(v2).y;const tr=H.B.R_ToeBase.getWorldPosition(v2).y,lo=Math.min(L.y-.085,R.y-.085,tl-.022,tr-.022)-ry;let gl=0,gr=0;if(!air&&st.slope){gl=cl(hAt(L.x,L.z)-ry,-.3,.3);gr=cl(hAt(R.x,R.z)-ry,-.3,.3)}
-const want=air?0:-lo+Math.min(gl,gr);this.gy=damp(this.gy,want,air?6:22,dt);hips.position.y=this.hipR.y+this.gy/(H.o.h||1);
-if(!air&&st.slope){const m=Math.min(gl,gr);this.foot[0]=damp(this.foot[0],gr-m,14,dt);this.foot[1]=damp(this.foot[1],gl-m,14,dt)}else{this.foot[0]=damp(this.foot[0],0,14,dt);this.foot[1]=damp(this.foot[1],0,14,dt)}
+H.root.updateMatrixWorld(true);const ry=H.root.position.y;const L=H.B.L_Foot.getWorldPosition(v0),R=H.B.R_Foot.getWorldPosition(v1),tl=H.B.L_ToeBase.getWorldPosition(v2).y;const tr=H.B.R_ToeBase.getWorldPosition(v2).y,lo=Math.min(L.y-.085,R.y-.085,tl-.022,tr-.022)-ry;let gl=0,gr=0;if(!air&&st.slope){gl=cl(hAt(L.x,L.z)-ry,-.3,.3);gr=cl(hAt(R.x,R.z)-ry,-.3,.3);if(st.mode=='run'){const Lo=Math.min(L.y,R.y);gl*=1-ss(.02,.16,L.y-Lo);gr*=1-ss(.02,.16,R.y-Lo);gl=cl(gl,-.12,.2);gr=cl(gr,-.12,.2)}}
+const salto=st.mode=='run'&&!this.clip&&st.speed>3.4?Math.pow(Math.abs(S(this.ph+.35)),1.6)*lerp(.045,.10,cl((st.speed-3.4)/6)):0;const want=air?0:-lo+Math.min(gl,gr)+salto;this.gy=damp(this.gy,want,air?6:22,dt);hips.position.y=this.hipR.y+this.gy/(H.o.h||1);
+if(!air&&st.slope){const m=Math.min(gl,gr);/* solo il piede appoggiato segue il pendio: quello in aria resta alla falcata */const Lo=Math.min(L.y,R.y),wR=1-ss(.03,.20,R.y-Lo),wL=1-ss(.03,.20,L.y-Lo),q=st.mode=='run'?.6:1;this.foot[0]=damp(this.foot[0],(gr-m)*wR*q,16,dt);this.foot[1]=damp(this.foot[1],(gl-m)*wL*q,16,dt)}else{this.foot[0]=damp(this.foot[0],0,14,dt);this.foot[1]=damp(this.foot[1],0,14,dt)}
 ['R','L'].forEach((s,i)=>{if(this.foot[i]>.005){const a=Math.acos(cl(1-this.foot[i]/.86,-1,1));H.B[s+'_UpperLeg'].rotateX(a);H.B[s+'_LowerLeg'].rotateX(-2*a);H.B[s+'_Foot'].rotateX(a)}});
 // stoffe e capelli: ritardo rispetto alla velocità
 const vel=st.vel||v2.set(0,0,0);v0.copy(vel).applyAxisAngle(v1.set(0,1,0),-H.root.rotation.y);v0.x=-v0.x;v0.z=-v0.z;v0.multiplyScalar(-.085);v0.z=cl(v0.z,-.15,.95);v0.x=cl(v0.x,-.6,.6);v0.y=cl(v0.y,-.8,.9);
