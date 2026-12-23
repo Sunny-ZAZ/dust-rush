@@ -1,6 +1,6 @@
 // Storia originale. Il gemello scelto come compagno si chiama con il nome di un vento
 export const BRO={lei:{id:'lui',n:'Levante'},lui:{id:'lei',n:'Bora'}};
-const B='bro',N='Nadir Holm',I='io';
+const B='bro',N='Nadir',I='io';
 export const PROL=['Velaria has not touched the ground in a thousand years.','The islands stay aloft because the Great Wind holds them, and the Great Wind is held in place by a Knot.','One night, someone cut it.','Where the air stood still, the stone learned to walk. People call them the Unmoved.'];
 export const Q=[
 {id:'risveglio',t:'Il mattino senza vento',go:'bro',o:['Parla con {bro}'],r:300,k:'parla',d:[[B,'You’re on your feet. Good. Then the fall wasn’t that high.',0],[I,'What happened to the wind?',0],[B,'It stopped last night. All at once, like a voice in the middle of a sentence.',3],[B,'The Wings still work, if you run. But something is moving down in the meadows, and yesterday it was a wall.',0]]},

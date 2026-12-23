@@ -3,7 +3,7 @@
 import {Q,PROL,TALK} from './story.js';
 const q=(id,k,i)=>Q.find(o=>o.id==id)[k][i],D=(id,i)=>q(id,'d',i),A=(id,i)=>q(id,'after',i),N=i=>['narra',PROL[i],0];
 const cu=(w,s=.42,o={})=>({k:'cu',w,s,...o}),os=(w,o,s=1,x={})=>({k:'os',w,o,s,...x}),xy=(a,b,la,lb,o={})=>({k:'xy',a,b,la,lb:lb||la,...o});
-const B='bro',I='io',H='Nadir Holm';
+const B='bro',I='io',H='Nadir';
 /** dialogo semplice: campo largo, controcampi e primi piani alternati */
 export const conv=L=>L.map((l,i)=>{const w=l[0]==H?'nadir':l[0],o=w==I?(L.find(q=>q[0]!=I)?.[0]==H?'nadir':B):I;return{say:l,cam:i%3==0?os(w,o,i%2?-1:1):i%3==1?cu(w,i%2?.5:-.45):cu(w,-.3,{d:1.05})}});
 const due=(x={})=>({io:{at:[0,.85],yaw:Math.PI,to:B},bro:{at:[-.1,-.85],yaw:0,to:I},...x});

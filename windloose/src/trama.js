@@ -6,7 +6,7 @@ export const EP=leggi(a+'\n'+b);const TOT=e=>e.s.length,ANG=a=>Math.atan2(Math.s
 const DOPO=(e,s)=>EP[e].s.findIndex(q=>q.id==s);
 export const trama=(g,o)=>{const {sc,find,spawn,rmF,npcs,hero,wings,solid,comp}=o;const S=()=>g.S;let run=null,passo=0,coda=[],prox=0,bk=null,att=0,occupato=0,tieni=0;const TR={corr:[],EP,get run(){return run}};
 let AT=null;const ep=()=>AT||EP[S().ep],ix=()=>AT?AT.i:S().st,st=()=>ep()?.s[ix()];TR.attiva=()=>!!AT||!!ep()&&!S().pausa;Object.defineProperty(TR,'att',{get:()=>AT});TR.fine=()=>S().ep>=EP.length;
-const nome=w=>w=='io'?'Traveller':w=='bro'?g.bro().n:w=='nadir'?'Nadir Holm':byId[w]?.n||w,vid=w=>w=='io'?S().trav:w=='bro'?g.bro().id:w=='nadir'?'lino':w=='narra'?'n':w;TR.nome=nome;TR.vid=vid;
+const nome=w=>w=='io'?'Traveller':w=='bro'?g.bro().n:w=='nadir'?'Nadir':byId[w]?.n||w,vid=w=>w=='io'?S().trav:w=='bro'?g.bro().id:w=='nadir'?'lino':w=='narra'?'n':w;TR.nome=nome;TR.vid=vid;
 // ---------- battute mentre si gioca
 const di=(L,gap=.5)=>{for(const l of L)coda.push({...l,gap});const n=coda[0];if(n)audio.prepara([[n.t,vid(n.w)]])};
 const voci=()=>{if(bk&&g.T>bk.f)bk=null;if(!coda.length||g.cine||g.ult||g.paused||g.T<prox||audio.parla)return;const l=coda.shift();let d=l.t.length/14+1;bk={w:l.w,f:g.T+d};prox=g.T+d+l.gap;const me=bk;g.ui.sub(nome(l.w),l.t,d+.4);audio.voce(l.t,vid(l.w)).then(x=>{if(x>0&&bk==me){bk.f=g.T+x;prox=g.T+x+l.gap;g.ui.sub(nome(l.w),l.t,x+.5)}}).catch(()=>{});if(coda[0])audio.prepara([[coda[0].t,vid(coda[0].w)]])};

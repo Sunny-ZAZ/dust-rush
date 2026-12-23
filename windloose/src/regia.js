@@ -27,8 +27,8 @@ afferra:t=>({...R,h:[-.12+.03*S(t*2),0,0],ra:[1.5,.05,-1.12+.03*S(t*5)],rf:[0,.1
 braccia:t=>({...id(t),ra:[1.15,.2,-1.15],rf:[0,.7,.6],la:[1.15,-.2,1.15],lf:[0,-.7,-.6],c:[.08,0,0],e:[.22,0,0]})};
 const ANG=a=>Math.atan2(S(a),Math.cos(a)),VOLTI=['neutro','sorriso','serio','triste'];
 export const regia=(g,o)=>{const {sc,cam,P}=o;let X=null;const el=document.createElement('div');el.id='film';el.hidden=true;el.innerHTML='<i class="su"></i><i class="gi"></i><p><b></b><span></span></p><h1><b></b><small></small></h1><em></em><button>Salta</button>';document.querySelector('#hud').after(el);const $=q=>el.querySelector(q),nero=v=>$('em').style.opacity=v,att=ms=>new Promise(r=>setTimeout(r,ms));
-const testo=l=>{const p=$('p');X&&(X.pg=null);if(!l){p.classList.remove('on');return}p.className='on'+(l[0]=='narra'?' na':'');$('p b').textContent=l[0]=='narra'?'':l[0]=='Nadir Holm'?l[0]:g.TR.nome(l[0]);X.pg=pagine(l[1]);$('p span').textContent=X.pg[0][0]};
-const chi=w=>w=='Nadir Holm'?'nadir':w,vid=w=>w=='narra'?'n':w=='bro'?g.bro().id:w=='Nadir Holm'||w=='nadir'?'lino':w=='io'||!g.TR?g.S.trav||'lei':w;
+const testo=l=>{const p=$('p');X&&(X.pg=null);if(!l){p.classList.remove('on');return}p.className='on'+(l[0]=='narra'?' na':'');$('p b').textContent=l[0]=='narra'?'':l[0]=='Nadir'?l[0]:g.TR.nome(l[0]);X.pg=pagine(l[1]);$('p span').textContent=X.pg[0][0]};
+const chi=w=>w=='Nadir'?'nadir':w,vid=w=>w=='narra'?'n':w=='bro'?g.bro().id:w=='Nadir'||w=='nadir'?'lino':w=='io'||!g.TR?g.S.trav||'lei':w;
 /** origine e verso della scena, con funzioni per passare alle coordinate del mondo */
 const quadro=(b,yaw)=>{const y=hAt(b[0],b[1]),c=Math.cos(yaw),s=S(yaw);return{b,yaw,y,L:(x,h,z)=>V(b[0]+x*c+z*s,y+h,b[1]-x*s+z*c)}};
 const terra=(x,z,y)=>{const p=V(x,(y??hAt(x,z))+.4,z);return Math.max(hAt(x,z),collide(p,.05,1.6))};
