@@ -1,6 +1,6 @@
-import {lascia,T,C,V,TAU,cl,ss,lerp,rng,G,weave,blank,mat,paint,hx,mx,blade,grid,col,PHONE} from './kit.js';
+import {modello,lascia,T,C,V,TAU,cl,ss,lerp,rng,G,weave,blank,mat,paint,hx,mx,blade,grid,col,PHONE} from './kit.js';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';import {vesti,chiome} from './vesti.js';import {fili,ciocca,treccia,Molle} from './capelli.js';import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-const L=new GLTFLoader(),bufs={},tc=new Map();L.register(p=>{p.textureLoader=new T.TextureLoader(p.options.manager);return{name:'wl_img'}});const load=async n=>{const b=await(bufs[n]??=fetch('m/'+n+'.glb').then(r=>r.arrayBuffer()));const sc=(await L.parseAsync(b,'')).scene,V=new Map(),own=sc.userData.tx=[];
+const L=new GLTFLoader(),bufs={},tc=new Map();L.register(p=>{p.textureLoader=new T.TextureLoader(p.options.manager);return{name:'wl_img'}});const load=async n=>{const b=await(bufs[n]??=modello('m/'+n+'.glb'));const sc=(await L.parseAsync(b,'')).scene,V=new Map(),own=sc.userData.tx=[];
 // la stessa immagine serve a tutti i personaggi che usano quella base: una sola copia in memoria video
 sc.traverse(q=>{if(!q.isMesh)return;for(const m of[].concat(q.material)){const t=m.map;if(!t)continue;if(!V.has(t)){const k=n+':'+(t.name||t.source.data?.src||t.uuid);let c=tc.get(k);if(c){t.image?.close?.();t.dispose()}else tc.set(k,c={t,n:0});c.n++;own.push(k);V.set(t,c.t)}m.map=V.get(t)}});return sc},molla=sc=>{for(const k of sc?.userData.tx?.splice(0)||[]){const c=tc.get(k);if(c&&--c.n<=0){tc.delete(k);c.t.dispose();c.t.image?.close?.()}}};
 export const FEM_ORDER=0;const S0=Math.sin;
