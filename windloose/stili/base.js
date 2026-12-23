@@ -1,0 +1,5 @@
+import * as T from 'three';import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+(async()=>{const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(1600,900);document.body.append(r.domElement);const s=new T.Scene();s.background=new T.Color('#8a93a5');s.add(new T.HemisphereLight(0xffffff,0x999999,3));const c=new T.PerspectiveCamera(25,16/9,.1,50);c.position.set(0,1,-9);c.lookAt(0,.85,0);
+const L=new GLTFLoader();const n=['Vita','Vivi','Victoria_Rubin','Sendagaya_Shino','Darkness_Shibu','HairSample_Female','HairSample_Male','Sakurada_Fumiriya'];
+for(let i=0;i<8;i++){const g=await L.loadAsync('/m/'+n[i]+'.vrm');g.scene.position.x=(3.5-i)*.85;g.scene.traverse(o=>{if(/_UpperArm$/.test(o.name))o.rotation.z=/_R_/.test(o.name)?-1.2:1.2;if(o.isMesh){o.frustumCulled=false;for(const m of [o.material].flat())m.alphaTest=.4}});s.add(g.scene);if(!i)window.names=(()=>{const a=[];g.scene.traverse(o=>{if(o.isBone&&!/Hair/.test(o.name))a.push(o.name)});return a})()}
+r.render(s,c);window.done=1})().catch(e=>window.done=String(e))
