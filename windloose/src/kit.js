@@ -8,7 +8,7 @@ export const n3=(x,y,z)=>{const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),
 export const n2=(x,y)=>n3(x,0,y),fbm=(x,y,o=4)=>{let s=0,a=.5;for(let i=0;i<o;i++){s+=a*n2(x,y);x=x*2.03+7.1;y=y*2.03+3.7;a*=.5}return s};
 export const NO=`float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}\n`;
 export const col=x=>{const c=C(x);return `vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})`};
-export const G={t:{value:0},wind:{value:1},wet:{value:0},rim:{value:C('#ffbd73')}};
+export const G={t:{value:0},wind:{value:1},wet:{value:0},snow:{value:0},rim:{value:C('#ffbd73')}};
 const R0=rng(5);
 export const weave=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),d=x.createImageData(64,64);for(let i=0;i<4096;i++){const a=i%64,b=i>>6,v=128+70*Math.sin((a+b)*TAU/8)+40*Math.sin((a-b)*TAU/16)+R0()*30-15;d.data.set([v,v,v,255],i*4)}x.putImageData(d,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t})();
 export const blank=(()=>{const t=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);t.needsUpdate=true;return t})();

@@ -1,0 +1,20 @@
+import {NO} from './kit.js';
+// Superficie vera per gli oggetti di scena: venature, graffi, trama, sporco e rilievo calcolati nello spazio dell'oggetto
+const K={legno:['float a=fb(P.xz*7.)*2.4+P.y*1.1,g=ns(vec2(a*9.,P.y*.8)),q=fb(vec2(P.x*34.+P.z*21.,P.y*2.2));H=g*.6+q*.5;col*=mix(.52,1.12,smoothstep(.2,.8,H));rg=.62+.25*q;','.010'],
+metallo:['float q=fb(P.xy*vec2(5.,38.)+P.z*9.),w=smoothstep(.55,.8,fb(P.xz*2.6+P.y*1.7));H=q*.35-w*.5;col*=mix(1.05,.56,w)*(.86+.22*q);rg=mix(rg,.62,w*.7)+q*.10;','.006'],
+tela:['float q=sin(U.x*620.)*sin(U.y*620.)*.5+.5,f=fb(P.xy*1.7+P.z);H=q*.22+f*.8;col*=(.74+.34*f)*(.93+.09*q);rg=.86;','.010'],
+pietra:['float f=fb(P.xy*2.+P.z*1.7),q=fb(P.zy*9.+P.x*7.);H=f*.9+q*.45;col*=mix(.55,1.16,smoothstep(.25,.75,f*.6+q*.45));rg=.88;','.030'],
+foglia:['float v=abs(fract(U.x*7.+abs(U.y-.5)*2.)-.5),f=fb(P.xy*3.+P.z*2.);H=smoothstep(.0,.16,v)*.4+f*.4;col*=mix(.62,1.14,f)*(.84+.2*smoothstep(.0,.12,v));rg=.55;','.012'],
+ghiaccio:['float f=fb(P.xy*2.4+P.z*1.9),c=smoothstep(.05,.0,abs(fb(P.zy*3.3+P.x*1.3)-.5));H=f*.7+c*.5;col=mix(col*.45,col*1.15,f)+c*.35;rg=.06+.25*f;','.012'],
+carta:['float f=fb(P.xy*2.+P.z*2.),q=ns(P.xy*90.+P.z*60.);H=q*.3+f*.3;col*=(.80+.24*f)*(.95+.07*q);rg=.84;','.005'],
+piuma:['float sp=U.x*15.+U.y*1.1,fe=abs(fract(sp)-.5),id=h2(vec2(floor(sp),3.)),b=smoothstep(.35,.6,ns(vec2(sp*2.,U.y*13.+id*3.))),f=fb(P.xz*vec2(3.,9.)),tp=max(smoothstep(.62,1.,U.x),smoothstep(.72,1.,U.y)*.8);H=fe*1.4+f*.2;col*=(.78+.26*id)*mix(.78,1.08,b)*(1.-smoothstep(.40,.5,fe)*.62);col=mix(col,vec3(.035,.026,.02),tp*.85);rg=.7;','.014'],
+piumino:['float f=fb(P.xz*6.),q=smoothstep(.52,.62,fb(vec2(P.x*13.+P.y*9.,P.z*7.)));H=fb(P.xz*vec2(26.,9.))*.5;col*=.75+.4*f;col=mix(col,vec3(.09,.055,.035),max(q*.75,smoothstep(.25,.36,P.y+max(0.,P.z-.8)*.22)*.75));rg=.8;','.012'],
+pelo:['float q=fb(vec2(P.x*30.+P.y*8.,P.z*6.+P.y*5.)),f=fb(P.xz*2.+P.y);H=q;col*=.6+.7*q*f*2.;rg=.55+.25*q;','.022'],
+smalto:['float f=fb(P.xy*1.6+P.z*1.3),q=fb(P.zy*11.+P.x*8.);H=f*.35+q*.12;col*=.78+.34*f;rg=rg+.16*q;','.006']};
+export const tipo=(c,o)=>{if(o.k)return o.k;const h={};c.getHSL(h);const r=o.r??.25;if(o.f||r<=.1)return h.s<.6&&r>.6?'pietra':'ghiaccio';if(h.h>.03&&h.h<.12&&h.s>.18&&h.s<.72&&h.l<.6)return'legno';if(h.h>.2&&h.h<.46&&r>.5)return'foglia';if(r>=.75)return h.l>.7?'carta':'tela';return'smalto'};
+export const pelle=(m,k)=>{const [f,b]=K[k];m.onBeforeCompile=s=>{s.vertexShader='varying vec3 oP;varying vec2 oU;varying float oI;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\noP=position;oU=uv;oI=0.;\n#ifdef USE_INSTANCING\noI=float(gl_InstanceID);oP+=vec3(oI*1.37,oI*.71,0.);\n#endif');
+s.fragmentShader='varying vec3 oP;varying vec2 oU;varying float oI;\n'+NO+`float sup(vec3 P,vec2 U,inout vec3 col,inout float rg){float H=0.;${f}return H;}\n`+s.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+{vec3 cc=diffuseColor.rgb;float rr=roughnessFactor;float px=length(fwidth(oP));float H=sup(oP,oU,cc,rr);float kk=smoothstep(.45,.04,px);cc*=.90+.20*h2(vec2(oI,3.7));diffuseColor.rgb=mix(diffuseColor.rgb*.88,cc,kk);roughnessFactor=clamp(mix(roughnessFactor,rr,kk),.05,1.);
+vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);vec2 dh=clamp(vec2(dFdx(H),dFdy(H))*${b}*kk*length(sx)/max(length(dFdx(oP)),1e-5),-.05,.05);vec3 gd=sign(dt)*(dh.x*r1+dh.y*r2);normal=normalize(abs(dt)*normal-gd);}`)};m.customProgramCacheKey=()=>'pelle'+k;return m};
+/** Bolla di sapone: trasparente al centro, iridescente sul bordo */
+export const bolla=m=>{m.transparent=true;m.depthWrite=false;m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>','float fr=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.4);vec3 ir=.55+.45*cos(6.28*(fr*1.5+normal.y*.6+vec3(0.,.33,.67)));outgoingLight=outgoingLight*.35+ir*fr*1.1;diffuseColor.a=.05+.85*fr;\n#include <opaque_fragment>')};m.customProgramCacheKey=()=>'bolla';return m};
