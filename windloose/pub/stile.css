@@ -42,3 +42,4 @@ body:has(#menu:not([hidden])) :is(#pl,#sub,#big),body:has(#get:not([hidden])) :i
 @media(prefers-reduced-motion:reduce){#tit .rs g{animation:none}}
 
 .gr{grid-auto-rows:max-content}.mp{grid-template-rows:minmax(0,1fr);min-height:0;height:100%}.mp div{max-height:100%}
+#get:before,#get:after{content:"";position:absolute;left:0;right:0;height:min(7.5vh,46px);background:repeating-linear-gradient(90deg,#e9c98a 0 1.5px,transparent 1.5px 15px) 0 var(--ry,100%)/100% 7px repeat-x,#04090d;transform:translateY(-102%);transition:transform .22s cubic-bezier(.2,.8,.3,1);pointer-events:none}#get:before{top:0}#get:after{bottom:0;--ry:0;transform:translateY(102%)}#get.cor:before,#get.cor:after{transform:none}#get .sk{z-index:2}#get .nm .vo{font:italic 400 17px/1.35 AS;margin-top:12px;opacity:.92;max-width:34vw}#mk,.fb,#stm,#nums b{will-change:transform}
