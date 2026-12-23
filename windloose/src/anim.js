@@ -99,7 +99,7 @@ if(!air&&st.slope){const m=Math.min(gl,gr);this.foot[0]=damp(this.foot[0],gr-m,1
 const vel=st.vel||v2.set(0,0,0);v0.copy(vel).applyAxisAngle(v1.set(0,1,0),-H.root.rotation.y);v0.x=-v0.x;v0.z=-v0.z;v0.multiplyScalar(-.085);v0.z=cl(v0.z,-.15,.95);v0.x=cl(v0.x,-.6,.6);v0.y=cl(v0.y,-.8,.9);
 this.sv??=V();this.sv.addScaledVector(v1.copy(v0).sub(this.sw),dt*70).multiplyScalar(Math.exp(-9*dt));this.sw.addScaledVector(this.sv,dt);H.u.uV.value.copy(this.sw);
 const dx=b=>{e0.setFromQuaternion(b.quaternion,'XYZ');return e0.x};const hx=dx(H.B.C_Hips);H.u.uL.value=damp(H.u.uL.value,cl(dx(H.B.L_UpperLeg)+(air?hx*.3:0),-1.3,1.6),24,dt);H.u.uR.value=damp(H.u.uR.value,cl(dx(H.B.R_UpperLeg)+(air?hx*.3:0),-1.3,1.6),24,dt);
-const w=G.wind.value;for(let i=0;i<H.sway.length;i++){const l=H.sway[i];for(let j=1;j<l.length;j++){const [b,x,z]=l[j];b.rotation.x=x+cl(this.sw.z*.5+this.sw.y*.15,-.1,.55)*.55+S(this.t*2.1-j*.7+i)*.022*w;b.rotation.z=z-this.sw.x*.3+Co(this.t*1.7-j*.6+i*.7)*.018*w}}
+H.molle.up(dt,G.wind.value*.9);
 // battito di ciglia ed espressione
 this.viso(dt,st)}
 /** Il viso: emozione, labiale dalla voce, battito delle palpebre, sguardo che si sposta */

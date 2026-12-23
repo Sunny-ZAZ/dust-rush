@@ -11,7 +11,11 @@ if(/Face/.test(m.getName())){const t=p.listTargets();for(let i=t.length-1;i>=0;i
 p.setAttribute('TANGENT',null);(by.get(k)||by.set(k,[]).get(k)).push(p)}
 if(!/Face/.test(m.getName()))for(const a of by.values())if(a.length>1){const q=joinPrimitives(a);q.setMaterial(a[0].getMaterial());a.forEach(p=>m.removePrimitive(p));m.addPrimitive(q)}
 if(/Face/.test(m.getName())){const e=m.getExtras();e.order=want.map(i=>[...want].sort((a,b)=>a-b).indexOf(i));m.setExtras({order:e.order});m.setWeights(want.map(()=>0))}}
-for(const m of R.listMaterials()){m.setNormalTexture(null);m.setEmissiveTexture(null);m.setMetallicRoughnessTexture(null);m.setOcclusionTexture(null)}
+// 'unlit' faceva buttare le normali a prune: tutto risultava sfaccettato
+for(const m of R.listMaterials()){for(const e of m.listExtensions())m.setExtension(e.extensionName,null);m.setNormalTexture(null);m.setEmissiveTexture(null);m.setMetallicRoughnessTexture(null);m.setOcclusionTexture(null)}
+// texture: corpo e abiti alla misura originale (2048), viso raddoppiato con filtro nitido
+for(const t of R.listTextures()){const u=R.listMaterials().filter(m=>m.getBaseColorTexture()==t).map(m=>m.getName()).join();if(!u)continue;const s=sharp(Buffer.from(t.getImage())),w=(await s.metadata()).width,W=/Face_00_SKIN/.test(u)?2048:/_FACE|HAIR/.test(u)?Math.min(1024,w*2):w;let q=s;if(W>w)q=s.resize(W,W,{kernel:'lanczos3'}).sharpen({sigma:1.1,m1:.4,m2:1.2});t.setImage(new Uint8Array(await q.webp({quality:92,alphaQuality:100}).toBuffer())).setMimeType('image/webp').setURI('')}
+doc.createExtension(ALL_EXTENSIONS.find(e=>e.EXTENSION_NAME=='EXT_texture_webp')).setRequired(false);
 await doc.transform(prune({keepLeaves:true,keepAttributes:false}),dedup(),weld());
-await doc.transform(textureCompress({encoder:sharp,targetFormat:'webp',quality:86,resize:[1024,1024],slots:/baseColor/}),quantize({pattern:/^(NORMAL|TEXCOORD|JOINTS|WEIGHTS)/,quantizeNormal:10,quantizeTexcoord:14,quantizeWeight:8}));
+await doc.transform(quantize({pattern:/^(NORMAL|TEXCOORD|JOINTS|WEIGHTS)/,quantizeNormal:10,quantizeTexcoord:14,quantizeWeight:8}));
 const b=await io.writeBinary(doc);fs.writeFileSync('pub/m/'+out+'.glb',b);console.log(out,(b.length/1e6).toFixed(2)+'MB',R.listMeshes().map(m=>m.getName()+':'+m.listPrimitives().length).join(' '),R.listMaterials().map(m=>m.getName().replace(/.*_00_/,'')).join())}));

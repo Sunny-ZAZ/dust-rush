@@ -129,6 +129,6 @@ stage.show=async(id,o={})=>{stage.on=1;stage.scene=null;Object.assign(stage,{gua
 stage.hide=()=>{const pos=g.S.pos;if(stage.m){const m=stage.m;m.h.root.removeFromParent();if(g.team?.includes(m)){sc.add(m.h.root);m.h.root.visible=m==me()}}stage.m=null;stage.on=0;stage.scene=null;stage.tk=(stage.tk||0)+1;stage.fx.clear()};
 // salva e ripristina la posizione di chi sta giocando quando il palco usa lo stesso modello
 g.hold=()=>{const m=g.team?.[act];g.hp0=m?m.p.clone():null};g.unhold=()=>{const m=g.team?.[act];if(m&&g.hp0)m.p.copy(g.hp0);hold=null};
-g.ui=ui(g);g.input=I;g.patch=patch;g.foto=QY.has('foto');
+g.ui=ui(g);g.input=I;g.patch=patch;g.T3=T;g.foto=QY.has('foto');
 R.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();g.mode='off';try{g.S?.trav&&g.save()}catch{}const n=+(sessionStorage.wlr||0)+1;sessionStorage.wlr=n;try{sessionStorage.wll=1}catch{}if(n<4)setTimeout(()=>location.reload(),350);else{const l=$('#ld');if(l)l.textContent='Il telefono ha chiuso la grafica: chiudi le altre app e riapri il gioco'}});
 (async()=>{g.resize();addEventListener('resize',()=>g.resize());await g.ui.boot()})().catch(e=>{console.error(e);window.err=e.stack;const l=$('#ld');if(l)l.textContent='Errore di avvio: '+e.message});
