@@ -1,0 +1,550 @@
+# Il mattino senza vento | The Morning Without Wind | Tam
+-- vai ; at=2,6 ; o=Raggiungi {bro} in piazza
+== risveglio
+-- segui ; npc=bro ; path=8,14/20,20/30,26 ; o=Segui {bro} giù nei prati
+> bro serio: Stay close. Yesterday I could have told you every stone on this road. Today I don’t trust any of them.
+> io curioso: You keep looking up.
+> bro nostalgia: There used to be kites. Every morning, a dozen of them. You could tell the hour by the colours.
+> io pensa: I don’t remember any kites.
+> bro colpa: No. You wouldn’t. You hit the ground harder than I said.
+> bro serio: Hush. That noise. That’s not a landslide, that’s footsteps.
+-- lotta ; at=34,26 ; w=guscio,guscio/guscio,guscio,guscio ; o=Sconfiggi i Gusci Immoti
+> bro deciso: When they glow, they’re about to strike. Hit them in that instant!
+== guscio1 ; cast=bro
+* gusci
+bro triste: Did you see? They’re hollow inside. They don’t hate anyone. They just stopped moving too late.
+io dubbio: You know a lot about them.
+bro dolce: I read. It’s what people do when they can’t sleep.
+io curioso: This one was holding something. Look. A wooden spool, with a bit of string.
+* tace bro paura
+bro colpa: Leave it.
+io serio: There’s a word carved on it. Somebody scratched it out, and then somebody else tried to carve it back.
+bro serio: Listen. Do you hear shouting?
+-- vai ; at=52,8 ; o=Corri verso le grida ; r=9
+> cenere grido: Hey! Over here! They’re after my onions!
+> io ironico: Did she say onions?
+> bro serio: Run first. Laugh later.
+-- difendi ; at=54,6 ; t=60 ; w=guscio,guscio/guscio,sentinella/guscio,guscio ; o=Difendi il carro della cuoca
+> cenere rabbia: That is a week of soup, you ugly piece of gravel!
+> cenere grido: Behind you! The big one!
+> bro deciso: Hold the circle! Don’t let them reach the cart!
+== bruna1 ; cast=cenere,bro ; at=54,6
+* largo
+cenere sollievo: Three wheels, one mule, no mule. And not a single onion lost. You two are hired.
+io ironico: Hired for what?
+cenere entusiasta: Living! It’s hard work today. Bruna Astolfi. I feed this village, whether it’s falling or not.
+io dubbio: Falling?
+cenere serio: My pots slide east. Every morning, a finger further. Pots don’t lie, darling. People do.
+* tace bro colpa
+bro serio: We should get you back to the square.
+cenere triste: There were children up on the hill, flying what’s left of their kites. If the wind’s gone, who’s going to tell them to come down?
+io deciso: I’ll go.
+bro paura: We’ll go. Together. That’s not up for discussion.
+cenere dolce: Then go hungry and come back hungrier. Supper’s at sundown.
+-- cerca ; o=Cerca tracce degli aquiloni sulla collina ; p=30,58/14,66/-6,60/-18,72
+> io curioso: A kite tail. Red and yellow. The knot is a child’s knot.
+> io pensa: Two pairs of small shoes went downhill. Good. They’re home already.
+> io dubbio: A third pair. These are old. The grass has grown through the laces.
+> io triste: A kite with no name on it. The others all had names.
+-- anelli ; p=-18,14,60/-4,17,52/10,19,44/22,18,34/30,16,20/28,13,6 ; t=60 ; o=Apri le Ali e segui gli anelli di vento
+> bro entusiasta: There’s still a breath of wind up here! Jump twice, and open your Wings!
+> io meraviglia: I remember this. My hands don’t. But I remember this!
+== aquilone ; cast=bro ; at=28,6
+* vista 40,60,30
+io gioia: I fell out of the sky last night, and I just did it again on purpose.
+bro risata: You always were a slow learner.
+io curioso: Always? So there was an always.
+bro dolce: Since the day we were born. You first. By four minutes. You’ve never let me forget it.
+io dolce: Well. I have now.
+* tace bro triste
+bro triste: Yes. You have.
+io serio: That kite had no name on it. All the others did.
+bro serio: Some names wear off.
+io dubbio: In one night?
+* scossa
+bro paura: Did you feel that? The ground just dropped.
+-- parla ; npc=drago ; at=44,-4 ; o=Raggiungi la ragazza che litiga con un aquilone
+> drago rabbia: Come down! I made you! I can unmake you!
+== fiamma1 ; cast=drago,bro ; at=44,-4
+* largo
+drago entusiasta: You! With the wings! Did you just fly? In this? There isn’t enough wind to blow out a candle!
+io ironico: It was mostly falling, with style.
+drago gioia: That’s what flying is! Fiamma Renzi, queen of kites. Eleven of my subjects are stuck in the air pockets, and the string’s gone stiff as wire.
+bro curioso: Eleven? There used to be twelve.
+* tace drago dubbio
+drago dubbio: That’s what everybody says. I’ve got twelve hooks on my wall and eleven kites. I must have miscounted the hooks.
+io serio: We found one on the hill. It had no name on it.
+drago pensa: I never leave them without a name. A kite without a name won’t come back. That’s the first thing I teach the little ones.
+io dolce: Then let’s bring the others down, before something else does.
+-- cerca ; o=Recupera gli aquiloni caduti nei prati ; p=58,-14/70,0/64,22/48,34/36,8/52,-30
+> drago entusiasta: That’s Biscuit! He bites. Hold him by the tail!
+> io curioso: This one’s torn right down the middle.
+> drago triste: Thunder. He was always too proud to land.
+> bro nostalgia: I know this one. I helped to paint the wings.
+> drago sorpresa: You did? I don’t remember that. When was it?
+> bro colpa: A long time ago. It doesn’t matter.
+-- difendi ; at=50,-16 ; t=85 ; w=guscio,guscio/sentinella,guscio/guscio,guscio,guscio/sentinella,sentinella ; o=Proteggi gli aquiloni di Fiamma mentre li ripara
+> drago grido: They’re after my children! Stand back, you overgrown pebbles!
+> io deciso: How long do you need?
+> drago sforzo: Two more knots! And one curse!
+> drago gioia: Done! Look at them! They’re all pulling the same way!
+== fiamma2 ; cast=drago,bro ; at=50,-16
+* vista 50,40,-16
+drago meraviglia: See that? They’re all leaning north. There’s no wind to lean on, and they’re leaning anyway.
+io curioso: What’s in the north?
+drago serio: The high plain. The Knot. My grandmother used to say that kites always know who’s holding the string.
+bro paura: Nobody’s holding it. Not anymore.
+* tace io dubbio
+drago dolce: Take the one with no name. He likes you. And if you find out what he was called, come and tell me. I’ve got an empty hook.
+-- lotta ; at=16,-20 ; w=guscio,guscio/sentinella,guscio/sentinella ; o=Ferma gli Immoti che salgono al villaggio
+> bro deciso: They’re heading for the square! Cut them off!
+> io deciso: Then they’ll have to walk through me!
+== tam ; cast=bro ; foe=guscio
+* cielo sera
+* gusci
+io paura: Wait. It’s still moving. It’s trying to say something.
+bro paura: Don’t get close to it!
+io dolce: Shh. It’s all right. I’m listening.
+narra: Tam.
+* luce
+io choc: Tam. It said Tam. That’s what was carved on the spool.
+bro colpa: Stones don’t talk.
+io deciso: This one did. And it wasn’t angry. It sounded like someone who’d been waiting to be called in for supper.
+* tace bro pianto
+-- parla ; npc=cenere ; at=-2,12 ; o=Torna da Bruna per la cena
+== cena1 ; cast=cenere,bro ; at=-2,12
+* cielo notte
+* largo
+cenere gioia: Sit. Eat. Then we talk. That’s the law in my kitchen.
+io curioso: Bruna. Did you ever know somebody called Tam?
+cenere pensa: Tam. No. No, I don’t think so.
+* tace cenere dubbio
+cenere triste: That’s strange. Why did I set four places?
+io serio: How often do you do that?
+cenere triste: Every night. As long as I’ve had a table. And my mother did, before me.
+io triste: Somebody used to sit there.
+cenere pianto: Well, then. He’ll have soup. Whoever he is.
+bro colpa: I’m going to get some air.
+io dubbio: There isn’t any.
+narra: Somewhere below the island, in the dark, a rope as old as the sky lost one more thread.
+* titolo Tam | Il primo nome ritrovato
+
+# La mappa sbagliata | The Wrong Map | Corin
+-- parla ; npc=nadir ; o=Trova il cartografo che urla in piazza
+== nadir
+-- cerca ; o=Leggi i picchetti di misura di Nadir ; p=22,-8/40,16/24,48/-14,40/-34,10
+> lino serio: Read me the numbers, loudly, and please don’t tell me they’re small.
+> io serio: This one says sixteen and a half.
+> lino paura: It said sixteen before breakfast!
+> io dubbio: Seventeen here. And the stake is leaning toward the edge.
+> lino triste: We aren’t only sinking. We’re tilting. Like a plate someone is clearing away.
+-- lotta ; at=-40,30 ; w=medusa,guscio/medusa,medusa ; o=Libera l’ultimo picchetto
+> bro serio: Those float. Let them come down to you, then strike.
+== postina ; cast=menta,bro ; at=-40,30
+* largo
+menta entusiasta: Traveller! Two travellers! Sign here. No, here. Oh, never mind, it’s wet!
+io ironico: What are we signing for?
+menta entusiasta: One telescope, cracked. Eleven letters, all returned. Tilde Ruggeri, wind post! Except there’s no wind, so today I’m the walking post.
+io curioso: Returned from where?
+menta paura: From everywhere! No other island answers. I flew as far as my arms would take me, and there was only cloud.
+bro serio: How far did you go?
+menta dubbio: Far enough to see underneath. There’s a rope down there. A big one. And it’s frayed.
+* tace bro paura
+io serio: Frayed? Or cut?
+menta pensa: Funny. That’s what I asked myself too. It looked far too clean for a thing that broke on its own.
+-- anelli ; p=-40,16,20/-28,22,8/-14,27,-4/2,30,-14/18,32,-22/34,33,-30/48,30,-36 ; t=70 ; o=Vola con la posta e guarda l’isola dall’alto
+> menta entusiasta: Keep up! The post waits for nobody!
+> io meraviglia: I can see the whole island!
+> menta gioia: And I can see your boots! Higher!
+== dallalto ; cast=menta,bro ; at=48,-36
+* vista 78,30,34
+io meraviglia: Three towers. One in the meadow, one in the pale forest, one in the red cliffs.
+menta curioso: The lighthouses. My grandmother said they used to breathe.
+io pensa: And that? Between the hill and the lake. Every path bends around it.
+menta dubbio: Around what? There’s nothing there.
+io serio: Exactly. Eleven paths, and all of them go around nothing.
+bro serio: Paths bend. It’s a hill. Leave it be.
+io deciso: You said that about the spool, too.
+-- vai ; at=-30,64 ; o=Raggiungi il posto che i sentieri evitano ; r=7
+> io curioso: Are you angry with me?
+> bro dolce: Never. I’m afraid. From the outside they look alike.
+> io serio: Then tell me what of.
+> bro colpa: Of you finding out how stubborn you are. Again.
+-- cerca ; o=Esplora la casa che nessuno vede ; p=-30,66/-36,60/-26,58/-34,70
+> io pensa: Foundations. A doorstep, worn down in the middle. Somebody lived here for a long time.
+> io curioso: A measuring rod. The brass is still bright.
+> io triste: Marks on a doorpost. A child’s height, year after year. No name beside them.
+> io serio: There. Under the rod. C, O, R. The rest is rubbed out.
+-- lotta ; at=-32,64 ; w=sentinella/sentinella,guscio,guscio/sentinella,medusa ; o=Respingi gli Immoti
+> bro deciso: They’re not attacking the village. They’re coming here!
+> io dubbio: It’s as if they want to go home.
+-- parla ; npc=stella ; at=-62,24 ; o=Raggiungi la luce che lampeggia tra le colline
+== stella1 ; cast=stella,bro ; at=-62,24
+* cielo notte
+* gru
+stella entusiasta: Don’t move! You’re standing in the constellation of the Ladle!
+io dubbio: I’m standing in a field.
+stella gioia: You’re standing in its reflection. Stella Corvino, astronomer. The post brought my telescope back, cracked, and it’s the best thing that’s ever happened to it.
+bro curioso: Because it’s broken?
+stella pensa: Because now it shows everything twice. Once as it is, and once as it was. And last night, the two pictures didn’t match.
+io serio: What was different?
+stella serio: A star. There’s a little one, just over the high plain. It’s been there for a hundred years. The night the wind stopped, it blinked. As if it had been startled.
+* vista 4,60,-222
+stella meraviglia: And there’s one more thing. There are ten stars around it that nobody’s ever named. I asked every book I own. The pages are simply blank.
+io pensa: Ten blank pages.
+stella curioso: You say that as though it were a sad number.
+-- specchi ; at=-66,14 ; n=5 ; o=Allinea le lenti dell’osservatorio
+> stella entusiasta: Turn them gently. They’re older than both of us, and twice as fussy.
+> stella curioso: There! The first two are talking!
+> stella meraviglia: Oh. Oh, look at that. That isn’t a star. That’s a light in a window.
+-- cerca ; o=Raccogli le lenti cadute lungo il pendio ; p=-74,20/-84,8/-76,-8/-62,-14/-52,2/-58,34
+> io curioso: Got one. It’s showing me yesterday’s sky.
+> stella gioia: Keep it! Yesterday’s sky is very hard to come by!
+> bro nostalgia: This one shows the village. Before the fall.
+> io serio: Who’s that, standing on the hill with a measuring rod?
+> stella paura: I don’t see anyone. Do you see someone?
+> io deciso: Not anymore. But I did.
+-- lotta ; at=-64,10 ; w=medusa,medusa,guscio/sentinella,medusa/sentinella,sentinella,guscio ; o=Difendi l’osservatorio dagli Immoti
+> stella grido: Not the eyepiece! Hit anything but the eyepiece!
+> bro deciso: They’re drawn to the light. Everything that’s been forgotten is.
+-- parla ; npc=nadir ; o=Porta l’asta a Nadir
+== corin ; cast=nadir,bro
+* fogli
+nadir curioso: Where did you get this? This is a surveyor’s rod. This is the surveyor’s rod.
+io serio: From a house that isn’t on your map.
+nadir ironico: Impossible. I’ve drawn that hill two hundred times.
+* tace nadir dubbio
+nadir choc: I’ve drawn that hill two hundred times, and I’ve never once drawn that hill.
+io dolce: There were letters. C, O, R.
+nadir triste: My first compass has a C on it. I always told people it stood for cartographer.
+nadir pianto: Corin. His name was Corin. He taught me to hold a pencil. How do you forget the man who taught you to hold a pencil?
+io triste: I don’t think you forgot. I think somebody took it.
+* tace bro colpa
+nadir deciso: Then I shall be extremely difficult about it. Three lighthouses. We wake them, the island holds. And while it holds, we find out who’s been rubbing out my map.
+-- vai ; at=0,-14 ; o=Raggiungi {bro} al belvedere ; r=5
+== belvedere ; cast=bro ; at=0,-14
+* cielo notte
+* vista 4,30,-222
+bro nostalgia: You used to be afraid of the dark. You’d ask me to describe it until it got boring.
+io dolce: Describe it now.
+bro dolce: It’s wide. It’s quiet. It’s full of people who can’t find the light switch.
+io risata: That’s terrible.
+bro triste: You always laughed at that one.
+io serio: Two names in two days. Tam, and Corin. If someone is taking them, there’ll be more.
+bro colpa: And if giving them back costs you something?
+io dubbio: Costs me what?
+* tace bro triste
+bro dolce: Sleep. Tomorrow we climb a lighthouse.
+* titolo Corin | Il secondo nome ritrovato
+
+# Il primo faro | The First Lighthouse | Mave
+-- parla ; npc=filo ; at=58,24 ; o=Incontra il riparatore sulla strada del faro
+== cosma1 ; cast=filo,bro ; at=58,24
+* largo
+filo grido: Don’t touch that wire!
+io paura: Which wire?
+filo dubbio: Good question. All of them. Cosma. I fix lightning. Mostly it stays fixed.
+io curioso: Can you fix a lighthouse?
+filo ironico: It’s not a lamp, it’s a lung. Three coils, a wheel, and a key nobody’s seen in a century. I can do the coils.
+bro serio: And the key?
+filo pensa: Family story. My great-great-aunt married the last keeper. Or she didn’t. It’s odd, the story stops right there. Every time.
+io serio: What was the keeper’s name?
+filo dubbio: That’s where it stops.
+-- cerca ; o=Recupera le bobine sparse nel prato ; p=44,44/66,56/92,52/98,20/70,10
+> io deciso: First coil. It’s warm. It’s humming.
+> filo entusiasta: Humming’s good! Screaming is bad! If it screams, throw it!
+> io curioso: Another one. Someone wrapped it in a scarf, to keep the rain off.
+> filo dolce: A scarf. Now who does that for a machine?
+> io deciso: That’s the last one!
+-- parla ; npc=lanterna ; at=108,28 ; o=Segui la luce accesa in pieno giorno
+== lucia1 ; cast=lanterna,filo ; at=108,28
+* largo
+lanterna dolce: You’re letting the dark in. Close the day behind you, would you?
+io curioso: It’s noon.
+lanterna sorriso: It’s noon here. It’s always midnight somewhere, and somebody’s got to be ready. Lucia Fiammetti. I light the lamps in the lanes.
+filo entusiasta: She’s the one who taught me not to be scared of sparks!
+lanterna ironico: I taught you to be scared of them politely.
+io serio: Lucia, who used to light the big one? The lighthouse?
+* tace lanterna triste
+lanterna nostalgia: My mother told me that lamplighters go in pairs. One for the lanes, one for the sky. I’ve always done the lanes. I’ve never thought to ask who had the other half.
+filo dubbio: The story stops there for you, too?
+lanterna triste: It doesn’t stop. It just goes out.
+io deciso: Then let’s light it again. All of it. From the road to the tower.
+-- luci ; o=Accendi i lampioni sulla strada del faro ; p=106,40/98,52/86,60/72,58/62,46/68,30/82,22
+> lanterna dolce: Wick first, then flame, then wait. People always forget to wait.
+> io curioso: This one’s been trimmed by somebody else. The cut’s on the left.
+> lanterna sorpresa: I’m right-handed.
+> filo paura: So somebody left-handed was lighting your lamps?
+> lanterna meraviglia: Alongside me. Every night. On the other side of the road.
+> io dolce: The road’s awake, Lucia. All the way to the tower.
+-- difendi ; at=90,34 ; t=80 ; w=sentinella,guscio/medusa,medusa,guscio/sentinella,sentinella/guscio,guscio,medusa ; o=Proteggi la strada illuminata
+> lanterna deciso: Not one lamp! Do you hear me? They shan’t put out a single one!
+> io sforzo: Stay in the light! They hate it!
+> lanterna gioia: Look at the road! It’s holding!
+-- lotta ; at=84,46 ; w=guscio,guscio,guscio/sentinella,sentinella/guscio,sentinella,medusa ; o=Apri la strada verso il faro
+> filo paura: They’re drawn to the coils! Like moths! Large, angry, stone moths!
+> bro deciso: Keep Cosma behind us!
+-- specchi ; at=78,34 ; n=4 ; o=Allinea gli specchi e porta la luce alla torre
+> filo serio: Four mirrors. Turn them until each one looks at the next. It’s like introducing shy people at a party.
+> filo entusiasta: That’s it! They’re talking to each other!
+== iscrizione ; cast=filo,bro ; at=74,42
+io curioso: There’s writing on the door. ‘This wheel was turned every night by,’ and then nothing. It’s been scraped flat.
+filo serio: That’s not weather. Weather isn’t that careful.
+io pensa: First the kite. Then the map. Now this. Always one person. Always all the way through.
+bro serio: We came for the wheel. Let’s turn the wheel.
+io rabbia: Why does it bother you every time I notice?
+* tace bro colpa
+bro triste: Because every time you notice, you look a little less like someone who fell, and a little more like someone who’ll jump.
+io dubbio: What does that mean?
+* scossa
+filo grido: It means later! We’ve got company, and it’s brought friends!
+-- difendi ; at=78,40 ; t=80 ; w=guscio,guscio,sentinella/medusa,medusa,guscio/sentinella,sentinella/guscio,guscio,guscio ; o=Proteggi Cosma mentre collega la torre
+> filo paura: I need one minute! Or possibly eighty seconds! I’ve never timed it!
+> io deciso: Take your time. Just take it quickly!
+> filo entusiasta: Second coil’s in! Oh, she’s waking up!
+> filo grido: Last one! Shield your eyes!
+-- faro ; i=0 ; o=Riaccendi la ruota del vento
+== faro1_d
+-- parla ; npc=filo ; at=84,44 ; o=Parla con Cosma sotto il faro acceso
+== mave ; cast=filo ; at=84,44
+* gru
+filo meraviglia: Do you hear that? She’s breathing.
+io dolce: And the scarf? The one around the coil?
+filo triste: I looked at it by the light. There’s embroidery on the inside, where nobody would check. Mave.
+io meraviglia: Mave.
+filo pianto: Mave. My great-great-aunt didn’t marry the keeper. She was the keeper. She climbed that ladder every night, for thirty years, and my family lost the end of the sentence.
+io serio: You’ve got it back now.
+filo deciso: I’m carving it on the door. Deep. Let them try scraping that.
+-- anelli ; p=78,30,26/66,34,14/50,36,4/34,34,-4/18,30,-6/4,24,2 ; t=60 ; o=Plana verso casa sulla corrente del faro
+> io gioia: Feel that! It’s carrying us!
+> bro gioia: Now that is a wind!
+== segnale ; cast=nadir,bro
+* cielo notte
+nadir entusiasta: She’s holding! We’ve stopped tilting! We’re still sinking, but we’re sinking with dignity!
+io ironico: You’re a comfort, Nadir.
+nadir curioso: There’s something else. Up on the cold ridge. Do you see it?
+* vista -40,30,-120
+io curioso: A lantern. Three long, two short.
+nadir serio: It started the moment the lighthouse woke. As if somebody had been standing there for years, waiting to answer.
+bro paura: Nobody lives up there.
+io deciso: Nobody seems to live in a great many places.
+* titolo Mave | Il terzo nome ritrovato
+
+# La custode dei fari muti | The Keeper of Quiet Lights | Edda
+-- vai ; at=-24,-52 ; o=Sali verso la cresta fredda ; r=8
+> io curioso: It’s getting colder with every step.
+> bro serio: It’s the height. Keep your hands moving.
+> io ironico: You sound like a parent.
+> bro nostalgia: One of us had to be.
+> io serio: What happened to ours?
+> bro triste: They were good. They were tired. And one spring there was a storm. I’ll tell you all of it. Just not on a ridge.
+-- lotta ; at=-28,-76 ; w=medusa,medusa/medusa,sentinella,medusa ; o=Attraversa la nebbia gelata
+> io paura: I can’t see my own feet!
+> bro deciso: Follow the lantern, not your feet!
+-- luci ; o=Accendi le lanterne spente sul sentiero ; p=-30,-84/-40,-90/-36,-102/-48,-108/-44,-120
+> io serio: These have been filled. Trimmed. They were just never lit.
+> io dolce: There. One more little window in the dark.
+> io curioso: The signal’s closer. Three long. Two short.
+> io deciso: Last one. All right, whoever you are. We’re answering.
+== isaura1 ; cast=neve,bro ; at=-44,-122
+* cielo notte
+* largo
+neve serio: You lit them in the right order.
+io curioso: There was an order?
+neve dolce: There’s always an order. Isaura Venn. I keep the lighthouses nobody looks at anymore. Come in from the cold.
+io dubbio: The signal. Who were you calling?
+* tace neve triste
+neve triste: That’s the difficulty. I don’t know. I light the lantern, my hand does three long, two short, and I wait. I’ve done it every night since I was nine.
+io triste: And nobody ever answered.
+neve sorriso: Until tonight.
+bro serio: We can’t stay long.
+neve pensa: No. You don’t look like someone who stays. You look like someone who counts the doors.
+-- cerca ; o=Guarda in giro nella casa della custode ; p=-46,-126/-50,-120/-42,-130/-52,-128
+> io curioso: Two cups on the shelf. One is worn. The other’s been washed every day, and never used.
+> io pensa: Two hooks by the door. One coat.
+> io triste: A drawing. A girl holding somebody’s hand. The somebody has been left blank.
+> io serio: Two beds. She’s kept both of them made.
+-- parla ; npc=valanga ; at=-62,-108 ; o=Raggiungi la guida che batte sul ghiaccio
+== ulrica1 ; cast=valanga,neve ; at=-62,-108
+* largo
+valanga serio: Don’t shout. The ridge is listening.
+io paura: I wasn’t going to.
+valanga ironico: Everyone’s going to. They look down, and then they shout. Ulrica Senn, mountain guide. Step where I step.
+neve curioso: Ulrica. You haven’t come up here in years.
+valanga pensa: I came up yesterday, and the day before. There’s a trail in the snow that wasn’t there. Small boots. They leave your door, Isaura, and they go straight to the plain. And they don’t come back.
+* tace neve paura
+neve paura: Nobody’s left my door.
+valanga serio: Snow doesn’t lie. Snow doesn’t even exaggerate. It’s an old trail. It’s only now that it’s showing, like a bruise.
+io serio: Take us along it. As far as it goes.
+-- segui ; npc=valanga ; path=-62,-111/-70,-113/-79,-116/-88,-120/-80,-126 ; o=Segui Ulrica sul sentiero ghiacciato
+> valanga serio: Here she walked quickly. Look at how far apart they are. She was afraid she’d change her mind.
+> io triste: And here?
+> valanga triste: Here she stopped. She turned all the way round. She was looking at the window.
+> neve pianto: I always leave a lantern in that window. I’ve never known why.
+> valanga dolce: Well, now. I’d say that you were saying goodbye.
+-- lotta ; at=-80,-112 ; w=medusa,medusa,sentinella/sentinella,sentinella/alfiere,medusa ; o=Respingi gli Immoti del valico
+> valanga grido: Now you can shout!
+> io deciso: Off this mountain!
+== ulrica2 ; cast=valanga,neve ; at=-80,-114
+* vista 4,30,-222
+valanga serio: This is as far as I guide. Beyond here, the trail’s older than I am. There are ten of them, one on top of another. All going up.
+io dubbio: Ten people walked this way. And nobody ever noticed the footprints?
+valanga triste: I noticed. I’m ashamed to say it, but I noticed. I told myself that it was goats.
+neve dolce: So did I, Ulrica. So did we all.
+* tace io triste
+valanga deciso: No more goats, then. From now on, if somebody walks up there alone, I’m walking with them.
+-- parla ; npc=neve ; at=-44,-122 ; o=Parla con Isaura
+== isaura2 ; cast=neve ; at=-44,-122
+io dolce: Isaura. Who’s the second cup for?
+neve dubbio: Habit.
+io dolce: And the second bed?
+neve triste: Guests.
+io serio: How many guests have you had?
+* tace neve pianto
+neve pianto: None. Not one. I’m not a stupid woman. I’ve known for years there’s a hole in this house. I walk around it. I dust it.
+io serio: There were others. Tam. Corin. Mave. People taken out of the middle of a sentence.
+neve curioso: There’s a tune in my head that isn’t mine. It breaks off halfway. I’ve always been afraid that if I finished it, I’d hear the rest.
+io dolce: Then don’t finish it alone.
+-- eco ; at=-36,-116 ; n=4 ; o=Ripeti la melodia sulle campane di ghiaccio
+> neve serio: Listen first. Then touch the chimes in the same order.
+> neve meraviglia: Yes. Yes, that’s how it goes.
+> neve pianto: There’s more. I didn’t know there was more!
+== edda ; cast=neve,bro ; at=-36,-116
+* luce
+neve pianto: Edda. Edda! Three long, two short! It’s how she knocked. It’s how my sister knocked on the wall when she couldn’t sleep!
+io triste: You had a sister.
+neve pianto: I have a sister. She was braver than me, and louder, and she stole my gloves. One morning they came and said the wind needed someone. And she went, so that it wouldn’t be me.
+* tace bro choc
+bro paura: She went willingly?
+neve triste: She kissed me on the head. And by the time she’d closed the door, I didn’t know why I was crying.
+io rabbia: Who came? Who asks a thing like that?
+neve serio: The Knot asks. It doesn’t hold up the sky for nothing. Whenever it grows tired, it takes a person, and then it’s kind enough to take the grief as well.
+io choc: And nobody ever says no?
+neve triste: How would you know? You’d have forgotten that too.
+-- difendi ; at=-40,-118 ; t=75 ; w=medusa,medusa,sentinella/sentinella,sentinella/medusa,alfiere ; o=Difendi la casa di Isaura
+> neve deciso: They come every time I remember something. Let them come!
+> bro deciso: The tall one carries a shield! Break its guard first!
+> neve rabbia: You’ll not have her twice!
+== tagliato ; cast=neve,bro ; at=-44,-122
+* vista 4,30,-222
+neve serio: I saw it, you know. From this window. The night the wind stopped.
+io serio: What did you see?
+neve pensa: Everyone says the Knot broke. Old things break. But I’ve mended rope all my life. That was one stroke. Clean. From the outside.
+* tace bro paura
+io dubbio: Someone cut it.
+neve dubbio: Someone with wings.
+bro colpa: It was dark. It was far away.
+neve dolce: It was. And I was crying, as usual, without knowing why. Perhaps I’m mistaken.
+* tace io dubbio
+neve dolce: Go to the pale forest next. The second lighthouse is there. And, Traveller. If the trees call a name, don’t answer until you’re sure whose it is.
+* titolo Edda | Il quarto nome ritrovato
+
+# Il bosco di vetro | The Forest of Glass | Joss
+-- vai ; at=-86,-40 ; o=Entra nel Bosco di Vetro ; r=9
+> io serio: You were quiet all the way down.
+> bro neutro: I was listening to the snow.
+> io dubbio: Isaura said someone with wings.
+> bro serio: Half the island has wings.
+> io serio: Not that night. That night, nobody was flying. Except the two of us.
+> bro colpa: Mind the roots. They’re sharp.
+-- lotta ; at=-98,-52 ; w=medusa,medusa,medusa/sentinella,medusa,medusa ; o=Fatti strada tra gli alberi di vetro
+> io meraviglia: The trees ring when they’re hit!
+> bro serio: Then the whole forest knows we’re here.
+-- segui ; npc=alba ; path=-106,-60/-112,-66/-122,-66/-137,-68 ; o=Segui la donna che canta
+> alba dolce: Softly, please. They’re sleeping. If you must walk, walk in three-four time.
+> io curioso: Who’s sleeping?
+> alba nostalgia: The choir. We were forty voices, once. We sang the wind through these trees, so that it wouldn’t cut itself.
+> io triste: And now?
+> alba sorriso: Now I sing all forty parts. The basses are the hardest.
+== mirea1 ; cast=alba,bro ; at=-137,-68
+* gru
+alba dolce: Mirea Solane. Last voice of the choir. You have a very interesting silence, Traveller.
+io dubbio: Thank you?
+alba curioso: Most people’s silence is empty. Yours has furniture in it.
+io ironico: I’ve lost my memory. Maybe that’s what’s under the dust sheets.
+alba serio: And you. Yours is locked.
+bro serio: We’re here for the lighthouse.
+alba triste: Everyone is. But the trees are holding their breath, and they won’t let it go until the song is whole. There’s a part missing. A tenor. I can hear exactly where he isn’t.
+io deciso: What was he called?
+alba pianto: I was rather hoping that you’d tell me.
+-- eco ; at=-149,-96 ; n=5 ; o=Risveglia il coro: ripeti le note del bosco
+> alba dolce: The trees will give you the phrase. Give it back to them, gently.
+> alba gioia: The sopranos are awake! They were always early.
+> alba meraviglia: There! That’s his entrance! Hold it for him!
+-- parla ; npc=vetro ; at=-112,-30 ; o=Cerca chi soffia il vetro del bosco
+== silvana1 ; cast=vetro,alba ; at=-112,-30
+* gru
+vetro serio: One breath. Hold it. Hold it. There.
+io meraviglia: You’re mending a leaf?
+vetro sorriso: Silvana Forni. I put my breath in fragile things. Somebody has to. Every time the wind drops, the forest loses a thousand of them.
+alba dolce: She’s been repairing the choir’s hall for years. She’s never sung a note for us.
+vetro ironico: You’ve never asked for a note. You asked for windows.
+io curioso: What happens to the voices, when a leaf breaks?
+vetro triste: They come out. All at once. I’ve got a shelf of the broken ones that I can’t bring myself to melt. There’s one that laughs. I don’t know who it is. I say good morning to it.
+* tace alba choc
+alba choc: Silvana. How long have you had that laugh?
+vetro pensa: Ever since the shelf. Twelve years. Why? Do you know it?
+alba pianto: I think I’ve been missing it.
+-- cerca ; o=Raccogli i frammenti della foglia che ride ; p=-104,-22/-118,-18/-130,-28/-128,-44/-114,-46/-98,-36
+> vetro serio: Careful with the edges. They remember being whole.
+> io paura: It just whispered good evening to me.
+> alba gioia: That’s him! He was always so polite, right before he misbehaved!
+> io curioso: This piece is humming. Low, then high.
+> vetro meraviglia: They’re trying to fit back together by themselves. I’ve never seen that.
+> io deciso: That’s every piece. Breathe on it, Silvana.
+-- difendi ; at=-114,-34 ; t=90 ; w=medusa,medusa,medusa/sentinella,medusa/sentinella,sentinella,medusa/alfiere ; o=Proteggi la fornace mentre Silvana soffia
+> vetro serio: I only get one breath. I need it to be quiet.
+> io sforzo: Quiet! Right! We’ll fight very quietly!
+> alba deciso: I’ll hold the note. You hold the line.
+> vetro meraviglia: It’s whole. It’s whole, and it’s warm!
+-- cerca ; o=Segui la voce che manca ; p=-148,-96/-156,-86/-150,-74/-138,-70
+> io curioso: A music stand. Thirty-nine names on the wall, and a nail with nothing on it.
+> io pensa: The echo is coming from inside the glass.
+> io dubbio: That’s not a song. That’s a word. Over and over.
+> io paura: It’s saying… that’s your name. It’s saying my twin’s name!
+== nome ; cast=bro ; at=-140,-72
+* cielo sera
+io paura: Do you hear it? The whole forest is saying your name.
+* tace bro paura
+bro paura: Don’t listen to it.
+io serio: Why would a forest know your name?
+bro colpa: Glass remembers whatever was shouted near it.
+io dubbio: And who was shouting?
+* tace bro triste
+bro triste: You were.
+io choc: Me? When?
+bro colpa: Later. I promise. Later.
+io rabbia: You’ve got a whole drawer full of laters!
+bro grido: Because every time I’ve told you the truth, you’ve done something brave!
+* scossa
+bro serio: Something’s coming. Something heavy.
+-- lotta ; at=-140,-76 ; w=sentinella,sentinella/medusa,medusa,sentinella/alfiere ; o=Sconfiggi l’Alfiere del bosco
+> bro deciso: Fight now! Hate me afterwards!
+> io rabbia: I don’t hate you! I’m furious! It’s completely different!
+== joss ; cast=alba,bro ; at=-137,-68
+alba meraviglia: You broke its shield, and it sang. Did you hear? One note. A tenor.
+io meraviglia: It had a pin on its chest. A little silver bird. There’s a name on the back. Joss.
+alba pianto: Joss. Oh, Joss, you terrible show-off. He used to hold the last note until I ran out of patience.
+io triste: He was chosen too.
+alba triste: He told us he had a sore throat. He went up to the Knot by himself, so we wouldn’t miss the evening performance. And we didn’t. We sang beautifully. Nobody knew why the harmony hurt.
+* tace bro pianto
+bro triste: Did he know? That you’d forget him?
+alba dolce: They all know, dear. That’s the price they’re told. They think it’s a mercy.
+io deciso: It isn’t. It’s theft with good manners.
+alba deciso: Then let’s be rude. Forest! From the top! And this time, leave room for the tenor!
+* luce
+-- anelli ; p=-134,14,-78/-126,18,-70/-118,22,-62/-110,25,-52/-100,26,-42/-88,24,-34/-76,20,-26 ; t=60 ; o=Cavalca il canto del bosco
+> alba gioia: Fly, while they’re still holding the note!
+> io meraviglia: Forty voices. All forty!
+== fuoco ; cast=bro ; at=-70,-22
+* cielo notte
+* largo
+bro dolce: You’re still angry.
+io serio: I’m still waiting. It’s heavier.
+bro triste: I’ll tell you when all three lighthouses are lit. When the island’s safe. I swear it on our four minutes.
+io dubbio: And if I don’t like what I hear?
+bro dolce: Then you’ll be alive, not liking it. That’s all I ever wanted for you.
+* tace io triste
+io dolce: That’s a strange thing to want so badly.
+narra: That night, for the first time in twenty years, the pale forest slept with all its voices home.
+* titolo Joss | Il quinto nome ritrovato

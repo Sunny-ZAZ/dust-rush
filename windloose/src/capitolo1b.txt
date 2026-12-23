@@ -1,0 +1,545 @@
+# Il lago cieco | The Blind Lake | Issa
+-- vai ; at=-58,58 ; o=Scendi alla riva del lago cieco ; r=9
+> bro curioso: The second lighthouse won’t turn. Nadir says the bell inside is gone.
+> io ironico: Who steals a bell?
+> bro pensa: Somebody very strong, or somebody very sad.
+> io curioso: Look at the water. It isn’t reflecting anything.
+== nives1 ; cast=corallo,bro ; at=-56,60
+* gru
+corallo serio: Not another step. The shore moves at this hour.
+io curioso: The shore moves?
+corallo dolce: The water’s forgotten where it ends. Nives Acquaviva. I dive. The lake is blind, but it hears everything.
+bro serio: We’re looking for a bell.
+corallo pensa: Then you’re looking for Dalia. She’s been arguing with my lake since Tuesday.
+* tace io curioso
+corallo ironico: You’ll find her by the noise. She’s the only woman I know who can whisper in capital letters.
+-- parla ; npc=rame ; at=-20,76 ; o=Trova la fonditrice di campane sulla riva
+== dalia1 ; cast=rame,corallo ; at=-20,76
+rame rabbia: It’s down there! I can feel it in my teeth! My grandfather’s bell, and this puddle won’t give it back!
+corallo rabbia: It’s not a puddle.
+rame entusiasta: Dalia Corvo, bell founder! If it’s cracked, I’ll cast it again. If it’s drowned, I’ll need a hand.
+io dubbio: How does a bell get from a lighthouse to the bottom of a lake?
+rame pensa: Someone rolled it. All the way. By hand. You can still see the groove in the hill.
+io serio: Why would anyone do that?
+corallo triste: So that it would stop ringing.
+* tace corallo triste
+corallo nostalgia: When I dive, I hear it hum. One note. It sounds like someone being called home for a very long time.
+-- cerca ; o=Segui il solco della campana lungo la riva ; p=-28,112/-48,124/-65,122/-83,117/-98,84
+> io pensa: The groove’s deep here. Whoever it was stopped to rest.
+> corallo curioso: Fishing line, knotted to the reeds. Nobody’s fished here in my lifetime.
+> io triste: Handprints in the dried clay. Small hands. Strong.
+> rame serio: Rope fibres. She tied it to herself and pulled. She must have weighed half of what it does!
+> corallo choc: I said ‘she’. Did I say ‘she’? No. You did. How did you know that?
+-- parla ; npc=marea ; at=-24,102 ; o=Parla con il capitano arenato sulla riva
+== elio1 ; cast=marea,corallo ; at=-24,102
+* largo
+marea entusiasta: Ahoy! You’re standing on my deck!
+io dubbio: This is a beach.
+marea ironico: It’s a deck with ambitions. Captain Elio Tramonti. The sea left. I’m still waiting for it to apologise.
+corallo ironico: He’s been anchored to my lake since spring. He keeps saluting the ducks.
+marea serio: The ducks salute first. Now, you’re after the bell. I’ve seen the one who took it.
+* tace corallo choc
+marea nostalgia: Not with my eyes. In my log. Look. Every night, same hour, the same handwriting: ‘Small vessel, no lights, one rower.’ It’s my handwriting. I don’t remember writing a word of it.
+io serio: What does the last page say?
+marea triste: ‘She waved.’ Just that. ‘She waved, and I waved back.’
+corallo pianto: She’d have done that. She waved at everyone. I don’t know how I know it, but she did.
+-- anelli ; p=-24,12,102/-36,16,108/-50,20,104/-64,23,96/-76,22,82/-80,18,66/-66,16,56/-48,14,54 ; t=70 ; o=Sorvola la rotta della barca senza luci
+> marea entusiasta: Hard to port! No, your other port!
+> io meraviglia: I can see it! There’s a line on the bottom! Like a path!
+> marea gioia: That’s her wake! Water remembers a good rower!
+-- luci ; o=Accendi i fanali lungo la rotta ; p=-30,66/-46,58/-70,60/-92,72/-100,90/-92,108
+> marea serio: A light for every page in the log. That’s the custom.
+> corallo dolce: She’d have liked this. She hated rowing in the dark.
+> io deciso: That’s the last one. Now anybody could find their way back.
+-- lotta ; at=-88,72 ; w=medusa,medusa,medusa/medusa,medusa,sentinella/medusa,medusa,medusa,medusa ; o=Libera il punto d’immersione
+> corallo paura: The jellies aren’t mine! Mine have manners!
+> rame entusiasta: Leave the big ones to me! …No, on second thought, leave them to you!
+-- specchi ; at=-87,70 ; n=5 ; o=Porta la luce sotto l’acqua con gli specchi
+> corallo serio: I can’t see down there. Give me a little sun, and I’ll do the rest.
+> corallo meraviglia: Oh. Oh, there it is. It’s beautiful.
+-- difendi ; at=-88,71 ; t=80 ; w=medusa,sentinella/sentinella,medusa,medusa/sentinella,sentinella/medusa,medusa,medusa ; o=Proteggi l’argano finché la campana risale
+> rame sforzo: Pull! Pull like it owes you money!
+> io deciso: Is it moving?
+> rame entusiasta: It’s moving! Nives, tell your lake to let go!
+> corallo dolce: It doesn’t want to. It’s been keeping it company.
+== issa ; cast=rame,corallo,bro ; at=-86,69
+* luce
+rame meraviglia: Look at her. Not a crack. All those years in the dark, and not one crack.
+io curioso: There’s a line engraved inside the rim. ‘For Issa, who always came up again.’
+* tace corallo choc
+corallo pianto: Issa. My diving partner. Two lines, two breaths. I’ve had two sets of gear on my wall my whole life, and I tell people that I’m careful.
+io triste: She sank the bell herself.
+corallo pianto: It rang the night they chose her. She thought that if it couldn’t ring, it couldn’t choose. She dragged it down here with her own two hands.
+rame triste: And it didn’t work.
+corallo triste: No. She came up again. She always came up. And then she walked to the Knot, soaking wet, so that they wouldn’t come for me.
+* tace bro pianto
+io serio: That’s twice now. Edda went instead of Isaura. Issa went instead of Nives.
+bro colpa: People do that. When they love somebody.
+io dubbio: You say that as if you were defending yourself.
+-- vai ; at=-104,-38 ; o=Accompagna la campana al secondo faro ; r=10
+> rame risata: She’s heavier than my mother-in-law!
+> io curioso: Do you have a mother-in-law?
+> rame pensa: Now that you mention it, I have her chair.
+> bro serio: Eyes up. The lighthouse is just ahead.
+-- lotta ; at=-116,-44 ; w=sentinella,medusa,medusa/sentinella,sentinella,medusa/alfiere,medusa ; o=Libera il faro del Bosco
+> bro deciso: One more push!
+> rame grido: Mind the bell! Mind! The! Bell!
+-- faro ; i=1 ; o=Riaccendi la ruota del vento
+== campana ; cast=rame,corallo,bro ; at=-112,-44
+* vista -120,24,-52
+rame gioia: Now that’s a voice! You’ll hear her on the far side of the clouds!
+corallo sorriso: The lake just answered. Look. It’s reflecting the sky again.
+io dolce: What’s it like, when it isn’t blind?
+corallo meraviglia: It’s like being looked at by someone who knows you.
+bro nostalgia: That’s two. One to go.
+io serio: And then you’ll tell me.
+* tace bro triste
+bro colpa: And then I’ll tell you.
+-- anelli ; p=-120,28,-44/-104,32,-30/-88,34,-14/-72,34,4/-56,32,22/-42,28,40/-30,22,54 ; t=70 ; o=Torna in volo sopra il lago che riflette
+> corallo gioia: Look down! It’s you! It’s got you exactly!
+> io ironico: My hair does that?
+== notte6 ; cast=nadir,cenere,bro ; at=-2,12
+* cielo notte
+* largo
+cenere entusiasta: Soup’s on! Nives, sit. Dalia, sit quietly.
+nadir curioso: I’ve been doing sums. A hundred years, and never one quiet decade. It doesn’t keep a calendar. It asks when it gets tired.
+io serio: And how tired is it now?
+* tace nadir paura
+nadir paura: That’s the sum I didn’t like. It’s exhausted. It was going to ask again, the very night the Knot was cut.
+io dubbio: So somebody was chosen. That night. And whoever cut the rope stopped it from taking them.
+cenere serio: Then somebody in this village is alive who shouldn’t be.
+bro colpa: Who’s to say who should?
+io pensa: I’d like to meet them. I’d like to ask what it feels like.
+* tace bro pianto
+* titolo Issa | Il sesto nome ritrovato
+
+# Le Gole | The Red Gorges | Sorrel
+-- vai ; at=92,-34 ; o=Raggiungi l’ingresso delle Gole ; r=9
+> bro serio: This is the last one. The bad one.
+> io ironico: You said that about the forest.
+> bro serio: I was younger then.
+> io curioso: Why do you slow down every time we get closer?
+> bro triste: I’m not slowing down. I’m making it last.
+== petra1 ; cast=trivella,bro ; at=89,-41
+* largo
+trivella serio: Helmet on. No helmet, no entry.
+io dubbio: I don’t have a helmet.
+trivella ironico: Then keep your head down and call it a helmet. Petra Galli, chief of the mother vein. You’re the two waking up the towers?
+bro serio: We need a way through to the third.
+trivella pensa: There’s the high road, and there’s the mine. The high road fell off on Thursday.
+io deciso: The mine, then.
+trivella serio: It’s not the dark that’s the trouble. It’s the marching. Every night, down in the old galleries. Left, right, left, right. And we haven’t had an army for sixty years.
+-- cerca ; o=Piazza le cariche per aprire la vecchia galleria ; p=112,-44/114,-53/117,-61/121,-68
+> trivella serio: First charge there, in the crack. Gently. Gentler. That’s it.
+> io dubbio: What happens if I drop it?
+> trivella ironico: You’ll never be told off for it.
+> trivella deciso: Last one’s in. Now walk away as if you weren’t worried.
+-- lotta ; at=114,-60 ; w=guscio,guscio,sentinella/sentinella,sentinella,guscio/sentinella,sentinella,sentinella ; o=Resisti alla pattuglia di pietra
+> trivella grido: They’re in formation! Since when do rocks do formation?
+> bro serio: These ones were soldiers.
+> io choc: Were? How do you know what they were?
+-- segui ; npc=trivella ; path=118,-70/122,-82/126,-92/124,-100 ; o=Segui Petra attraverso la galleria
+> trivella serio: My father used to say that there was a captain down here. The last one. She held this gorge alone for nine days.
+> io curioso: What was she called?
+> trivella dubbio: He never said. He’d stop, scratch his beard, and start talking about the price of copper.
+> trivella triste: I thought it was the drink.
+> io triste: It wasn’t the drink.
+== stendardo ; cast=trivella,bro ; at=124,-100
+* gru
+io curioso: Banners. Dozens of them. The name’s been cut out of every single one.
+trivella serio: Neat work. Same blade.
+io pensa: No. Look closer. It isn’t cut. The thread was never there. As if the hand that sewed it had forgotten what to write.
+* tace bro triste
+bro triste: It doesn’t only take the person. It takes every place where they left a mark.
+io serio: You know the rules very well.
+bro colpa: Somebody had to read them.
+trivella paura: Quiet, the pair of you. The marching’s stopped.
+-- lotta ; at=130,-96 ; w=sentinella,sentinella/sentinella,sentinella,medusa/sentinella,sentinella,sentinella,guscio ; o=Rompi l’assedio nella gola
+> trivella deciso: Backs to the wall! It’s my wall, it’ll hold!
+> io deciso: Come on, then!
+-- parla ; npc=razzo ; at=150,-108 ; o=Raggiungi le esplosioni colorate
+== dafne1 ; cast=razzo,trivella ; at=150,-108
+* gru
+razzo entusiasta: Fire in the hole! It’s only a small one! It’s mostly glitter!
+trivella rabbia: Dafne! What have I told you about glitter in my mine?
+razzo ironico: To bring more of it? Dafne Razzi, fireworks for all occasions! What’s the occasion?
+io serio: We’re trying to get to the lighthouse. There’s something guarding the door.
+razzo serio: The captain. Yes. I leave her a rocket every year.
+* tace trivella choc
+trivella choc: You knew there was a captain?
+razzo dubbio: No. I mean, I don’t know. Every year, on the same day, I make one more than people have ordered. A red one. I carry it down here, I light it, and I salute. And I walk home feeling silly.
+io dolce: You weren’t being silly.
+razzo triste: Nine days, wasn’t it? I always count to nine before I light the fuse.
+-- cerca ; o=Recupera i razzi rossi di Dafne tra le rocce ; p=158,-100/168,-92/172,-78/160,-70/150,-78/146,-94
+> razzo entusiasta: That one’s from last year! It never went off! Shake it! No, don’t shake it!
+> io paura: It’s ticking. Should it be ticking?
+> razzo dolce: It’s just excited.
+> trivella nostalgia: There are flowers next to this one. Old ones. So somebody else came, too.
+> razzo sorpresa: I always thought that I was the only one.
+> trivella triste: Everybody thought that they were the only one.
+-- lotta ; at=158,-84 ; w=sentinella,sentinella,guscio/alfiere,guscio/sentinella,sentinella,sentinella ; o=Libera il campo di lancio
+> razzo grido: Get behind me! No, wait! In front of me! Behind is worse!
+> io deciso: Just light it!
+-- difendi ; at=156,-86 ; t=85 ; w=sentinella,guscio,guscio/sentinella,sentinella/medusa,medusa,sentinella/alfiere ; o=Proteggi il grande razzo fino al lancio
+> razzo deciso: Nine! That’s how long I count! Slowly!
+> trivella deciso: You heard her! Nobody touches that fuse!
+> razzo gioia: Up she goes! Good night, Captain!
+-- specchi ; at=132,-90 ; n=5 ; o=Riporta la luce sullo stemma della capitana
+> trivella curioso: Old signal mirrors. The garrison used them to say good night.
+> trivella meraviglia: Would you look at that. The whole gorge is lit!
+== alfiere1 ; foe=alfiere ; cast=bro ; at=134,-88
+* cielo sera
+* vista 138,24,-92
+io paura: It’s standing in front of the door. It isn’t attacking.
+bro serio: It’s on guard. It’s the only thing it remembers how to do.
+io triste: Nine days alone. And then all this time.
+bro deciso: We can’t leave it like this.
+io deciso: No. We relieve it. That’s what you do with a sentry, isn’t it? You come, and you relieve them.
+-- lotta ; at=140,-84 ; w=alfiere/sentinella,sentinella/alfiere,sentinella ; o=Affronta l’Alfiere del Silenzio
+> io deciso: Captain! Your watch is over!
+> bro grido: Shield’s coming down! Now!
+== sorrel ; foe=alfiere ; cast=trivella,bro ; at=138,-84
+* gusci
+io dolce: It’s kneeling. It’s giving me something.
+trivella meraviglia: A captain’s seal. There’s a leaf on it. A sorrel leaf.
+io meraviglia: Sorrel. Captain Sorrel, your watch is over. You can stand down.
+* luce
+trivella pianto: Sorrel. That’s it! That’s what he could never say! ‘Sorrel held the gorge, so that we could have a village to come home to.’ That’s how it starts!
+io triste: They chose the one person who’d never leave her post.
+bro triste: They always choose the ones who’d say yes.
+* tace io choc
+io serio: What did you just say?
+bro colpa: The lighthouse. It’s open. Go on.
+-- faro ; i=2 ; o=Riaccendi l’ultima ruota del vento
+== faro3_d
+-- anelli ; p=138,34,-88/122,38,-72/104,40,-56/86,40,-42/68,38,-30/50,34,-20/30,28,-10 ; t=65 ; o=Vola a casa: i tre fari respirano insieme
+> io entusiasta: All three! They’re all turning!
+> bro nostalgia: Fly beside me a while. Don’t race. Just fly.
+== promessa ; cast=bro ; at=6,-12
+* cielo notte
+* largo
+io serio: Three lighthouses. You swore.
+bro triste: I did.
+io dolce: On our four minutes.
+bro triste: Yes. Let me have tonight. One supper. One bad joke. Tomorrow morning I’ll tell you everything, from the beginning.
+io dubbio: You’re saying goodbye.
+bro sorriso: I’m saying good night.
+* tace io triste
+io dolce: What’s the joke?
+bro dolce: Why did the lighthouse keeper never get lost?
+io curioso: Why?
+bro pianto: Because somebody always left the light on.
+* titolo Sorrel | Il settimo nome ritrovato
+
+# La custode dei nomi | The Keeper of Lost Names | Wren
+== mattina ; cast=nadir,cenere ; at=0,8
+* cielo alba
+cenere paura: Have either of you seen the other twin? The bed’s cold. The soup’s cold. Nobody leaves my soup.
+nadir serio: The Wings are gone too. No note. I checked under the map. I checked under all the maps.
+io paura: No. No, we had a promise. This morning. Everything, from the beginning.
+nadir curioso: There’s a woman at the edge of the square. She’s been sitting there since dawn, with a very large book. She says she’ll only talk to you.
+io deciso: Then let’s hear what she’s got.
+-- parla ; npc=orologio ; at=-20,-24 ; o=Chiedi all’orologiaia se ha visto qualcuno
+== teodora1 ; cast=orologio,cenere ; at=-20,-24
+* largo
+orologio serio: You’re four minutes late.
+io choc: What did you say?
+orologio dubbio: Four minutes. I’ve been expecting you, and you’re four minutes late. I do beg your pardon. Teodora Quarzi, clocks. I don’t know why I said that.
+io paura: Have you seen my twin? Did they come this way?
+orologio pensa: At dawn. They asked me an odd question. They asked whether a clock can be made to run without one of its wheels.
+* tace io paura
+io paura: And what did you tell them?
+orologio serio: I told them the truth. It runs beautifully. It’s just never right again.
+cenere triste: And what did they say?
+orologio triste: They said, ‘Then make sure that nobody checks the time.’ And they paid me for a watch that they didn’t take. It’s for you.
+io triste: It’s stopped.
+orologio dolce: It isn’t stopped. It’s waiting. Find me the little wheels, and I’ll show you what for.
+-- cerca ; o=Trova gli ingranaggi sparsi intorno al villaggio ; p=-30,-20/-34,-6/-26,8/-22,24/-6,28/12,24/26,4
+> io curioso: One. It’s still warm, as if somebody had been holding it.
+> orologio serio: That’s the second wheel. It drives all the others. Mind its feelings.
+> cenere serio: There’s one in my flour. How is there one in my flour?
+> io triste: These were dropped on purpose. One at each place that we used to… I don’t know. That we used to something.
+> io pensa: The bench. The well. The wall. They walked all round the village, saying goodbye.
+> orologio curioso: One more, I think. The smallest. It’s always the smallest that matters.
+> io dolce: Here. It was under the kite hill. Where I fell.
+-- eco ; at=-16,-26 ; n=5 ; o=Ricomponi il carillon dell’orologio
+> orologio dolce: It’s a music box, you see. Listen, and play it back.
+> orologio curioso: Again. It knows this tune. Do you?
+> io pianto: I do. It’s what we used to hum, when it was dark.
+== teodora2 ; cast=orologio,cenere ; at=-16,-24
+* luce
+io pianto: There’s something engraved inside. ‘To whoever was born first. Be late for once.’
+cenere pianto: Oh, that ridiculous child.
+orologio serio: It’s ticking now. It’s counting down, not up. I’m afraid I don’t know to what.
+io deciso: I do. And I’m not going to be late.
+orologio dolce: Then I’ll say this only once in my life. Don’t be punctual. Be early.
+-- parla ; npc=vespro ; at=12,-10 ; o=Parla con la donna del libro
+== livia1 ; cast=vespro ; at=12,-10
+vespro serio: You’re earlier than I’d written.
+io dubbio: You wrote that I’d come?
+vespro dolce: I write down who gets lost. It’s a quiet trade. Livia Marr. I look after the names people leave behind.
+io serio: Then you’ve got them. Tam. Corin. Mave. Edda. Joss. Issa. Sorrel.
+* tace vespro choc
+vespro choc: Say that again. Slowly.
+io dolce: Tam. Corin. Mave. Edda. Joss. Issa. Sorrel.
+vespro pianto: I’ve got ten empty lines in this book. Ten. I’ve sharpened my pen for each of them, and I’ve sat there, year after year, with nothing to write. You’ve just filled seven.
+io serio: Who are the other three?
+vespro serio: That’s what frightens me. Yesterday there were ten empty lines. This morning, there are eleven.
+-- cerca ; o=Cerca le pagine che il vento ha strappato ; p=20,-26/32,-34/22,-44/8,-40/-8,-30
+> io curioso: A page. ‘The wind held itself for nine hundred years. Then it grew tired.’
+> io serio: ‘They tied the Knot so that it wouldn’t have to try. And they taught the Knot to ask.’
+> io triste: ‘It asks for those who’d say yes. It has never once been wrong.’
+> io paura: ‘What was given may be cut away, but only by the hand that knows the name.’
+> io pensa: The last one’s been folded very small. It’s a drawing. Two children, holding a kite.
+-- lotta ; at=10,-36 ; w=guscio,sentinella,medusa/sentinella,sentinella,medusa/alfiere,guscio,guscio ; o=Proteggi le pagine
+> vespro grido: They can smell the ink! Keep them off the book!
+> io rabbia: Not one more name! Do you hear me? Not one!
+== ladra ; cast=notte,vespro ; at=8,-34
+* buio
+notte ironico: Lovely work. Very loud. You’d make a dreadful thief.
+io serio: Who’s there?
+notte serio: Ophra. That’s all you get. I collect things that nobody will miss. You’d be amazed how much there is, on this island, that nobody misses.
+vespro serio: You’ve been stealing from my book.
+notte triste: Borrowing. I had a partner, once. We never took anything small. I know we were two, because I’ve got a scar from a rope that somebody else was holding.
+io triste: And you came to see if there was a name.
+notte serio: I came to trade. I was on the roofs, the night the wind stopped. I saw who cut it.
+* tace io paura
+notte dubbio: But you won’t like the price. The price is that you’ll believe me.
+io dolce: Your partner first. Then tell me.
+-- anelli ; p=10,16,-24/0,20,-10/-10,22,4/-18,22,20/-12,20,34/2,18,40/16,16,34/22,12,20 ; t=50 ; o=Segui Ophra sui tetti
+> notte ironico: Try to keep up. And do try not to jingle.
+> notte sorriso: Oh, you’ve done this before. Pity you can’t remember.
+-- cerca ; o=Cerca il nascondiglio di Ophra ; p=30,18/38,6/42,22
+> notte serio: We hid the best things out here. She chose the places. I only ever remembered the digging.
+> io curioso: A pair of gloves. Two pairs. One’s much too small for you.
+> io meraviglia: There’s a feather sewn in the lining, and four letters. W, R, E, N.
+== wren ; cast=notte,vespro ; at=38,16
+* luce
+notte pianto: Wren. Of course it was Wren. She could steal the smile off a judge.
+vespro dolce: Eight. Thank you.
+notte pianto: She told me that she’d found one last big job. She winked. And I let her go up there by herself, because I had a cold!
+io dolce: She knew. She winked so that you’d stay warm.
+* tace notte triste
+notte serio: A deal’s a deal. The night the wind stopped, someone flew up to the Knot, carrying a blade as long as they were tall. One stroke. Then they dived after somebody who was falling. Straight down. Faster than I’ve ever seen anyone fly.
+io paura: Who was falling?
+notte triste: You were.
+io pianto: And who was flying?
+notte triste: You already know. You’ve known since the forest.
+== libro ; cast=vespro ; at=30,8
+* cielo sera
+* tace io pianto
+vespro serio: The eleventh line. It isn’t empty anymore. The ink came up by itself, a moment ago.
+io paura: Is it mine?
+vespro triste: It was. The name it asked for was yours. You can still see it, under the scratch. Somebody’s crossed it out.
+io dubbio: And written what?
+vespro pianto: Their own.
+* tace io choc
+io choc: No. No! That’s where they’ve gone. They’ve gone to take my place!
+vespro serio: The Knot hasn’t closed yet. It’s old, and it’s wounded. It’ll need a night, and it’ll send everything it has to buy itself the time.
+io deciso: Then we’ll need everyone.
+* titolo Wren | L’ottavo nome ritrovato
+
+# La lunga notte | The Long Night | Perrin
+== consiglio ; cast=nadir,cenere,vespro ; at=0,8
+* cielo notte
+* gru
+io deciso: I’ve got no right to ask. Most of you met me three days ago.
+cenere ironico: Darling, you’ve eaten here. That’s family.
+nadir serio: The Unmoved are coming out of every valley. Hundreds. They’re not wandering anymore. They’re marching to the Knot, and we’re standing right in the middle.
+vespro triste: It’s calling them home. It’s closing its hand.
+io serio: If they reach it tonight, my twin becomes one of them.
+cenere deciso: Then they shan’t reach it. I’ve got forty metres of clothesline, and a very bad temper.
+nadir deciso: I’ve got a map with every hole filled in. Well. Nearly every hole.
+io dolce: Light everything. Every lantern, every window. Let’s make this the hardest village in the world to forget.
+-- luci ; o=Accendi le lanterne del villaggio ; p=14,14/-14,16/-18,-6/0,-18/18,-8/24,8
+> cenere deciso: That one’s for Tam!
+> nadir deciso: And that one’s for Corin!
+> io serio: Mave. Edda.
+> io dolce: Joss. Issa.
+> io deciso: Sorrel. And Wren.
+> cenere triste: Two left to find. We’ll keep a light on for them, all the same.
+-- difendi ; at=0,2 ; t=90 ; w=guscio,guscio,guscio/guscio,sentinella,guscio/medusa,medusa,sentinella/sentinella,sentinella/guscio,guscio,guscio ; o=Prima ondata: tieni la piazza
+> cenere grido: Not the oven! Anything but the oven!
+> nadir entusiasta: East side! No, the other east! I’m a cartographer, trust me!
+> io deciso: Stand together! Nobody fights alone tonight!
+== rinforzi ; cast=neve,filo ; at=6,20
+* largo
+filo entusiasta: Did somebody order lightning?
+io sollievo: Cosma! Isaura!
+neve sorriso: We saw the lanterns. All of them at once. I haven’t seen a signal like that in my life. I thought, I’ll be late for my own answer.
+filo serio: Dalia’s ringing the bell at the second tower. Mirea’s got the whole forest humming. Petra’s blocked the gorge. With what, I didn’t ask.
+neve deciso: Hold the south with me. For Edda.
+filo deciso: And the wire’s for Mave. Don’t touch the wire.
+-- difendi ; at=4,24 ; t=90 ; w=medusa,medusa,sentinella/sentinella,sentinella,guscio/alfiere/medusa,medusa,medusa/sentinella,guscio,guscio ; o=Seconda ondata: tieni il sud con Isaura e Cosma
+> filo entusiasta: I said don’t touch the wire! Ha! They touched the wire!
+> neve deciso: Three long! Two short! Again!
+> io paura: There’s no end to them!
+> neve dolce: There’s always an end. You only have to be there when it comes.
+-- parla ; npc=tamburo ; at=10,-20 ; o=Raggiungi il tamburo alla porta sud
+== rocco1 ; cast=tamburo,neve ; at=10,-20
+* largo
+tamburo entusiasta: Louder! They march in step, so we’ll march out of it!
+io curioso: Who are you?
+tamburo gioia: Rocco Battaglia! Drummer of the south gate! It’s been a quiet job, until tonight!
+neve pensa: They stop when he misses a beat. Have you noticed? They’re keeping time with something.
+tamburo serio: They’re keeping time with the Knot. Like oars. If I play against it, they stumble. But I can’t cover the whole village with two hands.
+io deciso: Then we’ll give you more hands.
+* tace tamburo pensa
+tamburo triste: You know what’s funny? I’ve played this rhythm all my life. The old man at the square taught it to me. The one with the broom. And I couldn’t tell you what old man I’m talking about.
+io serio: A broom?
+tamburo dubbio: Did I say a broom? There’s no old man. Forget it.
+io deciso: No. That’s the one thing that nobody’s doing tonight.
+-- eco ; at=14,-24 ; n=5 ; o=Rispondi al ritmo di Rocco sulle campane
+> tamburo entusiasta: I play, you answer! Don’t think! Thinking’s for flutes!
+> tamburo gioia: Ha! Look at their feet! They’re tripping over each other!
+> neve meraviglia: The whole eastern line has stopped. They’re listening.
+-- cerca ; o=Porta i tamburi alle quattro porte ; p=26,-14/22,20/-6,30/-28,10/-24,-18
+> tamburo entusiasta: That’s the big one! Her name’s Marta! Hit her like you mean it!
+> io sforzo: She’s heavier than she looks!
+> neve serio: West gate’s ready. I can see their lanterns from here.
+> tamburo deciso: One more, and we’ve got them surrounded with music!
+> io deciso: All of you! On Rocco’s count!
+-- difendi ; at=2,-16 ; t=90 ; w=sentinella,sentinella/guscio,guscio,guscio,sentinella/medusa,medusa,sentinella/alfiere,guscio ; o=Tieni la porta mentre il ritmo si alza
+> tamburo grido: Don’t you dare drop the beat!
+> neve deciso: Three long! Two short! He’s playing Edda’s knock!
+> tamburo gioia: It’s a very good knock!
+-- lotta ; at=-20,-14 ; w=alfiere,sentinella/sentinella,sentinella,medusa/alfiere,alfiere ; o=Terza ondata: chiudi la breccia
+> cenere grido: They’ve broken through by the wall!
+> io sforzo: I’m on it!
+== perrin ; foe=sentinella ; cast=cenere,nadir ; at=-16,-12
+* gusci
+io sorpresa: Wait! Stop! This one’s not fighting. It’s… sweeping.
+cenere dubbio: It’s sweeping my step.
+nadir paura: It’s an Unmoved. It’s two tons of granite. It’s being tidy?
+io dolce: Hello. Did you live here?
+* tace cenere pensa
+cenere choc: The bench. There’s always been an old bench outside my kitchen, and nobody sits on it, and I never let anybody move it.
+nadir choc: Perrin.
+io curioso: Nadir?
+nadir pianto: Perrin! Old Perrin! He swept the square before anyone was up. He knew every child by name. I drew him once, in the corner of a map, and I’ve spent ten years wondering who the smudge was!
+cenere pianto: He was seventy-one. He said, ‘Take me, I’ve had my soup.’
+* luce
+io pianto: Look at them. Look! They’ve stopped. All of them. They’ve turned round to listen.
+vespro meraviglia: Say it again. Say all of them. It isn’t the swords that they’re afraid of!
+-- eco ; at=-6,-8 ; n=6 ; o=Suona i nomi sulle campane della piazza
+> io deciso: Tam! Corin! Mave!
+> io deciso: Edda! Joss! Issa!
+> io grido: Sorrel! Wren! Perrin! You can come home!
+== silenzio ; cast=vespro,neve,cenere ; at=0,4
+* cielo alba
+* vista 34,6,26
+neve meraviglia: They’re sitting down. All over the meadow. Like people at the end of a long day.
+vespro serio: Nine names. There’s one line left. The first. It’s so old that the paper’s gone soft.
+io serio: The one who was there before anybody. The Keeper.
+vespro triste: Whoever holds the Knot has held it for a hundred years. And now it’s holding on to your twin.
+* scossa
+cenere paura: The bench just slid a metre!
+neve serio: It’s nearly closed. You haven’t got a night. You’ve got a morning.
+io deciso: Then I’m going up.
+cenere deciso: Not on an empty stomach, you’re not. Here. Bread. Eat it on the wing.
+neve dolce: Traveller. When you get there, and it offers you the trade, don’t be brave. Be stubborn.
+* titolo Perrin | Il nono nome ritrovato
+
+# Il Nodo Reciso | The Severed Knot | Aldara
+-- vai ; at=6,-70 ; o=Parti per il pianoro del Nodo ; r=10
+> io serio: Four minutes. That’s all I ever had over you. I’m not giving you the rest of my life as change.
+> io triste: You described the dark to me until it got boring. I remembered that. This morning. I remembered it!
+> io deciso: I’m coming. Do you hear me? Leave the light on.
+-- lotta ; at=6,-92 ; w=sentinella,sentinella,guscio/medusa,medusa,sentinella/alfiere,sentinella ; o=Apri la strada sul crinale
+> io rabbia: Out of my way!
+> io dolce: I’m sorry. I’m sorry. I’ll learn your names too. All of them.
+-- luci ; o=Riaccendi i bracieri dei pellegrini ; p=8,-112/0,-126/12,-138/2,-150
+> io curioso: Braziers. One every few steps. So this is the way they all walked.
+> io triste: There’s a wooden spool, left on the stone. Tam came up here alone.
+> io triste: Two sets of footprints at this one. Edda stopped here. She nearly turned round.
+> io deciso: You’re the last people who’ll ever walk up here for this. I promise you.
+-- parla ; npc=lampo ; at=-16,-142 ; o=Raggiungi chi corre avanti e indietro sul crinale
+== zaira1 ; cast=lampo ; at=-16,-142
+* largo
+lampo entusiasta: There you are! I’ve run up and down four times! You’re very slow for somebody in a hurry!
+io paura: Did you see them? Is my twin up there?
+lampo serio: They’re up there. They’re standing in the middle of the ring, and the ropes are growing over their feet. I tried to run in. I bounced.
+io dubbio: You bounced?
+lampo triste: There’s a gate made of wind. It let them in. It won’t let anybody else. Zaira, by the way. I’m the fastest person on this island, and I’ve never been too late for anything. I don’t like it at all.
+* tace io triste
+io serio: You’re not too late. Did they say anything?
+lampo dolce: They were telling jokes. To nobody. Really bad ones. One was about a lighthouse keeper.
+io pianto: Because somebody always left the light on.
+lampo sorpresa: That’s the one! How did you know?
+io deciso: Run back to the village, Zaira. Tell them to keep every light burning, and not to stop saying the names. Not even for a breath.
+lampo deciso: Already there!
+-- luci ; o=Riaccendi le luci delle dieci orme ; p=-24,-146/-30,-156/-22,-166/-10,-160/12,-164/22,-154/18,-142
+> io serio: Tam. You were the smallest. You must have been so cold.
+> io dolce: Corin. You measured every step, didn’t you?
+> io dolce: Mave. Joss. You were probably singing.
+> io triste: Issa. Your boots would still have been wet.
+> io deciso: Sorrel, Wren. I bet neither of you looked back.
+> io dolce: Perrin. Edda. I’m bringing somebody home. Lend me a hand.
+> io serio: And whoever you were, first of all. I’ll learn your name next.
+-- lotta ; at=-8,-152 ; w=sentinella,sentinella,sentinella/alfiere,medusa,medusa/alfiere,alfiere ; o=Supera l’ultima guardia del crinale
+> io rabbia: You’re guarding the wrong person!
+> io sforzo: Let me through! I know what you’ve lost! I’m trying to give it back!
+== salita ; cast=nadir ; at=4,-156
+* largo
+nadir sforzo: Wait! Wait. I’m not… built… for gradients.
+io choc: Nadir! What are you doing here?
+nadir serio: Finishing my map. I found something. When you fill in all the holes, the paths line up. All of them. They were never going round the empty places. They were pointing.
+io curioso: Pointing where?
+nadir meraviglia: Here. To the very first house. It’s under the Knot. There’s a hearthstone, and there’s a name on it, and it’s the only name on the whole island that nobody scraped away, because nobody was left who knew it was there.
+io serio: What does it say?
+nadir dolce: Aldara. She was the first one. She wasn’t chosen, Traveller. Nobody asked her. She saw the islands falling, and she simply reached up and caught them.
+* tace io pianto
+io triste: And they built a rule out of it.
+nadir triste: People do. Somebody does a thing once, out of love, and by the next morning it’s a tradition.
+io deciso: Go back down, Nadir. Draw it all. Draw every single one of them.
+-- eco ; at=4,-160 ; n=6 ; o=Apri il cancello del vento con la melodia ritrovata
+> io deciso: It’s Isaura’s tune. And the forest’s. It was one song, all along.
+> io meraviglia: It’s opening!
+-- anelli ; p=4,34,-164/-10,38,-172/-18,42,-184/-10,46,-196/6,48,-200/18,46,-206/14,42,-214 ; t=60 ; o=Risali la corrente fino al Nodo
+> io sforzo: Higher! Come on! Higher!
+== legato ; cast=bro ; at=4,-206
+* buio
+* vista 4,30,-250
+io grido: Let go of it! Let go!
+bro triste: You weren’t supposed to wake up in time.
+io rabbia: You crossed out my name!
+bro dolce: I’ve got much better handwriting.
+io pianto: Don’t you dare be funny. Don’t you dare.
+bro pianto: It’s all right. It doesn’t hurt. In a moment you’ll turn round, and you’ll wonder why you flew all the way up here. And then you’ll go home, and Bruna will set one place too many.
+io deciso: No. I already know what an empty chair looks like. I’ve met nine of them. I’m not pulling up a tenth.
+* scossa
+bro paura: It’s waking up. Run!
+io deciso: You first. By four minutes.
+-- boss ; at=4,-222 ; o=Sconfiggi il Custode Reciso
+== nomi ; base=nodo ; foe=custode
+* cielo sera
+* largo
+io dolce: It’s all right. It’s over. You can put it down now.
+* tace io triste
+io dolce: You’ve been holding it all this time, haven’t you? Not because anybody told you to. Because you were afraid to look down and see who’d fall.
+narra: And for the first time in a hundred years, the Keeper of the Knot looked down.
+io pianto: Tam’s had his soup. Corin’s back on the map. Mave’s on the door. Edda’s got her gloves. Joss got his last note.
+io pianto: Issa came up again. Sorrel’s been relieved. Wren’s partner is laughing. Perrin’s bench is still there.
+io deciso: And you’re Aldara. You were the first. You can go home, Aldara.
+* luce
+narra: Aldara.
+narra: And she let go. And nothing fell.
+== nodo_d
+-- parla ; npc=cenere ; at=-2,12 ; o=Torna alla tavola di Bruna
+== tavola ; cast=cenere,nadir,bro ; at=-2,12
+* cielo sera
+* largo
+cenere gioia: Sit! Eat! Then we talk! It’s the law!
+nadir entusiasta: I’ve finished it! No holes! Well, one. I spilled some soup on the harbour.
+io risata: Bruna. How many places did you set?
+cenere sorriso: All of them.
+* tace io gioia
+bro dolce: I thought you’d hate me.
+io dolce: I did. For about four minutes.
+bro risata: That’s fair.
+io serio: You’re never doing that again. Neither of us is. Next time something asks for one of us, it gets both, and it’ll regret it.
+bro deciso: Six more Knots out there. Six more books with empty lines.
+nadir sorriso: Then I’ll need a bigger map.
+cenere deciso: And I’ll need a bigger pot.
+narra: They say that Velaria forgot how to fall. It isn’t true. It remembered how to hold on.
+* titolo Fine del Capitolo Uno | Dieci nomi sono tornati a casa

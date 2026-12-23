@@ -119,7 +119,7 @@ nodo_d:{base:NODO,yaw:0,mus:0,sky:{h:19.3,c:.55,w:.7},cast:{io:{at:[0,3.2],yaw:M
 {say:A('nodo',7),em:'dolce',cam:xy([1.4,1.45,5.9],[1.2,1.5,5.7],'bro','bro',{fov:30})},
 {say:[I,'Six more. Then teach me the rest on the way.',1],em:'sorriso',act:{io:{yaw:-2.2,to:B,posa:'mano',em:'sorriso'}},cam:cu(I,.35,{d:1.25})},
 {d:1.6,act:{io:{at:[0,3.2],yaw:-.87},bro:{at:[-.8,3.88],yaw:2.27,to:I,posa:'mano',em:'sorriso'}},cam:xy([1.6,1.5,6.3],[1.35,1.5,6],[-.4,1.28,3.55],0,{fov:30})},
-{d:4.6,act:{io:{su:[1.3,46,120],verso:[1.3,49,152],posa:'fly',ali:1,yaw:0,to:null},bro:{su:[-1.4,47,118],verso:[-1.6,50,151],posa:'fly',ali:1,yaw:0,to:null}},cam:xy([5.5,48,113],[7,51.6,145],[-.2,47,121],[-.4,50.8,153],{fov:46}),on:x=>{x.snd('ali');x.snd('vento')},at:[[1.2,x=>x.titolo('End of Chapter One','Beyond the clouds, six Knots remain')]]}]}
+{d:4.6,act:{io:{su:[1.3,46,120],verso:[1.3,49,152],posa:'fly',ali:1,yaw:0,to:null},bro:{su:[-1.4,47,118],verso:[-1.6,50,151],posa:'fly',ali:1,yaw:0,to:null}},cam:xy([5.5,48,113],[7,51.6,145],[-.2,47,121],[-.4,50.8,153],{fov:46}),on:x=>{x.snd('ali');x.snd('vento')}}]}
 };
 /** tutte le battute, per la registrazione delle voci */
 export const battute=()=>[...Object.values(FILM).flatMap(f=>(typeof f.shots=='function'?f.shots({h:20}):f.shots).map(s=>s.say).filter(Boolean)),...TALK.nadir,...TALK.bro];
