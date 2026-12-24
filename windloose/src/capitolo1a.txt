@@ -41,6 +41,35 @@ cenere triste: There were children up on the hill, flying what’s left of their
 io deciso: I’ll go.
 bro paura: We’ll go. Together. That’s not up for discussion.
 cenere dolce: Then go hungry and come back hungrier. Supper’s at sundown.
+== sorella1 ; cast=bro,cenere ; mini=lunga ; at=54,6 ; apre=l2.4 S1.3|dito|i|ironico ; chiude=S1.2 g3|muscoli|b|risata
+* prima
+io curioso: An onion rolled under the cart. I’ll shrink and fetch it.
+bro ironico: Found you. You’re standing exactly where I was going to put my foot.
+io paura: You could put it somewhere else!
+bro sorriso: I could. I really could.
+* colpi
+bro risata: That’s for making me carry the cart alone.
+bro ironico: Three wheels, I lifted. You lifted an onion.
+bro sorriso: Look at that. You make a lovely doormat.
+bro noia: Don’t sulk. I can feel you sulking through the sole.
+bro risata: Nearly done. No, I’m lying. One more round.
+bro ironico: There. Flat, tidy, and finally quiet.
+* via
+bro sorriso: Bring the onion when you’re round again!
+* prima2
+io curioso: An onion rolled under the cart. I’ll shrink and fetch it.
+cenere pensa: Where’s that last onion? I heard it roll.
+* colpi2
+cenere sorpresa: Oh! There’s a lump in my floor.
+cenere serio: No, no. A kitchen floor has to be level.
+cenere pensa: My mother used to do this before every feast. Heel, toe, heel.
+cenere dubbio: Stubborn little lump, aren’t you?
+cenere sollievo: There. You could roll pastry on that.
+* via2
+cenere sorriso: Lovely. Now, where did those two get to?
+* fine
+io choc: I’m all right. I’m just very, very wide.
+io ironico: And I still haven’t got the onion.
 -- cerca ; o=Cerca tracce degli aquiloni sulla collina ; p=30,58/14,66/-6,60/-18,72
 > io curioso: A kite tail. Red and yellow. The knot is a child’s knot.
 > io pensa: Two pairs of small shoes went downhill. Good. They’re home already.
@@ -193,6 +222,23 @@ menta dubbio: Around what? There’s nothing there.
 io serio: Exactly. Eleven paths, and all of them go around nothing.
 bro serio: Paths bend. It’s a hill. Leave it be.
 io deciso: You said that about the spool, too.
+== timbro2 ; cast=menta ; mini=lunga ; at=48,-36 ; giro=2 ; apre=S1.2 w.5 S1.2 w.5 S1.2|conta|i|entusiasta ; chiude=j2 g2|evviva|i|gioia
+* prima
+io deciso: Pippa dropped a letter in the grass. I’ll go in under it.
+menta entusiasta: There you are, runaway! Eleven letters, all returned. All to be stamped again!
+io choc: Stamped? Stamped how?
+* colpi
+menta entusiasta: Post office rule one! No stamp, no journey!
+menta serio: First class! Second class! Fragile! Oh, that one squeaked.
+menta pensa: This ink’s gone dry. I’ll have to press harder.
+menta gioia: Return to sender! Return to sender! Return to sender!
+menta curioso: Funny. This letter’s got a little face on it.
+menta entusiasta: Special delivery! With both feet!
+* via
+menta sorriso: All stamped! The post is saved! Now, on we walk!
+* fine
+io dubbio: Which way up am I? Am I the letter?
+io ironico: First class. I can feel it on my back.
 -- vai ; at=-30,64 ; o=Raggiungi il posto che i sentieri evitano ; r=7
 > io curioso: Are you angry with me?
 > bro dolce: Never. I’m afraid. From the outside they look alike.
@@ -303,6 +349,23 @@ lanterna nostalgia: My mother told me that lamplighters go in pairs. One for the
 filo dubbio: The story stops there for you, too?
 lanterna triste: It doesn’t stop. It just goes out.
 io deciso: Then let’s light it again. All of it. From the road to the tower.
+== brace3 ; cast=lanterna,filo ; mini=lunga ; at=108,28 ; apre=S1.1 g4|@angry|b|serio ; chiude=g5 w1|dito|b|deciso
+* prima
+io curioso: There’s one spark left in the grass. I’ll look at it from close up.
+lanterna serio: An ember. In a dry meadow. Who leaves an ember in a dry meadow?
+io paura: It isn’t an ember! It’s me! I only glow a little!
+* colpi
+lanterna serio: You never walk away from a spark. Never. You put it out.
+lanterna pensa: Turn the heel. Slowly. Let it know you mean it.
+lanterna dubbio: Still glowing. You’re a stubborn one.
+lanterna serio: I once lost a whole lamp shed to something this size.
+lanterna deciso: Out. Out. Out.
+lanterna sollievo: There. Dark as it should be.
+* via
+lanterna dolce: Good night, little spark. No hard feelings.
+* fine
+io choc: I’m out. I’ve been put out.
+io ironico: At least the meadow’s safe from me.
 -- luci ; o=Accendi i lampioni sulla strada del faro ; p=106,40/98,52/86,60/72,58/62,46/68,30/82,22
 > lanterna dolce: Wick first, then flame, then wait. People always forget to wait.
 > io curioso: This one’s been trimmed by somebody else. The cut’s on the left.

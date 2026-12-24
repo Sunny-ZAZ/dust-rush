@@ -198,6 +198,26 @@ lama gioia: Bye-bye, hero! Tell the baker her bread’s adorable!
 > io deciso: She’s on the roofs! I can see her!
 > bro grido: She’s doubling back! Left! Left!
 > io sforzo: She’s fast. She’s having a lovely time, too.
+== gioco2 ; cast=lama,fuliggine ; mini=lunga ; at=4,-34 ; apre=l2.6 S1.8 w.6|unghie|i|gioia ; chiude=S1.4 S1.7 g5|@victory_fist_pump|b|risata
+* prima
+io deciso: They hide things under that bench. If I’m small, I can look.
+lama gioia: Soot! Soot, look! It came to play! It came all by itself!
+fuliggine serio: I bet you can’t do twenty seconds without laughing.
+io paura: I’m really only here for the Ounce!
+* colpi
+lama risata: One! Oh, no. I’m laughing already. Start again!
+fuliggine serio: You moved your foot. That doesn’t count.
+lama gioia: I’m not moving it! I’m turning it! Turning’s allowed!
+io sforzo: Could the rules be read out, please?
+lama ironico: Rule one: you’re the floor. Rule two: floors don’t talk.
+fuliggine ironico: Press on the left. It goes flatter on the left.
+lama gioia: Ooh! It does! You’re so clever!
+* via
+fuliggine serio: Nineteen seconds. You lose. Again tomorrow?
+lama risata: Again tomorrow! Bring the hero!
+* fine
+io choc: They kept score. They actually kept score.
+io rabbia: Tomorrow, I’m bringing a very tall friend.
 -- parla ; npc=dadi ; at=26,4 ; o=Chiedi al biscazziere dove si nascondono i Cinders
 == dadi2 ; cast=dadi,bro ; at=26,4
 dadi sorriso: Lost something, or looking to lose something?
@@ -250,6 +270,24 @@ spina rabbia: Then I’ll build you one! And then I’ll break it!
 * tace io pensa
 io serio: Somebody’s hired them. Somebody who knows what the Measures are for.
 bro serio: And who’d rather not get their own boots dirty.
+
+== steccato2 ; cast=spina ; mini=lunga ; at=50,-16 ; giro=3 ; apre=S1.7 S1.7 w.6|muscoli|i|rabbia ; chiude=S1.5 S1.8 S2.1|nocche|a|rabbia
+* prima
+io curioso: She dropped something as she stormed off. I’ll look before she comes back.
+spina rabbia: I said I’d build you a fence! And you’re the first post!
+io choc: I’m not post-shaped! I’m not even slightly post-shaped!
+* colpi
+spina sforzo: You hit a post until it stops arguing!
+spina rabbia: Stop! Arguing! Stop! Arguing!
+spina ironico: Look, it’s going in! I’m brilliant at this!
+spina noia: It’s gone wonky. I hate it when they go wonky.
+spina rabbia: Back in line! Nobody told you to lean!
+spina risata: Best fence I’ve ever built! It’s all in the ground!
+* via
+spina gioia: One post. That’ll do. I’m having that nap.
+* fine
+io sforzo: Somebody pull me up. By the hat. I don’t have a hat.
+io ironico: She was right about one thing. She built it, and then she broke it.
 
 # La giudice dei venti | The Judge of Winds | il Ditale
 -- vai ; at=0,-14 ; o=Una straniera ha montato una bilancia in piazza
@@ -360,6 +398,23 @@ gesso triste: She wasn’t from here. She came on a boat. Eight years old, one s
 gesso serio: I once asked her why. She said, “In case there’s one too many.”
 io dubbio: One too many what?
 gesso triste: I should have asked. Teachers always think there’ll be another lesson.
+== gomma3 ; cast=gesso ; mini=lunga ; at=-20,-24 ; giro=2 ; apre=w1 c4|mento|b|dubbio ; chiude=c4 p1|polvere|b|sorriso
+* prima
+io dubbio: There’s writing on the schoolyard stones. Tiny writing. Astrid’s.
+gesso pensa: Dear me. A smudge. Right in the middle of my playground sum.
+io paura: I’m not a smudge! I’m a pupil!
+* colpi
+gesso serio: A mistake is nothing to be ashamed of. One simply rubs it out.
+gesso pensa: Side to side. Firmly. Never in circles, it smears.
+gesso dubbio: Goodness. This one was written with great conviction.
+gesso ironico: I’ve had pupils like you. Always in the margin.
+gesso serio: And now we press, and we count to seven.
+gesso sorriso: Six. Seven. There. As if it had never been.
+* via
+gesso dolce: Clean slate. Now, let’s carry the one.
+* fine
+io choc: I’ve been corrected.
+io serio: But I read it. Astrid wrote the same sum a hundred times. It always came out one too many.
 -- lotta ; at=-28,-76 ; w=medusa,sentinella/sentinella,medusa,guscio/alfiere ; o=Porta il Ditale oltre gli Immoti del bosco basso
 > bro deciso: They can smell the brass! Keep it close!
 > io sforzo: It’s a thimble! How much can it smell?
@@ -692,6 +747,26 @@ jinx risata: Then you’d better buy a smaller bathtub! Ta-ra!
 * tace io rabbia
 io dubbio: She’s the first one I haven’t felt a bit sorry for.
 bro serio: Give it time. You’re very stubborn about that sort of thing.
+== stivali6 ; cast=jinx ; mini=lunga ; at=-40,58 ; giro=2 ; apre=l3 S2 w.8 g3|@insult|i|risata ; chiude=S1.6 S1.9 S2.2 g6|baciamano|b|ironico
+* prima
+io deciso: The Cup’s in her bag. If I’m small, she won’t see me take it.
+jinx ironico: Aww. You came back. They never come back.
+io paura: I was just leaving!
+jinx risata: New boots, remember? I haven’t broken them in yet.
+* colpi
+jinx risata: First, the heel. It squeaks. Or is that you?
+jinx ironico: Do you know what I like about you? You always get up again.
+jinx noia: Everybody else says sorry. Or goodbye. You just go flat.
+jinx rabbia: Don’t you dare feel sorry for me! I can tell! I can feel it through my boot!
+jinx risata: Much better! Now, the other side! They have to match!
+jinx deciso: And this one’s for the bathtub joke. Nobody laughed. You should’ve laughed.
+jinx ironico: Perfect. Soft as butter. The boots, I mean.
+* via
+jinx risata: Thanks for the walk, hero! I’ll wear them every day!
+* fine
+io choc: Ow. In every direction. Ow.
+io dubbio: She said it as if nobody had ever come back for her.
+io serio: Not sorry for her. Not sorry. Not very.
 -- difendi ; at=-88,71 ; t=80 ; w=medusa,medusa/sentinella,medusa,sentinella/medusa,medusa,alfiere ; o=Difendi l’ultima sorgente del lago
 > corallo deciso: If the spring holds, the lake can come back!
 > io sforzo: It’ll hold! We’ll hold it!

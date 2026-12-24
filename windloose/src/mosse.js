@@ -69,7 +69,7 @@ S colpo dall'alto · t tocco · p appoggio lento · h saltello · e di tacco · 
 /** la firma di ciascuno: quanto alza il piede, con che ritmo, come tiene la pianta e quanto oscilla quando sta fermo */
 export const firma=id=>{let h=2166136261;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);const q=i=>{let v=Math.imul(h^(i*374761393),668265263);v^=v>>>13;v=Math.imul(v,1274126177);return((v^v>>>16)>>>0)/4294967296};return{alt:.78+.58*q(1),ritmo:.84+.36*q(2),pianta:(q(3)-.5)*.16,dondola:.02+.10*q(4),passo:1.1+2.2*q(5)}};
 export const piede=(str,{v=1,f=1,da=.55,su=0,io=null}={})=>{const A=io||{alt:1,ritmo:1,pianta:0,dondola:0,passo:1};v*=A.ritmo;const seg=[],c=[],gr=[];let T=0,r0=da;const metti=(d,fn)=>{seg.push([T,T+d,fn]);T+=d},posa=(d,H,fo,roll=0,q=2.4)=>{const a=r0;H=Math.max(H*A.alt,Math.min(a,.5));d=Math.max(d,.28+H*.62);seg.push([T,T+d,u=>{const pk=.52,r=u<pk?a+(H-a)*ss(0,pk,u):H*(1-Math.pow((u-pk)/(1-pk),q));return{r,z:-.05*(1-u),roll:roll*ss(.1,.8,u),av:.1*(1-ss(.3,.9,u)),lie:0}}]);T+=d;c.push([T,fo*f]);r0=0};
-const W0=str.split(' ');if(r0>0&&/[garbow]/.test(W0[0][0]))W0.unshift('t.8');/* prima si appoggia, poi il resto */for(const w of W0){const k=w[0],n=+w.slice(1)||1;
+const W0=str.split(' ');if(r0>0&&/[garbowkcvmji]/.test(W0[0][0]))W0.unshift('t.8');/* prima si appoggia, poi il resto */for(const w of W0){const k=w[0],n=+w.slice(1)||1;
 if(k=='S'){posa(.42+.16*Math.min(2,n),.26+.20*n,n);metti(.16,u=>({r:0,av:.3+.1*u}))}
 else if(k=='t'){posa(.30,.13,.45*n);metti(.07,()=>({r:0,av:.35}))}
 else if(k=='p'){const a=r0||.0,H=Math.max(a,.42),d=1.1;seg.push([T,T+d,u=>({r:u<.3?a+(H-a)*ss(0,.3,u):H*(1-ss(.3,1,u)),z:-.08*(1-u),roll:0,av:.3*u})]);T+=d;c.push([T,.5*n*f]);r0=0;metti(.35,u=>({r:0,av:.3+.25*u}))}
@@ -81,6 +81,13 @@ else if(k=='a'){const d=.52*n;gr.push([T+.08,T+d-.08]);metti(d,u=>({r:0,z:.045*S
 else if(k=='o'){const d=.95*n;gr.push([T+.1,T+d-.1]);metti(d,u=>({r:0,av:.45+.1*S(u*PI*n*2),tw:.46*S(u*PI*n)*Math.min(1,5*(1-u))}))}
 else if(k=='r'){const d=.72*n;metti(d,u=>{const w=S(u*2*PI*n)*Math.min(1,5*u,5*(1-u));return{r:0,roll:.24*w,av:.45}})}
 else if(k=='b'){const d=.42*n;for(let i=0;i<n;i++)c.push([T+.21+.42*i,.5*f]);metti(d,u=>({r:0,av:.38+.24*Math.abs(S(u*PI*n))}))}
+/* k batte la punta, tacco piantato · c raschia di lato, come a pulirsi · v disegna un otto · m marcia sul posto · j salta a piedi uniti · i gira in punta, con tutto il peso */
+else if(k=='k'){const m=Math.round(n),d=.34*m;for(let i=0;i<m;i++)c.push([T+.34*(i+.86),.32*f]);metti(d,u=>({r:0,roll:-.0+.30*Math.pow(Math.abs(S(u*PI*m)),1.4),av:.30}))}
+else if(k=='c'){const d=.50*n;gr.push([T+.06,T+d-.06]);metti(d,u=>({r:0,x:.036*S(u*2*PI*n)*Math.min(1,5*u,5*(1-u)),roll:.04*S(u*4*PI*n),av:.5}))}
+else if(k=='v'){const d=.95*n;gr.push([T+.08,T+d-.08]);metti(d,u=>{const e=Math.min(1,5*u,5*(1-u)),q=u*2*PI*n;return{r:0,x:.030*S(q)*e,z:.036*S(q*2)*e,tw:.22*S(q)*e,av:.55}})}
+else if(k=='m'){const m=Math.round(n);for(let i=0;i<m;i++){const a=r0;seg.push([T,T+.42,u=>({r:u<.45?a+(.17-a)*ss(0,.45,u):.17*(1-Math.pow((u-.45)/.55,2.2)),roll:.06*S(u*PI),av:.25})]);T+=.42;c.push([T,.62*f]);r0=0;metti(.10,()=>({r:0,av:.45}))}}
+else if(k=='j'){const m=Math.round(n);for(let i=0;i<m;i++){metti(.30,u=>({r:0,av:.45,giu:S(u*PI*.5)}));seg.push([T,T+.56,u=>({r:.16*4*u*(1-u),h:.17*4*u*(1-u),roll:-.10*S(u*PI),av:.45})]);T+=.56;c.push([T,1.5*f]);metti(.34,u=>({r:0,av:.55}))}}
+else if(k=='i'){const d=1.0*n;gr.push([T+.15,T+d-.15]);metti(d,u=>{const e=Math.min(1,6*u,6*(1-u));return{r:0,roll:-.30*e,tw:.34*S(u*2*PI*n)*e,av:.35+.35*e}})}
 else if(k=='w')metti(n,u=>({r:0,roll:0,av:.45+.10*S(u*n*2.2),tw:.05*S(u*n*1.6)}));
 else if(k=='l'){const a=r0;metti(n+.35,u=>{const q=u*(n+.35);return{r:a+(.24-a)*ss(0,.35,q)+.018*S(q*5)*ss(.3,.6,q),roll:.10*S(q*3)*ss(.3,.6,q),av:.12,sospeso:1}});r0=.24}}
 if(r0>0){posa(.4,.3,1);metti(.16,u=>({r:0,av:.3+.1*u}))}

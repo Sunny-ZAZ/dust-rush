@@ -100,6 +100,25 @@ zanna serio: Get out of my kiln, before I forget that I’m in a good mood.
 > io sforzo: Get them out! All of them! The gang too!
 > zanna rabbia: Nobody asked you to save us!
 > io grido: Then you can complain about it outside!
+== esame7 ; cast=zanna,lama ; mini=lunga ; at=118,-70 ; giro=2 ; apre=l2.4 S1.9 w1|@idle_foldarms|i|ironico ; chiude=g4 S2.1 w1|pugno|a|deciso
+* prima
+io serio: You want proof that I won’t run. Fine. I won’t run.
+zanna serio: Every Cinder’s taken the test. You lie down, and you don’t beg.
+lama gioia: I begged! I begged loads! She let me in anyway!
+* colpi
+zanna serio: That’s for opening my door.
+zanna ironico: That’s for hearing what you heard in there.
+lama entusiasta: Do the twisty one! Everybody hates the twisty one!
+zanna pensa: Hm. No begging. Thorn cried like a kettle.
+zanna rabbia: Say it’s enough, and I’ll stop. Go on. Say it.
+io sforzo: It’s… quite… comfortable!
+zanna risata: Ha! It talks back! From under there!
+* via
+zanna serio: You didn’t run. All right. Get up, partner.
+lama gioia: Partner! I’m telling Gerald!
+* fine
+io sforzo: Does everyone get a badge? I’d like a badge.
+io ironico: No badge. Just a very clear print of her heel.
 == fuori7 ; cast=zanna,bro ; at=150,-78
 zanna sforzo: That was my kiln. I built that kiln.
 io serio: It wasn’t the Still that pulled it down. It was the island. It’s getting lighter, and it’s coming apart.
@@ -158,6 +177,24 @@ bilancia serio: I won’t hurt anyone. They’ll all live. They’ll simply take
 -- lotta ; at=6,-92 ; w=sentinella,medusa,sentinella/alfiere,medusa/alfiere,sentinella ; o=Astrid se ne va: apriti la strada tra gli Immoti
 > io grido: Astrid! Wait!
 > bro deciso: She’s not controlling them! They’re just following the brass!
+== bilancia8 ; cast=bilancia ; mini=lunga ; at=6,-70 ; apre=w1.4 i2 w1|mento|b|serio ; chiude=p1.4 g4 w1.2|@idle_listening|v|triste
+* prima
+io deciso: If I’m small enough, maybe I can hear what’s inside the box.
+bilancia serio: One desk. One lamp. And one hero, breathing far too loudly.
+io paura: I can explain!
+bilancia dolce: You needn’t. I only want to know how much you weigh. Hold still.
+* colpi
+bilancia serio: One gram. A little under. You’ve been skipping supper.
+bilancia pensa: Add pressure. Two grams. Three. You see? Everything can be made to fit.
+bilancia serio: This is not anger. Anger is imprecise.
+bilancia triste: Somebody has to hold it all level. Nobody ever asks if she’s tired.
+bilancia serio: You’re trembling. Or I am. That will affect the reading.
+bilancia dolce: There. Perfectly flat. Perfectly fair.
+* via
+bilancia triste: I did like you, Traveller. That’s in the ledger, too.
+* fine
+io choc: She was so gentle about it. That’s the worst part.
+io triste: Her hands were shaking. She’s frightened of something.
 -- parla ; npc=te ; at=12,-10 ; o=Suyin ha preparato qualcosa per i nervi
 == te8 ; cast=te,bro ; at=12,-10
 te dolce: Sit. Drink. You can be angry afterwards. It keeps.
@@ -504,6 +541,25 @@ bro paura: And the island drops like a stone.
 io pensa: Unless it knows that it can hold us.
 zanna dubbio: And how do you tell an island that?
 io deciso: The same way you tell anyone. You show up, and you don’t leave.
+== prova11 ; cast=zanna,spina ; mini=lunga ; at=0,-14 ; giro=3 ; apre=S1.8 w.6 l2 S1.8|nocche|i|deciso ; chiude=j2 S2.2 g5|@victory|a|risata
+* prima
+io deciso: Eleven Measures will come down on me at once. I need to know that I can take it.
+zanna serio: Then we practise. All of it. No mercy, that’s the point.
+spina gioia: Can I count? I can count! One! Two! Another one!
+* colpi
+zanna deciso: That’s the Ounce! And that’s the Span!
+spina entusiasta: That’s the Foot! Ha! Get it? The foot!
+zanna serio: Stay awake! She won’t wait for you to catch your breath!
+io sforzo: Still here! Still holding!
+zanna rabbia: The Ell! The Cup! The Hour! Come on, push back!
+spina paura: Raze? Our hero’s gone very flat, Raze.
+zanna deciso: And that’s the Shadow. The heaviest one of all.
+* via
+zanna dolce: You held. You daft, flat, stubborn thing. You held.
+spina gioia: Again? Can we go again?
+* fine
+io sforzo: I held. Tell the island I held.
+io deciso: Then I’m ready. Just give me a minute to be round.
 -- minuscolo ; at=0,-18 ; o=Vai a dare la notizia alla gente nella scarpa
 > io dolce: They’ve got a right to know. It’s their size we’re gambling with.
 > bro dolce: I’ll walk behind you. With a lamp, and very careful feet.

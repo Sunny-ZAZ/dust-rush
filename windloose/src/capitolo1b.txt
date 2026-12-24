@@ -31,6 +31,23 @@ corallo nostalgia: When I dive, I hear it hum. One note. It sounds like someone 
 > rame serio: Rope fibres. She tied it to herself and pulled. She must have weighed half of what it does!
 > corallo choc: I said ‘she’. Did I say ‘she’? No. You did. How did you know that?
 -- parla ; npc=marea ; at=-24,102 ; o=Parla con il capitano arenato sulla riva
+== rivetto6 ; cast=rame ; mini=lunga ; at=-20,76 ; apre=S1.5 S1.5 w.7|pugno|i|rabbia ; chiude=S1.3 S1.6 S2|muscoli|a|deciso
+* prima
+io deciso: If I’m small, maybe I can hear the bell through the ground.
+rame rabbia: A loose rivet! In my shore! Who left a loose rivet in my shore?
+io paura: Kessa! It’s me! I’m not a rivet!
+* colpi
+rame rabbia: Get in there! I’ve had enough of things that stick out!
+rame sforzo: My grandfather set a rivet in one blow. I take my time.
+rame serio: Hear that? That’s a dull note. A good rivet rings.
+rame rabbia: Ring! Come on! Ring, you miserable bit of tin!
+rame dubbio: It said ow. Rivets don’t say ow.
+rame deciso: One more, for my grandfather.
+* via
+rame gioia: Flush with the ground! That’s craftsmanship!
+* fine
+io sforzo: I heard the bell. I heard all of the bells.
+io ironico: Down there. Under the lake. And also between my ears.
 == elio1 ; cast=marea,corallo ; at=-24,102
 * largo
 marea entusiasta: Ahoy! You’re standing on my deck!
@@ -230,6 +247,23 @@ razzo triste: Nine days, wasn’t it? I always count to nine before I light the 
 -- specchi ; at=132,-90 ; n=5 ; o=Riporta la luce sullo stemma della capitana
 > trivella curioso: Old signal mirrors. The garrison used them to say good night.
 > trivella meraviglia: Would you look at that. The whole gorge is lit!
+== miccia7 ; cast=razzo ; mini=lunga ; at=150,-108 ; apre=m6 S1.2|@angry|i|paura ; chiude=j3 b2|evviva|i|entusiasta
+* prima
+io curioso: One of her fuses rolled away. I can carry it, if I’m quick.
+razzo choc: That one’s still lit! Nobody move! I’ve got it!
+io grido: No, I’ve got it! I’ve got it! I’m holding it!
+* colpi
+razzo sforzo: Out! Out! Go out! Why won’t you go out?
+razzo paura: It’s fizzing! It’s fizzing at me!
+razzo deciso: Rule two! If it fizzes, you jump on it!
+razzo risata: Ha! This is better than the fireworks!
+razzo dubbio: Is it out? It’s twitching. It’s not out.
+razzo entusiasta: Big finish! It’s always got to have a big finish!
+* via
+razzo sollievo: Safe! Nobody hurt! I’m so responsible!
+* fine
+io choc: Nobody hurt. She said nobody hurt.
+io ironico: I’m going to have glitter in my ears for a year.
 == alfiere1 ; foe=alfiere ; cast=bro ; at=134,-88
 * cielo sera
 * vista 138,24,-92
@@ -349,6 +383,23 @@ notte serio: I came to trade. I was on the roofs, the night the wind stopped. I 
 * tace io paura
 notte dubbio: But you won’t like the price. The price is that you’ll believe me.
 io dolce: Your partner first. Then tell me.
+== tacco8 ; cast=orologio ; mini=lunga ; at=-16,-26 ; giro=2 ; apre=t.7 t.7 t.7 t.7 S1.3|conta|b|serio ; chiude=g4 S1.4|mento|i|noia
+* prima
+io curioso: Something’s ticking under the grass. I’ll go down and listen.
+orologio serio: Four minutes late, again. The second hand is sticking. I’ll keep time myself.
+io choc: With your heel? You keep time with your heel?
+* colpi
+orologio serio: One. Two. Three. Do not wriggle. You’re upsetting the seconds.
+orologio pensa: A minute is sixty steps. I have never once rounded down.
+orologio noia: Something under here is slightly ahead of the beat.
+orologio serio: We’ll wind it back. Clockwise. All the way.
+orologio dubbio: And now it’s stopped. How typical.
+orologio deciso: Quarter past. Precisely.
+* via
+orologio sorriso: On time. For once, somebody in this village is on time.
+* fine
+io choc: Tick. Tock. I can’t feel my tock.
+io ironico: Next time I’ll just ask her what time it is.
 -- anelli ; p=10,16,-24/0,20,-10/-10,22,4/-18,22,20/-12,20,34/2,18,40/16,16,34/22,12,20 ; t=50 ; o=Segui Ophra sui tetti
 > notte ironico: Try to keep up. And do try not to jingle.
 > notte sorriso: Oh, you’ve done this before. Pity you can’t remember.

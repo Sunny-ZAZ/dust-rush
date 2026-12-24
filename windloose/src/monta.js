@@ -1,5 +1,5 @@
 // Regia automatica: da una scena del copione (battute e direttive) alle inquadrature di regia.js
-import {FILM} from './film.js';import {minuscola} from './minuscolo.js';
+import {lunga} from './lunghe.js';import {FILM} from './film.js';import {minuscola} from './minuscolo.js';
 const A=Math.atan2,PI=Math.PI;
 const POSE={serio:['idle','cross','talk'],deciso:['pugno','talk'],colpa:['giu'],triste:['giu','petto'],pianto:['petto','giu'],paura:['ferma','petto'],choc:['ferma','idle'],entusiasta:['talk','esulta'],gioia:['talk','fianchi'],risata:['fianchi','talk'],ironico:['fianchi','cross'],curioso:['think','talk'],pensa:['think'],dubbio:['cross','think'],dolce:['petto','talk','idle'],nostalgia:['su'],meraviglia:['su','petto'],grido:['pugno'],rabbia:['pugno'],sforzo:['pugno'],sorriso:['idle','talk'],sollievo:['petto']};
 const FORTI=new Set(['pianto','choc','paura','grido','rabbia','colpa']);
@@ -47,4 +47,4 @@ if(titolo){const [a,b]=titolo.a.split('|').map(s=>s.trim());attr({d:5.2,cam:{k:'
 const film={cast,shots,foes:f?[[f,fc[0],fc[1],A(P.io[0]-fc[0],P.io[1]-fc[1])]]:[]};if(L.some(q=>q.d=='fogli'))film.fogli=1;
 if(sosp)shots[0].on=x=>{x.fx.vortex(x.L(0,0,-4),'#8ff5e0',2.2,14,40,1.3);x.fx.beam(x.L(0,0,-4),x.L(0,26,-4),'#bfefff',.5,45)};return film};
 /** la scena pronta per il regista; le vedute guardano un luogo vero dell'isola dal lato della scena */
-export const filmDi=(s,seme,base)=>{if(FILM[s.id])return FILM[s.id];if(s.mini)return minuscola(s);const F=monta(s,seme);for(const q of F.shots)if(q.vista!=null){const [x,z]=q.base,y=q.vista;let dx=base[0]-x,dz=base[1]-z;const l=Math.hypot(dx,dz)||1;if(l<6){dx=.7;dz=.7}else{dx/=l;dz/=l}const D=Math.max(26,y*1.7);q.cam={k:'xy',a:[dx*D-dz*5,y*.8+3,dz*D+dx*5],b:[dx*D*.8+dz*3,y*.7+2,dz*D*.8-dx*3],la:[0,y*.45,0],lb:[0,y*.6,0],fov:46}}return F};
+export const filmDi=(s,seme,base)=>{if(FILM[s.id])return FILM[s.id];if(s.mini=='lunga')return lunga(s);if(s.mini)return minuscola(s);const F=monta(s,seme);for(const q of F.shots)if(q.vista!=null){const [x,z]=q.base,y=q.vista;let dx=base[0]-x,dz=base[1]-z;const l=Math.hypot(dx,dz)||1;if(l<6){dx=.7;dz=.7}else{dx/=l;dz/=l}const D=Math.max(26,y*1.7);q.cam={k:'xy',a:[dx*D-dz*5,y*.8+3,dz*D+dx*5],b:[dx*D*.8+dz*3,y*.7+2,dz*D*.8-dx*3],la:[0,y*.45,0],lb:[0,y*.6,0],fov:46}}return F};
