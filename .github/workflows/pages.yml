@@ -1,0 +1,33 @@
+name: WindLoose online
+on:
+  push:
+    branches: [claude/youthful-lamport-qqg2pr]
+    paths: [windloose/pub/**, .github/workflows/pages.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  sito:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Solo i file del gioco
+        run: |
+          mkdir sito
+          rsync -a --exclude b/ --exclude '*.bundle.js' --exclude '*.sql' --exclude LEGGIMI.txt windloose/pub/ sito/
+          touch sito/.nojekyll
+          du -sh sito
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sito
+      - id: d
+        uses: actions/deploy-pages@v4
