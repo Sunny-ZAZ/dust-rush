@@ -1,7 +1,7 @@
 // Cottura dei personaggi (gira solo qui, mai nel gioco): costruisce ogni eroe pezzo per pezzo, fonde ciò che ha la stessa forma,
 // toglie i vertici doppi e scrive un file pronto da aprire. eroe.js lo legge.
-import {T,V,RIGHE,blank} from './kit.js';import {hero} from './hero.js';import {byId,CH} from './data.js';import {MeshoptEncoder,MeshoptSimplifier} from 'meshoptimizer';
-const prove=new Map(),basi=new Map(),imm=new Map();window.IDS=CH.map(c=>c.id);
+import {T,V,RIGHE,blank} from './kit.js';import {hero} from './hero.js';import {byId,CH} from './data.js';import {GENTE} from './gente.js';import {MeshoptEncoder,MeshoptSimplifier} from 'meshoptimizer';
+const prove=new Map(),basi=new Map(),imm=new Map();window.IDS=[...CH,...GENTE].map(c=>c.id);
 class Scrivi{constructor(){this.b=[];this.n=0}
  metti(a){const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength),o=this.n;this.b.push(u.slice());this.n+=u.length;const p=(4-this.n%4)%4;if(p){this.b.push(new Uint8Array(p));this.n+=p}return[o,a.length]}
  fine(j){const J=new TextEncoder().encode(JSON.stringify(j)),pj=(4-J.length%4)%4,o=new Uint8Array(8+J.length+pj+this.n),d=new DataView(o.buffer);d.setUint32(0,0x4c57,true);d.setUint32(4,J.length+pj,true);o.set(J,8);o.fill(32,8+J.length,8+J.length+pj);let k=8+J.length+pj;for(const b of this.b){o.set(b,k);k+=b.length}return o}}

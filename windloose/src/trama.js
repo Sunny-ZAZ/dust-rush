@@ -15,7 +15,7 @@ TR.chi=()=>bk?.w;const muto=()=>!coda.length&&g.T>=prox-.2;
 const NP=new Map();const npc=k=>{const n=npcs.find(n=>n.k==k);if(n)return Promise.resolve(n);if(NP.has(k))return NP.get(k);const p=(async()=>{const h=await hero({...byId[k]}),a=new Anim(h),w=wings(byId[k].gem);h.B.C_UpperChest.add(w);w.position.set(0,.02,.13);w.visible=false;h.root.position.set(0,-90,0);h.root.visible=false;sc.add(h.root);await comp(h.root);h.root.visible=false;const n={wi:w,k,id:'_'+k,h,a,p:h.root.position,yaw:0,y0:0,extra:1,via:1};npcs.push(n);NP.delete(k);return n})();NP.set(k,p);return p};TR.npc=npc;
 const metti=(n,x,z,yaw)=>{n.p.set(x,collide(V(x,hAt(x,z)+.4,z),.3,1.6),z);n.via=0;n.yaw=n.y0=yaw;n.h.root.rotation.y=yaw;n.posto=[x,z];n.va=null;n.vv=0};
 const chiServe=i=>{const s=ep()?.s[i];return s?[...(s.cast||[]),...(s.npc?[s.npc]:[])].filter(k=>k!='bro'&&k!='nadir'):[]};
-const pulizia=()=>{const i=ix(),K=new Set(TR.attiva()?[i-1,i,i+1,i+2,i+3].flatMap(chiServe):[]);for(const n of [...npcs])if(n.extra&&!K.has(n.k)&&(n.via||D2(n.p,g.me().p.x,g.me().p.z)>30)&&!g.cine){npcs.splice(npcs.indexOf(n),1);n.h.root.removeFromParent();o.libera(()=>n.h.dispose())}};
+const pulizia=()=>{const i=ix(),K=new Set(TR.attiva()?[i-1,i,i+1,i+2,i+3].flatMap(chiServe):[]);for(const n of [...npcs])if(n.extra&&!n.folla&&!K.has(n.k)&&(n.via||D2(n.p,g.me().p.x,g.me().p.z)>30)&&!g.cine){npcs.splice(npcs.indexOf(n),1);n.h.root.removeFromParent();o.libera(()=>n.h.dispose())}};
 let prep=0;const prepara=async()=>{if(prep)return;prep=1;try{for(const j of [0,1,2])for(const k of chiServe(ix()+j))if(TR.attiva())await npc(k)}finally{prep=0}};
 const bro=()=>npcs.find(n=>n.k=='bro');
 const broVia=()=>{const s=S();return !!AT||TR.attiva()&&(s.ep==7||s.ep==8||s.ep==9&&s.st<=DOPO(9,'nodo_d'))};
@@ -27,7 +27,7 @@ if(!TR.attiva()){if(n.segue){n.segue=0;const p=find(2.4,4.6);metti(n,p.x,p.z,-2.
 if(!S().ep&&!S().st)return;n.segue=1;n.s.off=1;if(g.cine?.film||run?.guida==n)return;const m=g.me(),d=D2(n.p,m.p.x,m.p.z),dietro=()=>{const y=g.yawC,q=find(m.p.x+Math.sin(y)*7+1.5,m.p.z+Math.cos(y)*7);metti(n,q.x,q.z,Math.atan2(m.p.x-q.x,m.p.z-q.z))};
 if((d>30||n.lontano||n.fm>1.6)&&m.gr&&d>5){n.lontano=0;n.fm=0;dietro();return}
 const lotta=g.fightT>0,R=lotta?7:3.1;n.seg=d>(n.seg?R:R+1.8);n.lotta=lotta&&d<14;if(n.seg&&!m.glide)cammina(n,m.p.x+Math.cos(m.yaw)*1.3,m.p.z-Math.sin(m.yaw)*1.3,d>9?9:Math.max(2.6,Math.hypot(m.v.x,m.v.z)),dt);else cammina(n,n.p.x,n.p.z,0,dt)};
-TR.metti=metti;TR.cammina=cammina;
+TR.butta=n=>o.libera(()=>n.h.dispose());TR.metti=metti;TR.cammina=cammina;
 TR.posa=n=>n.vv>.2?{mode:'run',speed:n.vv,vel:n.vel||undefined}:{};
 // ---------- obiettivi. Ognuno: up(dt), goal(), testo(), uso() (azione vicina), via()
 const piano=(x,z)=>{const b=luogo(x,z,4);return V(b[0],hAt(...b),b[1])},alza=(x,z,h=2)=>V(x,hAt(x,z)+h,z),pos=(m,x,z,q)=>{const p=q?V(x,hAt(x,z),z):find(x,z);m.position.copy(p);sc.add(m);comp(m);return p};
