@@ -14,6 +14,6 @@ for i,r in enumerate(json.load(open(J))):
     w=np.where(np.abs(x)>.01)[0]
     if len(w): x=x[max(0,w[0]-600):w[-1]+3000]
     # tono: si ricampiona, la durata è già compensata dalla velocità
-    q=subprocess.run([F,'-v','error','-y','-f','f32le','-ar',str(int(sr*r['pi'])),'-ac','1','-i','-','-af','highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5,aresample=32000','-ac','1','-b:a','56k',p],input=x.tobytes())
+    q=subprocess.run([F,'-v','error','-y','-f','f32le','-ar',str(int(sr*r['pi'])),'-ac','1','-i','-','-af','highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5,aresample=32000','-ac','1','-b:a','40k',p],input=x.tobytes())
     if q.returncode: print('ERR',r['f'])
 print('fatto',k)

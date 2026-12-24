@@ -41,6 +41,7 @@ belt's b ˈ ɛ l t s
 bianca b i ˈ ɑ ŋ k ə
 bill's b ˈ ɪ l z
 binari b i n ˈ ɑ ɹ i
+biscuits b ˈ ɪ s k ə t s
 bit's b ˈ ɪ t s
 blythe b l ˈ I ð
 blythe's b l ˈ I ð z
@@ -67,6 +68,7 @@ caspian's k ˈ æ s p i ə n z
 cavallari k ˌ ɑ v ə l ˈ ɑ ɹ i
 chair's ʧ ˈ ɛ ɹ z
 champion's ʧ ˈ æ m p i ə n z
+characters k ˈ ɛ ɹ ə k t ə ɹ z
 cheekbones ʧ ˈ i k b ˌ O n z
 child's ʧ ˈ I l d z
 choir's k w ˈ I ə ɹ z
@@ -88,6 +90,7 @@ dagny's d ˈ æ ɡ n i z
 daisy's d ˈ A z i z
 dalia d ˈ ɑ l j ə
 dalia's d ˈ ɑ l j ə z
+dawn's d ˈ ɔ n z
 day's d ˈ A z
 deal's d ˈ i l z
 debt's d ˈ ɛ t s
@@ -95,13 +98,18 @@ demolished d ə m ˈ ɑ l ɪ ʃ t
 denied d ə n ˈ I d
 dent's d ˈ ɛ n t s
 described d ə s k ɹ ˈ I b d
+details d ˈ i t ˌ A l z
 differences d ˈ ɪ f ɹ ə n s ə z
+dinner's d ˈ ɪ n ə ɹ z
+disappointments d ˌ ɪ s ə p ˈ Y n t m ə n t s
+doctor's d ˈ ɑ k t ə ɹ z
 doink d ˈ Y ŋ k
 door's d ˈ ɔ ɹ z
 dot's d ˈ ɑ t s
 dozens d ˈ ʌ z ᵊ n z
 edda's ˈ ɛ d ə z
 edie ˈ i d i
+eenie ˈ i n i
 eirwen ˈ A ɹ w ɛ n
 eirwen's ˈ A ɹ w ɛ n z
 elena ˈ ɛ l A n ə
@@ -117,11 +125,13 @@ evening's ˈ i v n ɪ ŋ z
 everybody's ˈ ɛ v ɹ i b ə d i z
 everyone's ˈ ɛ v ɹ i w ˌ ʌ n z
 everything's ˈ ɛ v ə ɹ i θ ˌ ɪ ŋ z
+evicted ɪ v ˈ ɪ k t ə d
 extinguished ɪ k s t ˈ ɪ ŋ ɡ w ɪ ʃ t
 eyebrows ˈ I b ɹ ˌ W z
 families f ˈ æ m l i z
 fiamma f j ˈ ɑ m ə
 fiammetti f j ə m ˈ ɛ t i
+field's f ˈ i l d z
 finales f ə n ˈ æ l i z
 fireworks f ˈ I ə ɹ w ˌ ɜ ɹ k s
 flowerpot's f l ˈ W ə ɹ p ˌ ɑ t s
@@ -139,6 +149,7 @@ gerald ʤ ˈ ɛ ɹ ə l d
 gets ɡ ˈ ɛ t s
 ginevra ʤ i n ˈ A v ɹ ə
 goat's ɡ ˈ O t s
+gran's ɡ ɹ ˈ æ n z
 grandfather's ɡ ɹ ˈ æ n d f ˌ ɑ ð ə ɹ z
 greta ɡ ɹ ˈ ɛ t ə
 greta's ɡ ɹ ˈ ɛ t ə z
@@ -167,6 +178,7 @@ hurries h ˈ ɜ ɹ i z
 husbands h ˈ ʌ z b ə n d z
 ilaria ɪ l ˈ ɑ ɹ i ə
 infusi ɪ n f ˈ u z i
+ingredient's ɪ n ɡ ɹ ˈ i d i ə n t s
 interrupting ˌ ɪ n t ə ɹ ˈ ʌ p t ɪ ŋ
 isaura i z ˈ W ɹ ə
 isaura's i z ˈ W ɹ ə z
@@ -184,6 +196,7 @@ lamini l ɑ m ˈ i n i
 lamplighters l ˈ æ m p l ˌ I t ə ɹ z
 lasco l ˈ ɑ s k O
 laters l ˈ A ɾ ə ɹ z
+law's l ˈ ɔ z
 leale l A ˈ ɑ l A
 lenza l ˈ ɛ n z ə
 life's l ˈ I f s
@@ -195,6 +208,7 @@ livia l ˈ ɪ v i ə
 lobelias l O b ˈ i l j ə z
 luca l ˈ u k ə
 lucia l u ʧ ˈ i ə
+luck's l ˈ ʌ k s
 macina m ˈ ɑ ʧ i n ə
 maeve m ˈ A v
 maeve's m ˈ A v z
@@ -211,6 +225,7 @@ mave m ˈ A v
 mave's m ˈ A v z
 mayor's m ˈ A ə ɹ z
 measurements m ˈ ɛ ʒ ə ɹ m ə n t s
+meenie m ˈ i n i
 meilin m A l ˈ ɪ n
 meilin's m A l ˈ ɪ n z
 mended m ˈ ɛ n d ɪ d
@@ -218,6 +233,7 @@ miaow m i ˈ W
 mika m ˈ i k ə
 mika's m ˈ i k ə z
 mina m ˈ i n ə
+miney m ˈ I n i
 minute's m ˈ ɪ n ə t s
 minutes m ˈ ɪ n ə t s
 mirea m ɪ ɹ ˈ A ə
@@ -240,6 +256,7 @@ naia's n ˈ I ə z
 name's n ˈ A m z
 nerelli n ə ɹ ˈ ɛ l i
 net's n ˈ ɛ t s
+night's n ˈ I t s
 nineteen's n ˌ I n t ˈ i n z
 nives n ˈ i v ɛ s
 nobody's n ˈ O b ˌ ɑ d i z
@@ -253,6 +270,7 @@ odette O d ˈ ɛ t
 onda ˈ O n d ə
 one's w ˈ ʌ n z
 onions ˈ ʌ n j ᵊ n z
+oopsing ˈ u p s ɪ ŋ
 opened ˈ O p ə n d
 opens ˈ O p ə n z
 ophra ˈ O f ɹ ə
@@ -264,6 +282,10 @@ oro ˈ ɔ ɹ O
 other's ˈ ʌ ð ə ɹ z
 ottavia O t ˈ ɑ v j ə
 ovens ˈ ʌ v ᵊ n z
+overdrawn ˌ O v ə ɹ d ɹ ˈ ɔ n
+overruled ˌ O v ə ɹ ɹ ˈ u l d
+paint's p ˈ A n t s
+pancakes p ˈ æ n k ˌ A k s
 paper's p ˈ A p ə ɹ z
 people's p ˈ i p ᵊ l z
 perrin p ˈ ɛ ɹ ɪ n
@@ -272,6 +294,7 @@ petra's p ˈ ɛ t ɹ ə z
 pieghi p j ˈ A ɡ i
 pippa p ˈ ɪ p ə
 pippa's p ˈ ɪ p ə z
+pocket's p ˈ ɑ k ə t s
 pockets p ˈ ɑ k ə t s
 polsi p ˈ O l s i
 pot's p ˈ ɑ t s
@@ -284,8 +307,10 @@ puffballs p ˈ ʌ f b ˌ ɔ l z
 purring p ˈ ɜ ɹ ɪ ŋ
 purrs p ˈ ɜ ɹ z
 quarzi k w ˈ ɑ ɹ t s i
+questions k w ˈ ɛ s ʧ ə n z
 razzi ɹ ˈ ɑ t s i
 realised ɹ ˈ i ə l I z d
+recipes ɹ ˈ ɛ s ə p i z
 referee's ɹ ˌ ɛ f ə ɹ ˈ i z
 reflections ɹ ə f l ˈ ɛ k ʃ ə n z
 refugees ɹ ˌ ɛ f j u ʤ ˈ i z
@@ -294,20 +319,25 @@ relaxes ɹ ə l ˈ æ k s ə z
 remembered ɹ ə m ˈ ɛ m b ə ɹ d
 remembers ɹ ə m ˈ ɛ m b ə ɹ z
 reminded ɹ ə m ˈ I n d ə d
+rent's ɹ ˈ ɛ n t s
 renzi ɹ ˈ ɛ n z i
 returned ɹ ə t ˈ ɜ ɹ n d
+reviewed ɹ ə v j ˈ u d
 rhys ɹ ˈ i s
 rhys's ɹ ˈ i s ɪ z
 ride's ɹ ˈ I d z
 road's ɹ ˈ O d z
 rocco ɹ ˈ ɑ k O
 rocco's ɹ ˈ ɑ k O z
+roller's ɹ ˈ O l ə ɹ z
 root's ɹ ˈ u t s
 rosalba ɹ O z ˈ ɑ l b ə
 rosewater ɹ ˈ O z w ˌ ɔ t ə ɹ
 row's ɹ ˈ O z
 rowena ɹ O ˈ i n ə
 rowena's ɹ O ˈ i n ə z
+rubble's ɹ ˈ ʌ b ə l z
+rug's ɹ ˈ ʌ ɡ z
 ruggeri ɹ u ʤ ˈ ɛ ɹ i
 sacrificed s ˈ æ k ɹ ə f ˌ I s t
 saverio s ə v ˈ ɛ ɹ i O
@@ -344,9 +374,12 @@ soup's s ˈ u p s
 spina s p ˈ i n ə
 splish s p l ˈ ɪ ʃ
 sprinkles s p ɹ ˈ ɪ ŋ k ə l z
+squashable s k w ˈ ɑ ʃ ə b ə l
 squashers s k w ˈ ɑ ʃ ə ɹ z
+squeak's s k w ˈ i k s
 sss s ː
 stew's s t ˈ u z
+stompable s t ˈ ɑ m p ə b ə l
 stomps s t ˈ ɑ m p s
 strap's s t ɹ ˈ æ p s
 string's s t ɹ ˈ ɪ ŋ z
@@ -377,6 +410,8 @@ there'd ð ˈ ɛ ɹ d
 there'll ð ˌ ɛ ɹ ə l
 thing's θ ˈ ɪ ŋ z
 thinking's θ ˈ ɪ ŋ k ɪ ŋ z
+this'll ð ˈ ɪ s ə l
+throne's θ ɹ ˈ O n z
 throw's θ ɹ ˈ O z
 tickets t ˈ ɪ k ɪ t s
 tide's t ˈ I d z

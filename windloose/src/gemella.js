@@ -4,7 +4,7 @@ import {cl,ss} from './kit.js';import {suolo} from './world.js';import {occhi} f
 import {SPARTITI} from './spartiti.js';import {siede} from './mosse.js';import {SPIETATE} from './gente.js';import {chiacchiera} from './minuscolo.js';
 const PI=Math.PI,KM=.06,B='bro',SIEDE={},sieD=k=>SIEDE[k]??=siede(SPARTITI[k]?.[3]||'1.05 1 w1');
 /* chi ha perso: lei c'è solo se si gioca con lui e la storia non l'ha portata lontano */
-export const scherza=()=>GIOCA.trav=='lui'&&!!GIOCA.vicina?.();
+export const scherza=()=>!GIOCA.facile&&GIOCA.trav=='lui'&&!!GIOCA.vicina?.();
 const piatto=k=>({at:[0,0],k,to:null,su_:{terra:1},yaw:PI,via:0,em:'choc',posa:'piatto',guarda:null,w:null});
 const D=(n,i)=>{const q=LITI[n][i];return{say:[q[0],q[2]],em:q[1]}};
 const mi=(a,b,la,lb,o={})=>({k:'mi',a,b,la,lb:lb||la,...o}),xy=(a,b,la,lb,o={})=>({k:'xy',a,b,la,lb:lb||la,...o});
@@ -87,7 +87,7 @@ add('torna',{d:2.2,fine:1,act:{io:{su_:null,k:KM,at:[-.55,1.2],yaw:PI/2,cresce:1
 S[I.lato].poi='accanto';S[I.spostati].poi='prima';if(!lei)S[I.grida].poi='prima';/* nel mondo chi è schiacciato resta lì finché non rinasce */if(!lei&&!V.storia)S[I.insieme].scelta=[['Rinasci',X=>{X.film.esito.rinasci=1;return'alzata'}],['Falla andare, resta qui','alzata']];
 if(V.steso){const giu=(o={})=>({...io(0),su_:{terra:1,quota:H-.008},yaw:PI,posa:'piatto',em:'choc',...(V.morto?{occhi:1}:{}),...o});delete S[I.vista].say;S[I.vista].d=1.6;S[I.vista].act.io=giu();S[I.seduta].act.io=giu();S[I.arriva].poi='prima';if(V.morto){/* da fuori */S[I.arriva].act.io=giu();S[I.arriva].cam=largo({fov:46});S[I.arriva].poi='seduta'}
 if(V.beffa){/* è la sorella, che l'ha appena posato qui */const G=LITI.banco,q=i=>({say:[G[i][0],G[i][2]],em:G[i][1]});Object.assign(S[I.vista],{d:2.6,...q(2),poi:'prima',cam:largo(),act:{io:giu(),[B]:{at:[.05,.95],yaw:PI,to:'io',posa:'fianchi',via:0,ali:0,w:null}}});Object.assign(S[I.comoda],q(3));const W=S[I.insieme],u=W.up,on=W.on;W.scelta=[['Basta così','torna']];W.tempo=20;W.suggerimento='';W.on=x=>{on(x);x.td=1e9;x.tc=.2};W.up=(t,x)=>{u(t,x);chiacchiera(x,B,'seduta',1.6,G.slice(4,8))};Object.assign(S[I.torna],{d:3,...q(8)});S[I.torna].act.io={...S[I.torna].act.io,occhi:0}}}
-return{esito:{},mini:1,scherzo:9,cast:{io:io(0),[B]:{at:[.5,9],yaw:PI,to:null,via:1}},shots:S,I,salta:i=>i<I.scelta?I.scelta:null}};
+return{esito:{},mini:1,scherzo:9,/* nel mondo è già lì accanto: si parte dai suoi occhi, senza l'arrivo */...(V.storia||V.beffa?{}:{pronta:1,da:V.morto?'seduta':V.steso?'prima':'scelta'}),cast:{io:io(0),[B]:V.storia||V.beffa?{at:[.5,9],yaw:PI,to:null,via:1}:{at:[0,.80],yaw:PI,to:null,via:0,posa:'idle',w:null}},shots:S,I,salta:i=>i<I.scelta?I.scelta:null}};
 
 /* il taschino di cuoio cucito sul risvolto: le gambe stanno dentro */
 const taschino=(x,p,la,su,av)=>{let m=x.tsc;if(!m){const L=[[.0185,-.012],[.0235,-.004],[.0262,.012],[.0268,.030],[.0278,.050],[.0262,.050],[.0250,.030],[.0245,.006]].map(q=>new T.Vector2(...q)),bordo=new T.Mesh(new T.TorusGeometry(.0272,.0013,8,36).rotateX(PI/2).translate(0,.050,0),new T.MeshStandardMaterial({color:'#d9a441',metalness:.75,roughness:.35}));m=x.tsc=new T.Mesh(new T.LatheGeometry(L,36),new T.MeshStandardMaterial({color:'#175064',roughness:.62,side:T.DoubleSide}));m.scale.set(1.12,1,.84);m.castShadow=m.receiveShadow=true;m.add(bordo);x.A[B].h.root.parent.add(m);x.pr.push([m],[bordo])}m.visible=true;m.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(la,su,av));m.position.copy(p)};

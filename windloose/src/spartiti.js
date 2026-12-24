@@ -1,4 +1,5 @@
 // Lo spartito di ciascuno: piede | braccia | gesti | come si siede. La chiave di lettura è in mosse.js
+import {MOSSE_} from './gente4.js';
 export const SPARTITI=Object.fromEntries(`malice l1.2 S1.7 o3 w1 p1.6 g4 S1.9 o2|naso|unghie no ride|1.6 .5 w1 B2 i1 B1 w2
 viper p1.4 r3 g2 l.8 p1.7 r2 o3 S1.8|gonna|zitto civetta ride|1.7 .3 w3 c1 B1 w2 B1
 scythe S1.6 a3 S1.6 a3 l.9 S2 g3|regia|collo dito inchino|1.2 1 B1 i1 B2 c1
@@ -156,4 +157,5 @@ filo S.9 r1 t.7|dito|cornice spalle trema|1.05 .9 c1 b2 d1
 ancora S1.2 r1 w.6|fianchi|lontano muscoli|1.15 1.4 d1 i1 B1
 muro S1.3 w.9 t.8|conserte|polvere nocche|1.25 1.6 w1 B1
 cura p.85 w1|mento|orecchio mento|1.35 .5 i1 c1 b1
-bro S.9 t.9|fianchi|ride piega dito|1.05 1.0 w1 b2`.split('\n').map(r=>{const i=r.indexOf(' ');return[r.slice(0,i),r.slice(i+1).replace('onda_','aperte').split('|')]}));
+bro S.9 t.9|fianchi|ride piega dito|1.05 1.0 w1 b2
+${MOSSE_}`.split('\n').map(r=>{const i=r.indexOf(' ');return[r.slice(0,i),r.slice(i+1).replace('onda_','aperte').split('|')]}));
