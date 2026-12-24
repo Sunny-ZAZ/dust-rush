@@ -159,3 +159,8 @@ muro S1.3 w.9 t.8|conserte|polvere nocche|1.25 1.6 w1 B1
 cura p.85 w1|mento|orecchio mento|1.35 .5 i1 c1 b1
 bro S.9 t.9|fianchi|ride piega dito|1.05 1.0 w1 b2
 ${MOSSE_}`.split('\n').map(r=>{const i=r.indexOf(' ');return[r.slice(0,i),r.slice(i+1).replace('onda_','aperte').split('|')]}));
+
+/* la chiusa di ciascuno: un'apertura, un colpo e un congedo. Cinquecentododici combinazioni, nessuna usata due volte */
+const APRE=['z1','f2','y2','d1','q1','A1','T2','x1'],COLPO=['S1.5','g2','j1','T1','b3','k4','i1.5','c3'],CONGEDO=['z1','w1','A1.2','h2','q.9','d1','o2','p1.2'],TUTTI=Object.keys(SPARTITI);
+export const chiusa=k=>{let i=TUTTI.indexOf(k);if(i<0){i=0;for(const c of k)i=i*31+c.charCodeAt(0)>>>0}const n=(i*37+11)%512,a=APRE[n&7],b=COLPO[n>>3&7];let c=CONGEDO[n>>6];if(c==a)c='h2';return[a,b,c]};
+/* entra nello spartito di tutti, al posto dell'ultima battuta */for(const k of TUTTI){const L=SPARTITI[k][0].split(' '),q=chiusa(k);SPARTITI[k][0]=[...(L.length>3?L.slice(0,-1):L),...q].join(' ')}
