@@ -24,6 +24,7 @@ astrid ˈ æ s t ɹ ɪ d
 astrid's ˈ æ s t ɹ ɪ d z
 azzardi ə d z ˈ ɑ ɹ d i
 back's b ˈ æ k s
+bag's b ˈ æ ɡ z
 bagged b ˈ æ ɡ d
 bailiff's b ˈ A l ə f s
 baker's b ˈ A k ə ɹ z
@@ -36,8 +37,11 @@ beetle's b ˈ i ɾ ᵊ l z
 begins b ə ɡ ˈ ɪ n z
 begonias b ə ɡ ˈ O n j ə z
 believed b ə l ˈ i v d
+believes b ə l ˈ i v z
 belongs b ɪ l ˈ ɔ ŋ z
 belt's b ˈ ɛ l t s
+bench's b ˈ ɛ n ʧ ᵻ z
+bex b ˈ ɛ k s
 bianca b i ˈ ɑ ŋ k ə
 bill's b ˈ ɪ l z
 binari b i n ˈ ɑ ɹ i
@@ -50,9 +54,11 @@ bom b ˈ ɑ m
 bonnets b ˈ ɑ n ə t s
 boot's b ˈ u t s
 border's b ˈ ɔ ɹ d ə ɹ z
+bottles b ˈ ɑ ɾ ə l z
 braziers b ɹ ˈ A ʒ ə ɹ z
 bread's b ɹ ˈ ɛ d z
 breadcrumbs b ɹ ˈ ɛ d k ɹ ˌ ʌ m z
+bree b ɹ ˈ i
 briscola b ɹ ˈ i s k O l ə
 brother's b ɹ ˈ ʌ ð ə ɹ z
 bruna b ɹ ˈ u n ə
@@ -70,26 +76,33 @@ chair's ʧ ˈ ɛ ɹ z
 champion's ʧ ˈ æ m p i ə n z
 characters k ˈ ɛ ɹ ə k t ə ɹ z
 cheekbones ʧ ˈ i k b ˌ O n z
+cherries ʧ ˈ ɛ ɹ i z
 child's ʧ ˈ I l d z
 choir's k w ˈ I ə ɹ z
+cinder's s ˈ ɪ n d ə ɹ z
 clara k l ˈ ɛ ɹ ə
+cleo k l ˈ i O
 coil's k ˈ Y l z
 collector's k ə l ˈ ɛ k t ə ɹ z
 congratulations k ə n ɡ ɹ ˌ æ ʤ ə l ˈ A ʃ ə n z
 copied k ˈ ɑ p i d
 corin's k ˈ ɔ ɹ ɪ n z
 corrado k ə ɹ ˈ ɑ d O
+corrected k ə ɹ ˈ ɛ k t ᵻ d
 corvino k ɔ ɹ v ˈ i n O
 cosma k ˈ O z m ə
+cup's k ˈ ʌ p s
 cupboards k ˈ ʌ b ə ɹ d z
 curtains k ˈ ɜ ɹ t ə n z
 cut's k ˈ ʌ t s
 dafne d ˈ ɑ f n A
 dagny d ˈ æ ɡ n i
 dagny's d ˈ æ ɡ n i z
+daisies d ˈ A z i z
 daisy's d ˈ A z i z
 dalia d ˈ ɑ l j ə
 dalia's d ˈ ɑ l j ə z
+dandelions d ˈ æ n d l ˌ I ə n z
 dawn's d ˈ ɔ n z
 day's d ˈ A z
 deal's d ˈ i l z
@@ -107,11 +120,14 @@ doink d ˈ Y ŋ k
 door's d ˈ ɔ ɹ z
 dot's d ˈ ɑ t s
 dozens d ˈ ʌ z ᵊ n z
+drum's d ɹ ˈ ʌ m z
 edda's ˈ ɛ d ə z
 edie ˈ i d i
 eenie ˈ i n i
 eirwen ˈ A ɹ w ɛ n
 eirwen's ˈ A ɹ w ɛ n z
+elbows ˈ ɛ l b ˌ O z
+eleanor ˈ ɛ l ə n ˌ ɔ ɹ
 elena ˈ ɛ l A n ə
 elio ˈ ɛ l i O
 else's ˈ ɛ l s ɪ z
@@ -119,6 +135,7 @@ elspeth ˈ ɛ l s p ə θ
 elspeth's ˈ ɛ l s p ə θ z
 enea A n ˈ A ə
 engraved ɪ n ɡ ɹ ˈ A v d
+enjoyed ɪ n ʤ ˈ Y d
 essenza A s ˈ ɛ n z ə
 ettore ˈ ɛ t ɔ ɹ ˌ A
 evening's ˈ i v n ɪ ŋ z
@@ -126,6 +143,7 @@ everybody's ˈ ɛ v ɹ i b ə d i z
 everyone's ˈ ɛ v ɹ i w ˌ ʌ n z
 everything's ˈ ɛ v ə ɹ i θ ˌ ɪ ŋ z
 evicted ɪ v ˈ ɪ k t ə d
+explains ɪ k s p l ˈ A n z
 extinguished ɪ k s t ˈ ɪ ŋ ɡ w ɪ ʃ t
 eyebrows ˈ I b ɹ ˌ W z
 families f ˈ æ m l i z
@@ -134,6 +152,8 @@ fiammetti f j ə m ˈ ɛ t i
 field's f ˈ i l d z
 finales f ə n ˈ æ l i z
 fireworks f ˈ I ə ɹ w ˌ ɜ ɹ k s
+fleur f l ˈ ɜ ɹ
+floor's f l ˈ ɔ ɹ z
 flowerpot's f l ˈ W ə ɹ p ˌ ɑ t s
 fog's f ˈ ɔ ɡ z
 foot's f ˈ ʊ t s
@@ -141,24 +161,31 @@ footprints f ˈ ʊ t p ɹ ˌ ɪ n t s
 footsteps f ˈ ʊ t s t ˌ ɛ p s
 forest's f ˈ ɔ ɹ ə s t s
 forni f ˈ ɔ ɹ n i
+foxgloves f ˈ ɑ k s ɡ l ˌ ʌ v z
 fusco f ˈ u s k O
 galleries ɡ ˈ æ l ə ɹ i z
 gang's ɡ ˈ æ ŋ z
 gate's ɡ ˈ A t s
 gerald ʤ ˈ ɛ ɹ ə l d
 gets ɡ ˈ ɛ t s
+gigi ʤ ˈ i ʤ i
 ginevra ʤ i n ˈ A v ɹ ə
 goat's ɡ ˈ O t s
 gran's ɡ ɹ ˈ æ n z
 grandfather's ɡ ɹ ˈ æ n d f ˌ ɑ ð ə ɹ z
+grandma's ɡ ɹ ˈ æ n d m ˌ ɑ z
 greta ɡ ɹ ˈ ɛ t ə
 greta's ɡ ɹ ˈ ɛ t ə z
 groom's ɡ ɹ ˈ u m z
 groove's ɡ ɹ ˈ u v z
+ground's ɡ ɹ ˈ W n d z
+grr ɡ ˈ ɜ ɹ
+grrr ɡ ˈ ɜ ɹ
 gwyn ɡ w ˈ ɪ n
 gwyn's ɡ w ˈ ɪ n z
 halden h ˈ ɔ l d ə n
 hand's h ˈ æ n d z
+handles h ˈ æ n d ə l z
 handprints h ˈ æ n d p ɹ ˌ ɪ n t s
 harbour's h ˈ ɑ ɹ b ə ɹ z
 harriet h ˈ ɛ ɹ i ə t
@@ -169,16 +196,24 @@ heart's h ˈ ɑ ɹ t s
 heavens h ˈ ɛ v ə n z
 hecklers h ˈ ɛ k l ə ɹ z
 hee h ˈ i
+heel's h ˈ i l z
 helmets h ˈ ɛ l m ə t s
+hem's h ˈ ɛ m z
+hero's h ˈ ɪ ɹ O z
+heroes h ˈ ɪ ɹ O z
+hideout's h ˈ I d ˌ W t s
+hiii h ˈ I
 hill's h ˈ ɪ l z
 homeworks h ˈ O m w ˌ ɜ ɹ k s
 hour's ˈ W ə ɹ z
+hugh h j ˈ u
 humming's h ˈ ʌ m ɪ ŋ z
 hurries h ˈ ɜ ɹ i z
 husbands h ˈ ʌ z b ə n d z
 ilaria ɪ l ˈ ɑ ɹ i ə
 infusi ɪ n f ˈ u z i
 ingredient's ɪ n ɡ ɹ ˈ i d i ə n t s
+ink's ˈ ɪ ŋ k s
 interrupting ˌ ɪ n t ə ɹ ˈ ʌ p t ɪ ŋ
 isaura i z ˈ W ɹ ə
 isaura's i z ˈ W ɹ ə z
@@ -199,13 +234,16 @@ laters l ˈ A ɾ ə ɹ z
 law's l ˈ ɔ z
 leale l A ˈ ɑ l A
 lenza l ˈ ɛ n z ə
+letter's l ˈ ɛ ɾ ə ɹ z
 life's l ˈ I f s
+lightest l ˈ I T ə s t
 lighthouses l ˈ I t h W z ə z
 lilies l ˈ ɪ l i z
 listened l ˈ ɪ s ə n d
 lived l ˈ ɪ v d
 livia l ˈ ɪ v i ə
 lobelias l O b ˈ i l j ə z
+lottie l ˈ ɑ T i
 luca l ˈ u k ə
 lucia l u ʧ ˈ i ə
 luck's l ˈ ʌ k s
@@ -224,6 +262,7 @@ mattoni m ə t ˈ O n i
 mave m ˈ A v
 mave's m ˈ A v z
 mayor's m ˈ A ə ɹ z
+meadow's m ˈ ɛ d O z
 measurements m ˈ ɛ ʒ ə ɹ m ə n t s
 meenie m ˈ i n i
 meilin m A l ˈ ɪ n
@@ -233,6 +272,7 @@ miaow m i ˈ W
 mika m ˈ i k ə
 mika's m ˈ i k ə z
 mina m ˈ i n ə
+mine's m ˈ I n z
 miney m ˈ I n i
 minute's m ˈ ɪ n ə t s
 minutes m ˈ ɪ n ə t s
@@ -242,6 +282,8 @@ miriel m ˈ ɪ ɹ i ˌ ɛ l
 miriel's m ˈ ɪ ɹ i ˌ ɛ l z
 mirrors m ˈ ɪ ɹ ə ɹ z
 misbehaved m ˌ ɪ s b ɪ h ˈ A v d
+mistakes m ə s t ˈ A k s
+mmf m ˈ ʌ m f
 moment's m ˈ O m ᵊ n t s
 moon's m ˈ u n z
 morgana m ɔ ɹ ɡ ˈ ɑ n ə
@@ -250,6 +292,7 @@ morrigan's m ˈ ɔ ɹ ɪ ɡ ə n z
 mother's m ˈ ʌ ð ə ɹ z
 moths m ˈ ɔ θ s
 mrow m ɹ ˈ W
+mum's m ˈ ʌ m z
 mushrooms m ˈ ʌ ʃ ɹ u m z
 naia n ˈ I ə
 naia's n ˈ I ə z
@@ -267,6 +310,7 @@ noticed n ˈ O t ɪ s t
 nuvoli n ˈ u v O l i
 occasions ə k ˈ A ʒ ə n z
 odette O d ˈ ɛ t
+ommm ˈ O m
 onda ˈ O n d ə
 one's w ˈ ʌ n z
 onions ˈ ʌ n j ᵊ n z
@@ -284,9 +328,11 @@ ottavia O t ˈ ɑ v j ə
 ovens ˈ ʌ v ᵊ n z
 overdrawn ˌ O v ə ɹ d ɹ ˈ ɔ n
 overruled ˌ O v ə ɹ ɹ ˈ u l d
+paige p ˈ A ʤ
 paint's p ˈ A n t s
 pancakes p ˈ æ n k ˌ A k s
 paper's p ˈ A p ə ɹ z
+passengers p ˈ æ s ᵊ n ʤ ə ɹ z
 people's p ˈ i p ᵊ l z
 perrin p ˈ ɛ ɹ ɪ n
 perrin's p ˈ ɛ ɹ ɪ n z
@@ -294,9 +340,11 @@ petra's p ˈ ɛ t ɹ ə z
 pieghi p j ˈ A ɡ i
 pippa p ˈ ɪ p ə
 pippa's p ˈ ɪ p ə z
+plank's p l ˈ æ ŋ k s
 pocket's p ˈ ɑ k ə t s
 pockets p ˈ ɑ k ə t s
 polsi p ˈ O l s i
+postwoman p ˈ O s t w ˌ ʊ m ə n
 pot's p ˈ ɑ t s
 pressure's p ɹ ˈ ɛ ʃ ə ɹ z
 prey's p ɹ ˈ A z
@@ -304,10 +352,13 @@ promised p ɹ ˈ ɑ m ə s t
 promises p ɹ ˈ ɑ m ə s ə z
 pudding's p ˈ ʊ d ɪ ŋ z
 puffballs p ˈ ʌ f b ˌ ɔ l z
+puppets p ˈ ʌ p ə t s
 purring p ˈ ɜ ɹ ɪ ŋ
 purrs p ˈ ɜ ɹ z
 quarzi k w ˈ ɑ ɹ t s i
 questions k w ˈ ɛ s ʧ ə n z
+raisins ɹ ˈ A z ᵊ n z
+ravens ɹ ˈ A v ᵊ n z
 razzi ɹ ˈ ɑ t s i
 realised ɹ ˈ i ə l I z d
 recipes ɹ ˈ ɛ s ə p i z
@@ -326,6 +377,7 @@ reviewed ɹ ə v j ˈ u d
 rhys ɹ ˈ i s
 rhys's ɹ ˈ i s ɪ z
 ride's ɹ ˈ I d z
+rivets ɹ ˈ ɪ v ə t s
 road's ɹ ˈ O d z
 rocco ɹ ˈ ɑ k O
 rocco's ɹ ˈ ɑ k O z
@@ -339,12 +391,15 @@ rowena's ɹ O ˈ i n ə z
 rubble's ɹ ˈ ʌ b ə l z
 rug's ɹ ˈ ʌ ɡ z
 ruggeri ɹ u ʤ ˈ ɛ ɹ i
+ruins ɹ ˈ u ˌ ɪ n z
 sacrificed s ˈ æ k ɹ ə f ˌ I s t
 saverio s ə v ˈ ɛ ɹ i O
 scafi s k ˈ ɑ f i
 seam's s ˈ i m z
+seat's s ˈ i t s
 senn s ˈ ɛ n
 sentinels s ˈ ɛ n t ə n ə l z
+shadow's ʃ ˈ æ d O z
 shell's ʃ ˈ ɛ l z
 shh ʃ ʃ ʃ
 shield's ʃ ˈ i l d z
@@ -361,6 +416,7 @@ sister's s ˈ ɪ s t ə ɹ z
 slide's s l ˈ I d z
 snow's s n ˈ O z
 so's s ˌ O z
+soil's s ˈ Y l z
 solane s O l ˈ ɑ n A
 solchi s ˈ O l k i
 somebody's s ˈ ʌ m b ə d i z
@@ -370,6 +426,7 @@ song's s ˈ ɔ ŋ z
 sopranos s ə p ɹ ˈ æ n O z
 soriani s ɔ ɹ i ˈ ɑ n i
 sorrel's s ˈ ɔ ɹ ə l z
+soufflé s u f l ˈ A
 soup's s ˈ u p s
 spina s p ˈ i n ə
 splish s p l ˈ ɪ ʃ
@@ -381,6 +438,7 @@ sss s ː
 stew's s t ˈ u z
 stompable s t ˈ ɑ m p ə b ə l
 stomps s t ˈ ɑ m p s
+straighter s t ɹ ˈ A T ə ɹ
 strap's s t ɹ ˈ æ p s
 string's s t ɹ ˈ ɪ ŋ z
 sumire s u m ˈ i ɹ A
@@ -415,6 +473,7 @@ throne's θ ɹ ˈ O n z
 throw's θ ɹ ˈ O z
 tickets t ˈ ɪ k ɪ t s
 tide's t ˈ I d z
+tidied t ˈ I d i d
 tighter t ˈ I t ə ɹ
 tilda t ˈ ɪ l d ə
 tilda's t ˈ ɪ l d ə z
@@ -437,6 +496,7 @@ tss t s ː
 tsukiha t s u k ˈ i h ɑ
 tsukiha's t s u k ˈ i h ɑ z
 tullio t ˈ u l j O
+turning's t ˈ ɜ ɹ n ɪ ŋ z
 twin's t w ˈ ɪ n z
 ulrica ˈ u l ɹ i k ə
 umbrellas ʌ m b ɹ ˈ ɛ l ə z
@@ -463,8 +523,10 @@ wanted w ˈ ɑ n t ɪ d
 wants w ˈ ɑ n t s
 warden's w ˈ ɔ ɹ d ᵊ n z
 washed w ˈ ɔ ʃ t
+washes w ˈ ɔ ʃ ᵻ z
 water's w ˈ ɔ ɾ ə ɹ z
 wedding's w ˈ ɛ d ɪ ŋ z
+weekdays w ˈ i k d ˌ A z
 wes w ˈ ɛ s
 what's w ˌ ʌ t s
 whatever's w ə ɾ ˈ ɛ v ə ɹ z
@@ -473,7 +535,10 @@ wheel's w ˈ i l z
 where's w ˌ ɛ ɹ z
 who'll h ˌ u l
 whoever's h u ˈ ɛ v ə ɹ z
+wildflowers w ˈ I l d f l ˌ W ə ɹ z
+willa w ˈ ɪ l ə
 wire's w ˈ I ə ɹ z
+woohoo w ˈ u h ˈ u
 wren's ɹ ˈ ɛ n z
 year's j ˈ ɪ ɹ z
 yesterday's j ˈ ɛ s t ə ɹ d ˌ A z
@@ -482,5 +547,6 @@ ylva's ˈ ɪ l v ə z
 yukine j u k ˈ i n A
 yukine's j u k ˈ i n A z
 zaira z ɑ ˈ i ɹ ə
+ziggy z ˈ ɪ ɡ i
 zuri z ˈ ʊ ɹ i
 zuri's z ˈ ʊ ɹ i z
