@@ -38,3 +38,6 @@ salvataggi.sql non serve al sito: puoi non pubblicarlo.
 4. CREDITI
 Voci sintetiche: modello Kokoro (licenza Apache 2.0). Basi dei modelli: esempi VRoid in CC0.
 Motore grafico: three.js (MIT). Caratteri: Forum e Alegreya Sans (SIL OFL).
+Texture del mondo e delle case: ricavate da fotografie di Poly Haven e ambientCG, pubblico dominio (CC0).
+Mobili e soprammobili delle case: Poly Haven (CC0), di James Ray Cock, Kuutti Siitonen, Rico Cilliers,
+John Malcolm, Kirill Sannikov e altri autori. Movimenti registrati: archivio della Carnegie Mellon University (mocap.cs.cmu.edu).
