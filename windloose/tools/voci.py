@@ -10,7 +10,7 @@ for i,r in enumerate(json.load(open(J))):
     if i%n!=k or r.get('b',0)!=(int(sys.argv[6]) if len(sys.argv)>6 else 0): continue
     p=os.path.join(O,r['f']+'.mp3')
     if os.path.exists(p): continue
-    g=t.generate(re.sub(r'(?<=[.,!?a-z])’(?=$|[\s.,?!])','',r['t'].replace('‘','')).replace('’',"'").replace('…','... '),sid=r['sid'],speed=r['sp']/r['pi']);x=np.array(g.samples,dtype=np.float32);sr=g.sample_rate
+    g=t.generate(re.sub(r'(?<=[.,!?a-z])’(?=$|[\s.,?!])','',r['t'].replace('‘','').replace('“','').replace('”','')).replace('’',"'").replace('…','... '),sid=r['sid'],speed=r['sp']/r['pi']);x=np.array(g.samples,dtype=np.float32);sr=g.sample_rate
     w=np.where(np.abs(x)>.01)[0]
     if len(w): x=x[max(0,w[0]-600):w[-1]+3000]
     # tono: si ricampiona, la durata è già compensata dalla velocità

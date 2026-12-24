@@ -1,0 +1,700 @@
+# Il forno dei Cinders | The Cinders’ Kiln | la Tesa
+-- parla ; npc=ancora ; at=44,24 ; o=Finn conosce la strada delle Gole
+== mappa7 ; cast=ancora,bro ; at=44,24
+ancora serio: The gorge isn’t where it was. Yesterday it was an hour’s walk. Today it’s forty minutes.
+bro dubbio: The road’s shorter?
+ancora pensa: The road’s smaller. There’s a stretch in the middle where my shoulders touch both sides.
+* tace io paura
+io paura: So if she takes the Fathom, too…
+ancora serio: Then nothing’s far away any more. Which sounds nice, until you need somewhere to run to.
+-- difendi ; at=78,40 ; t=80 ; w=guscio,guscio,sentinella/medusa,medusa,guscio/sentinella,sentinella/guscio,guscio,guscio ; o=Difendi le casse di Finn sulla strada
+> ancora deciso: Those crates are for the little town! Mind the glass!
+> io sforzo: What’s in them?
+> ancora sorriso: Jam. A spoonful each. It’ll last them till spring.
+-- cerca ; p=106,40/98,52/86,60/72,58/62,46/68,30/82,22 ; o=Cerca i pezzi della strada che manca
+> io meraviglia: A milestone, no bigger than a tooth.
+> bro serio: “Red Gorges, two leagues.” It’s about a hand’s width from here.
+> io curioso: Somebody’s been measuring. There are chalk marks at every step.
+> bro triste: Little neat ones. That’s Astrid’s writing.
+> io pensa: She walked all this way, by herself, counting.
+> bro serio: And she wrote “sorry” on that one. Very small.
+> io triste: Let’s go.
+-- vai ; at=92,-34 ; o=Raggiungi l’imbocco delle Gole
+> bro serio: The old kiln’s at the end of the gorge. If we want proof, that’s where it is.
+> io serio: Proof for whom?
+> bro triste: For Astrid, I suppose. I’d like her to stop on her own.
+== piano7 ; cast=pattini,bro ; at=92,-34
+* largo
+pattini entusiasta: Freya! Fastest thing on ice. No ice today, so I brought wheels.
+io dubbio: You want to help us break into a gang’s hideout. On skates.
+pattini serio: They shrank my rink. Forty metres of perfect ice. I’m using it as a paperweight.
+bro curioso: What’s the door like?
+pattini pensa: Iron. It drops like a guillotine if anything bigger than a cat goes near it.
+* tace io ironico
+io ironico: And if it’s something smaller than a cat?
+pattini entusiasta: Oh, I like you!
+-- lotta ; at=114,-60 ; w=guscio,guscio,sentinella/medusa,sentinella/alfiere,guscio ; o=Libera la gola dagli Immoti
+> pattini grido: Mind your ankles! I’m coming through!
+> bro deciso: They’re thicker here! There must be a lot of brass close by!
+-- cerca ; p=112,-44/114,-53/117,-61/121,-68 ; o=Leggi le tracce al contrario
+> io pensa: Heel first. Soot was right. They walk home backwards.
+> bro dubbio: This one doesn’t. This one’s dancing.
+> io rabbia: Vex.
+> io serio: And here they stop. This wall isn’t a wall.
+-- minuscolo ; at=118,-72 ; o=Passa sotto la porta di ferro con Freya
+> pattini entusiasta: Hold on to something. Anything. Preferably me.
+== porta7 ; cast=pattini ; mini=cancello ; at=118,-72
+* prima
+pattini serio: Right. The door drops when I get close. It always drops when I get close.
+io deciso: Then get close, and let go of me.
+pattini gioia: I skate, you jump. Not early. Not late. Just rude.
+* ignara
+pattini dubbio: Traveller? Are you on? You’re very light.
+* sente
+pattini sforzo: Something’s under my wheel! Too late now! Going!
+* corre
+pattini grido: Here it comes! Here it comes!
+pattini grido: Jump, you beautiful flea!
+* vola
+io grido: Best rink in Velaria!
+* fine
+io gioia: I’m inside! Freya, I’m inside!
+pattini gioia: Now find the lever! And bring me back my ice!
+* tardi
+pattini sforzo: Ow. Again. That door’s got no manners.
+-- minuscolo ; at=122,-82 ; o=Resta piccolo: qualcuno sta entrando nel covo
+> io paura: Footsteps. Two pairs. Don’t breathe. Don’t squeak.
+== covo7 ; cast=lama ; mini=spia ; at=122,-82
+* prima
+lama gioia: Raze! I’m home! I stole a duck!
+io serio: Go on, Vex. Show me where the tin is.
+* ignara
+lama curioso: Ooh. Crunchy floor.
+* sente
+lama risata: There’s something on my shoe! I’m going to call it Gerald!
+* giro
+lama entusiasta: Come on, Gerald! Past the beds, past the bucket. Don’t look in the bucket.
+lama pensa: You know, Gerald, the lady with the scales pays really well. Too well. Raze says never trust anyone who doesn’t haggle.
+lama triste: I had a look at the baker’s street today. It fits on a tray. I laughed. And then I didn’t feel like laughing. Isn’t that weird, Gerald?
+* ancora
+lama ironico: Oh, I’ve known it was you since the bucket, hero. But you’re such a good listener!
+* fine
+io pensa: She paid them. The judge paid them, and Vex just told me all of it.
+io dubbio: Or she told Gerald. I’m not sure she knows the difference.
+== patto7 ; cast=zanna,lama,bro ; at=118,-70
+* scossa
+* largo
+zanna rabbia: Who opened my door?
+io deciso: I did. From the inside. Where’s the Fathom?
+zanna risata: You’ve got a nerve, doormat. It’s gone. We handed it over at noon.
+bro serio: Raze, listen. Do you know what those weights do?
+zanna ironico: They pay for supper.
+io rabbia: There are twelve people living in a boot!
+* tace zanna dubbio
+zanna dubbio: What boot?
+lama colpa: I was going to mention the boot.
+* tace zanna serio
+zanna serio: Get out of my kiln, before I forget that I’m in a good mood.
+-- difendi ; at=156,-86 ; t=80 ; w=sentinella,guscio/sentinella,sentinella/medusa,medusa,guscio/alfiere ; o=Il covo crolla: difendi l’uscita
+> bro grido: The whole gorge is lifting! Everything’s coming loose!
+> io sforzo: Get them out! All of them! The gang too!
+> zanna rabbia: Nobody asked you to save us!
+> io grido: Then you can complain about it outside!
+== fuori7 ; cast=zanna,bro ; at=150,-78
+zanna sforzo: That was my kiln. I built that kiln.
+io serio: It wasn’t the Still that pulled it down. It was the island. It’s getting lighter, and it’s coming apart.
+zanna dubbio: The scales lady said it was just for a collection.
+bro serio: And you believed her?
+* tace zanna colpa
+zanna colpa: No. I just didn’t ask.
+io dolce: You could start now.
+zanna rabbia: Don’t you be nice to me. I stepped on you.
+io ironico: I noticed.
+
+# Il conto di Astrid | Astrid’s Arithmetic | il Passo
+-- parla ; npc=lattaia ; at=16,-8 ; o=La lattaia ti prende in giro, ma ha una notizia
+== latte8 ; cast=lattaia,bro ; at=16,-8
+lattaia risata: Look out, everybody! Here comes the doorstep!
+io ironico: Good morning, Posy.
+lattaia gioia: Is it true about the shoe? And the bench? And Gerald?
+bro choc: How do you know about Gerald?
+lattaia entusiasta: Vex told my cow!
+* tace lattaia serio
+lattaia serio: She told her something else, too. The scales lady’s left her room. She’s paid the rent for a year, and she’s washed the cup.
+io dubbio: Who pays a year’s rent, and then leaves?
+lattaia triste: Somebody who isn’t planning to come back, and doesn’t want to be a bother.
+-- cerca ; p=20,-26/32,-34/22,-44/8,-40/-8,-30 ; o=Guarda cosa ha lasciato Astrid
+> io curioso: A suitcase. A small one. It’s empty.
+> bro triste: There’s a label. “Halden. If found, please return.”
+> io serio: A list of names. Four hundred and twelve of them. All in the same hand.
+> bro choc: She’s copied it out again. And again. Every year, by the look of it.
+> io triste: There’s one line she’s left blank. At the bottom. Every single time.
+-- eco ; at=-6,-8 ; n=5 ; o=Suona la filastrocca di Halden trovata nella valigia
+> bro dolce: It’s a counting song. For skipping ropes.
+> io dolce: “One for the harbour, two for the hill.”
+> bro triste: “And room for whoever comes after us still.”
+> io pianto: They did sing. Right up to the end, they were singing.
+-- vai ; at=6,-70 ; o=Astrid ti aspetta fuori dal villaggio
+> bro paura: She sent a note. “Come alone. Bring nobody extra.”
+> io ironico: You’re not extra.
+> bro dolce: I’ll be right behind you, being extra.
+== conto8 ; cast=bilancia,bro ; at=6,-70
+* largo
+bilancia serio: You looked at the box. I heard the notes from my window.
+io serio: And you’re paying the Cinders.
+bilancia dolce: They were going to steal something anyway. I gave them a list.
+* tace bro triste
+bro triste: Caspian told us about Halden.
+bilancia choc: He had no right.
+io dolce: You were eight.
+bilancia serio: I was the one who could count. Four hundred and twelve people. The harbour was built for four hundred. I told the grown-ups at supper. They laughed, and they patted my head.
+bilancia pianto: That night I counted again, from the boat. It was much quicker.
+* tace io pianto
+io triste: Astrid. It wasn’t your sum that dropped it.
+bilancia rabbia: Ten people came home to this island last month! Ten! And you laid ten more places, and you sang! I heard you from across the water! Did nobody weigh it?
+bro dolce: No. We were too happy.
+bilancia triste: Yes. So were we.
+bilancia serio: I won’t hurt anyone. They’ll all live. They’ll simply take up less room.
+-- lotta ; at=6,-92 ; w=sentinella,medusa,sentinella/alfiere,medusa/alfiere,sentinella ; o=Astrid se ne va: apriti la strada tra gli Immoti
+> io grido: Astrid! Wait!
+> bro deciso: She’s not controlling them! They’re just following the brass!
+-- parla ; npc=te ; at=12,-10 ; o=Suyin ha preparato qualcosa per i nervi
+== te8 ; cast=te,bro ; at=12,-10
+te dolce: Sit. Drink. You can be angry afterwards. It keeps.
+io triste: I’m not angry. That’s the trouble. I want to be.
+te pensa: I pour tea for people who can’t sleep. She came to me on her first night here. Do you know what she asked for?
+bro curioso: What?
+te triste: Half a cup. She said that she didn’t want to use too much.
+* tace io triste
+te serio: She has the Pace now, as well. The post mistress saw her go. That makes eight.
+io choc: Eight? Which ones are left?
+te serio: The Hour, the Breath and the Shadow. And the last, which nobody can read.
+bro paura: She’s ahead of us.
+te dolce: Then stop running after her, and go where she’ll be.
+-- cerca ; p=-30,-20/-34,-6/-26,8/-22,24/-6,28/12,24/26,4 ; o=Conta chi si è rimpicciolito stanotte
+> ostetrica serio: Number fourteen. The postmistress. She’s still delivering. She’s using a ladder.
+> bro triste: Number seventeen. Jasper. He’s offering odds on himself.
+> io dolce: Number nineteen’s asleep in a walnut.
+> fornaia colpa: I’ve been sweeping since six. I had to stop. What if I’ve swept someone?
+> bro serio: We need people to stop moving about.
+> io deciso: No. We need them to look down.
+> io serio: Twenty-three. Twenty-three people, and one cat.
+-- minuscolo ; at=-26,8 ; o=Riporta alla scarpa chi si è perso
+> io deciso: Hold hands, everyone! Follow me! We’re only crossing a path!
+> bro paura: It’s market day!
+== mercato8 ; cast=fioraia,bro,cantiniera ; mini=corsa ; at=-26,8
+* prima
+io deciso: Six of us, one path. It’s twelve steps. Well, it’s four hundred of ours.
+cantiniera sorriso: It’s so quiet today! Where’s everybody gone?
+io choc: Maud! No! Not the barrels!
+* passa
+io sforzo: Everyone down! That’s the first!
+io sforzo: Keep holding hands! Second!
+io grido: Run! Run, run, run!
+* via
+cantiniera pensa: Funny. The grass said a rude word.
+* fine
+io gioia: All six! Every single one! Jasper wants to do it again, for money!
+cantiniera choc: Under my feet? They were all under my feet?
+bro serio: From now on, Maud, everyone is always under your feet.
+* suola
+fioraia dubbio: Something’s stuck to my shoe. I’ve got a stall to open.
+fioraia paura: Traveller? Is that you waving? Hold tight, I’ll go gently!
+* sceso
+io ironico: Gently, she said. And then she took the stairs.
+-- minuscolo ; at=-16,40 ; o=Una delinquente si è addormentata troppo vicino alla scarpa
+> ostetrica paura: One of those awful girls is right beside the boot. If she rolls over, that’s the end of the high street.
+> io deciso: Then I’ll lead her somewhere else. I seem to have a talent for it.
+== slate8 ; cast=slate ; mini=banda ; at=-16,40
+* prima
+io deciso: Hey! Over here! No, further over here!
+io paura: Good. She’s following me. That was the plan. Why was that the plan?
+== grazie8 ; cast=ostetrica,boscaiolo,bro ; at=-16,40
+* largo
+ostetrica sollievo: You led her right round the pond! The boot’s safe!
+io sforzo: Lovely. Could somebody peel me off the lawn?
+boscaiolo dolce: They were watching from the laces. My brother says it’s the bravest thing he’s ever seen.
+* tace io dolce
+bro ironico: He also says that you bounced.
+io ironico: I did bounce. Twice.
+-- difendi ; at=-20,30 ; t=85 ; w=guscio,medusa,guscio/sentinella,sentinella/medusa,medusa,guscio/alfiere,guscio ; o=Difendi la città nella scarpa
+> boscaiolo grido: There are more of them tonight!
+> io deciso: There are more of us, too!
+> ostetrica entusiasta: They’re throwing things! From the laces! Look at them go!
+== morso8 ; cast=bro,ostetrica ; at=-34,10
+* cielo sera
+io dolce: Did you see that? A baker, a gambler and a postmistress, and they took down a Sentinel with a darning needle.
+bro sorriso: Small isn’t the same as weak.
+io pensa: No. And light isn’t the same as safe.
+* scossa
+ostetrica choc: What was that?
+bro paura: The island. It’s not floating any more. It’s drifting.
+* tace io choc
+io serio: She’s made us so light that there’s nothing left to hold us here.
+
+# Un posto a sedere | A Place to Sit | l’Ora
+-- parla ; npc=semina ; at=30,-10 ; o=Sunniva dice che oggi il sole è in ritardo
+> semina dubbio: It’s ten past nine. It’s been ten past nine since breakfast.
+== ora9 ; cast=semina,orologio,bro ; at=30,-10
+* largo
+orologio rabbia: Somebody has stolen the Hour! I had it in a locked case! Inside a clock! Inside another clock!
+semina triste: My sunflowers don’t know which way to look.
+io choc: She can shrink time?
+orologio serio: She’s shrunk the hour. It’s about eleven minutes long. The rest of it’s lying about in the grass somewhere, going off.
+bro ironico: I wondered why lunch was so quick.
+* tace orologio paura
+orologio paura: You don’t understand. With short hours, everything comes sooner. Including the end.
+io deciso: Who took it?
+semina serio: The loud one, with the ember hair. But she did something funny. She stopped, and she wound my clock. Then she said, “Sorry about this”.
+* tace io pensa
+io meraviglia: Raze said sorry?
+semina pensa: Well, she said it to the clock.
+-- anelli ; p=78,30,26/66,34,14/50,36,4/34,34,-4/18,30,-6/4,24,2 ; t=55 ; o=Raccogli i minuti sfuggiti nel vento
+> io sforzo: There goes one! It’s ticking!
+> orologio grido: Don’t drop it! That’s a perfectly good quarter past!
+> io risata: I’ve got a Tuesday!
+-- lotta ; at=36,30 ; w=medusa,medusa,sentinella/alfiere,medusa/sentinella,sentinella,guscio ; o=Gli Immoti si muovono al doppio della velocità
+> bro choc: They’re so fast!
+> orologio serio: No. They’re normal. It’s our seconds that are short!
+-- parla ; npc=cantiniera ; at=32,26 ; o=Maud ha visto Raze seduta da sola
+== sola9 ; cast=cantiniera,bro ; at=32,26
+cantiniera dubbio: She comes here every evening, now. That big one. She sits on that bench, and she doesn’t break anything.
+io curioso: Does she talk to anyone?
+cantiniera pensa: To herself. I don’t like to listen. Well, I do. But I couldn’t hear.
+bro serio: She’ll never talk to us. She’d have to be civil.
+io deciso: She doesn’t need to know that we’re there.
+bro choc: You can’t be serious. On the bench?
+io ironico: What’s the worst that could happen?
+* tace bro ironico
+bro ironico: She could sit down.
+-- minuscolo ; at=32,28 ; o=Aspetta Raze sulla panchina, da minuscolo
+> bro risata: I’ll be over there. Pretending I don’t know you.
+== panca9 ; cast=zanna ; mini=panca ; at=32,29
+* prima
+io deciso: Nobody ever looks at a bench before they sit on it. That’s the whole plan.
+* dice
+zanna pensa: Twenty-one, twenty-two, twenty-three. And one of them in a walnut.
+zanna colpa: What have you done, Raze? You said that it was only weights.
+zanna triste: She used to hold my hand crossing the lane. Now I can’t cross it for fear of her.
+zanna rabbia: And if one more person calls that scales woman “fair”, I’ll bite them.
+zanna dubbio: This bench is lumpy. Feels like it’s listening.
+== confida9 ; cast=zanna,bro ; at=32,26
+* cielo sera
+zanna rabbia: You were on the bench. The whole time. You heard all that?
+io dolce: Every word. Some of it was muffled.
+zanna rabbia: If you tell anyone that I worry about a boot, I’ll put you in a jar.
+bro serio: You counted them. You said twenty-three.
+* tace zanna colpa
+zanna colpa: My sister’s number nineteen.
+io choc: The one in the walnut?
+zanna triste: She sells matches. She never hurt anyone. She doesn’t even know what I do. I was going to use the money to get her a shop.
+* tace io triste
+io dolce: Help us, Raze.
+zanna ironico: What, hold hands and sing?
+io deciso: No. Tell us where she’ll be tonight. And then do what you do best.
+zanna curioso: Which is what?
+io ironico: Be really, really annoying.
+* tace zanna sorriso
+zanna risata: Ha! Fine. But I’m not saying sorry. And I’m still going to step on you.
+bro choc: Why?
+zanna gioia: Because it’s funny.
+-- parla ; npc=burattinaia ; at=26,4 ; o=Una burattinaia offre un diversivo
+== burattini9 ; cast=burattinaia,zanna,bro ; at=26,4
+burattinaia entusiasta: A secret mission? Can I do voices? I do wonderful voices!
+zanna ironico: No voices.
+burattinaia gioia: “No voices,” said the big grumpy lady! See? I’ve got you already!
+* tace zanna rabbia
+bro risata: She’s very good.
+io deciso: You put on a show in the square. Everybody looks at you, and nobody looks at us.
+burattinaia meraviglia: Finally! Somebody’s asked me to be too much!
+-- luci ; p=14,14/-14,16/-18,-6/0,-18/18,-8/24,8 ; o=Illumina il palco: tutti devono guardare di là
+> burattinaia gioia: Ladies, gentlemen, and people in walnuts!
+> burattinaia risata: Tonight, the tragic tale of the hero who was mistaken for a biscuit!
+> zanna risata: Ha! That’s you!
+> io ironico: Yes, Raze. I’d gathered.
+-- minuscolo ; at=8,3 ; o=Aspetta il segnale sulla panchina della piazza
+> bro sorriso: Climb up here. Nobody will see you. I’ll keep you company.
+> io dubbio: Why are you grinning?
+== spettacolo9 ; cast=bro,lattaia ; mini=panca ; at=8,3
+* prima
+io sorriso: Best seats in the house. As long as nobody else wants one.
+-- lotta ; at=16,-20 ; w=medusa,sentinella,medusa/alfiere,guscio,guscio ; o=Gli Immoti si sono fermati a guardare i burattini
+> burattinaia choc: Hecklers!
+> bro deciso: I’ll take the front row! You take the balcony!
+> zanna gioia: Finally! Some audience participation!
+-- segui ; npc=zanna ; path=22,18/10,8/-4,-2/-16,-14 ; o=Segui Raze nel villaggio, senza dare nell’occhio
+> zanna serio: Three left. The Breath, the Shadow, and the one nobody can read. She’s got a buyer’s list. We’re meant to do the Breath tomorrow.
+> io curioso: Where is it?
+> zanna ironico: In the forest. In a music box. I hate that place. It’s got feelings.
+> bro dubbio: And the last one?
+> zanna serio: That’s the only one she never asked us for. She said, “I’ll see to that one myself.”
+== giuramento9 ; cast=zanna,lama,fuliggine,spina ; at=-20,-24
+* cielo notte
+* largo
+lama gioia: So we’re the good ones now? Do we get badges?
+fuliggine serio: We’re not the good ones. We’re just on the other side.
+spina curioso: Do I still get to break things?
+io deciso: Yes. But I’ll point.
+* tace spina gioia
+spina gioia: I love this side!
+zanna serio: One thing. Where’s Jinx?
+* tace fuliggine paura
+fuliggine serio: She didn’t come back. She said she’d found somebody who pays better than money.
+lama paura: What’s better than money?
+fuliggine triste: Being allowed.
+
+# Il respiro del bosco | The Forest’s Breath | il Respiro
+-- vai ; at=-104,-38 ; o=Raggiungi il Bosco di Vetro con i Cinders
+> zanna rabbia: Every tree in here looks at you.
+> io ironico: They’re reflections. That’s you.
+> zanna ironico: Then I look terrible.
+== bosco10 ; cast=carillon,zanna,bro ; at=-104,-38
+* largo
+carillon triste: Please don’t raise your voices. It’s breathing so shallowly.
+io curioso: The forest?
+carillon dolce: I danced in a music box for a hundred years. I know when a thing’s winding down. Somebody’s taken half its breath already.
+zanna serio: Jinx. She doesn’t finish things. She likes to watch them stop.
+* tace carillon paura
+bro deciso: Where’s the rest of it?
+carillon pensa: In the smallest music box of all. I keep it under the third root. But I can’t reach it any more. The root’s grown over it.
+* tace zanna ironico
+zanna ironico: Everybody’s looking at you, doormat.
+io ironico: I’d noticed.
+-- cerca ; p=-104,-22/-118,-18/-130,-28/-128,-44/-114,-46 ; o=Ascolta il respiro degli alberi e trova la terza radice
+> carillon dolce: In. And out. That one’s sleeping.
+> bro serio: This one isn’t breathing at all.
+> io triste: Hold on. We’re coming back for you.
+> zanna dubbio: I can hear one. It sounds like my sister when she’s got a cold.
+> io meraviglia: Here. The third root. There’s a tune coming out of the ground.
+-- difendi ; at=-114,-34 ; t=85 ; w=medusa,medusa,medusa/sentinella,medusa/sentinella,sentinella,medusa/alfiere,medusa ; o=Difendi la radice mentre Odette tiene il tempo
+> carillon deciso: One, two, three. One, two, three. Don’t let them break the time!
+> zanna grido: I’m helping! Don’t tell anyone!
+> bro risata: She’s really quite good at this!
+-- minuscolo ; at=-112,-28 ; o=Scendi sotto la radice a prendere il carillon
+> io paura: It’s so dark down here. I can hear it. Small, and slow.
+> zanna serio: I’ll keep watch. If anybody comes near you, I’ll break them.
+== jinx10 ; cast=jinx ; mini=banda ; at=-112,-28
+* prima
+io dolce: There you are. You’re no bigger than an acorn. Don’t be afraid.
+jinx dolce: Aww. Is it scared? Is it all alone in the dark?
+io choc: Raze? Raze!
+== duello10 ; cast=jinx,zanna,bro ; at=-112,-28
+* largo
+zanna rabbia: Step away from the root, Jinx.
+jinx risata: Look at you! The big bad boss, standing guard for an ant!
+zanna serio: That’s my ant. I’m the only one who steps on it.
+io ironico: Thanks, I think.
+* tace jinx ironico
+jinx ironico: You’ve gone soft. She told me you would. She said, “Raze has somebody to lose. You don’t.” She says I’m the only one she can count on.
+bro serio: She isn’t being kind to you, Jinx. She’s using you.
+jinx dubbio: So? Everybody does. At least she says please.
+* tace jinx triste
+* scossa
+jinx rabbia: I’ve got the Breath! And you’ve got a sad little forest! Ta-ra!
+-- parla ; npc=fungo ; at=-86,-40 ; o=Chi conosce il sottobosco sa dove passa Jinx
+== funghi10 ; cast=fungo,zanna,bro ; at=-86,-40
+fungo pensa: She went that way. She trod on eleven mushrooms, and she said sorry to one.
+zanna choc: Jinx said sorry?
+fungo dolce: To the smallest one. When she thought there was nobody about.
+* tace zanna pensa
+zanna pensa: When we were starting out, she used to sleep in the doorway. Not inside. I told her there was a bed. She said that she’d only have to leave it.
+io triste: Nobody ever told her she could stay?
+zanna colpa: I thought she knew.
+fungo serio: People don’t. Neither do mushrooms. You have to go and tell them.
+-- luci ; p=-104,-22/-118,-18/-130,-28/-128,-44/-114,-46 ; o=Accendi i funghi lanterna sul sentiero di Jinx
+> fungo sorriso: Just breathe on them. They love a bit of attention.
+> io dolce: They’re leaning towards us.
+> zanna ironico: If you tell anyone that I said “hello” to a mushroom, you’re back on the shoe.
+-- lotta ; at=-116,-44 ; w=medusa,medusa,sentinella/sentinella,medusa,medusa/alfiere,sentinella ; o=Gli Immoti del bosco si svegliano
+> fungo grido: Not on the fairy ring! Go round! Go round!
+> bro deciso: You heard her! Round the ring!
+-- minuscolo ; at=-108,-26 ; o=Chiedi la strada a chi vive sotto i funghi
+> fungo dolce: The beetles saw everything. They’ll tell you, if you’re polite, and if you’re short.
+> io ironico: I can manage one of those.
+== tove10 ; cast=fungo ; mini=1 ; at=-108,-26
+* prima
+io curioso: Good evening. Did a woman come past here? Very loud? Blue hair?
+io meraviglia: Up the ridge? By the old stairs? Thank you. That’s very kind.
+fungo pensa: Chanterelle. Chanterelle. Oh, now you’re a rare one! Let me see you!
+io paura: Tove? I’m not a rare one! I’m not any kind of one!
+* grida
+io grido: Tove! I’m not a mushroom!
+fungo sorpresa: It spoke! In all my years, not one of them has ever spoken!
+fungo risata: Traveller! What a pity. You’d have been my life’s work.
+io ironico: Sorry to disappoint you.
+fungo dolce: Not at all. You’re still fairly rare.
+* suola
+fungo curioso: Something soft. A puffball? No, puffballs don’t say “ow”.
+fungo dolce: Stay there, then. I’m going round by the good moss. You’ll like the good moss.
+io meraviglia: I have to admit, it was very good moss.
+* zitto
+fungo sorriso: No. Just a common one. Off we go.
+-- anelli ; p=-134,14,-78/-126,18,-70/-118,22,-62/-110,25,-52/-100,26,-42/-88,24,-34/-76,20,-26 ; t=60 ; o=Insegui Jinx sopra le chiome di vetro
+> io grido: Jinx! Stop!
+> jinx risata: Make me!
+> io sforzo: She’s heading for the ridge! She’s taking it straight to Astrid!
+-- eco ; at=-149,-96 ; n=5 ; o=Insegna al bosco a respirare di nuovo
+> carillon triste: There’s only a little left. If it hears the tune, it might remember the rest.
+> io dolce: In. And out. You know this one.
+> carillon meraviglia: It’s singing back!
+== soffio10 ; cast=carillon,zanna,bro ; at=-149,-96
+carillon pianto: It’s breathing by itself. She took the Breath, and it’s still breathing!
+io meraviglia: But how?
+carillon dolce: It remembered. You reminded it. That’s all the brass ever did.
+* tace io meraviglia
+bro choc: Then we don’t need the Measures?
+io pensa: We need what they’re for. Someone’s got to tell the island how big it is. It doesn’t have to be a weight.
+zanna curioso: So what is it, then?
+io deciso: It could be us.
+
+# L’ombra più lunga | The Longest Shadow | l’Ombra
+-- parla ; npc=luna ; at=-20,-14 ; o=La traghettatrice non trova più la sua ombra
+> luna paura: I went to light my lamp, and there was nobody on the wall.
+== ombra11 ; cast=luna,vespro,bro ; at=-20,-14
+* cielo sera
+* largo
+luna triste: I ferry the nights from one shore to the other. Without a shadow, they can’t see where to land.
+io choc: She’s taken the Shadow. That’s eleven.
+vespro serio: And I’ve found the twelfth. It was in the oldest book I have. The ink isn’t smudged at all. It’s been cried on.
+bro curioso: What does it say?
+vespro dolce: The Heart. It says, “The last Measure is not of brass. It is whoever stays when they could be lighter without the others.”
+* tace io pensa
+io dubbio: So nobody can steal it.
+vespro triste: No. But it can be given away.
+* tace bro paura
+bro choc: She said she’d see to that one herself. She means to give up her own.
+io serio: She’s going to make herself so small that she won’t count.
+-- luci ; p=44,44/66,56/92,52/98,20/70,10 ; o=Accendi i fari bassi: la notte deve sapere dove posarsi
+> luna dolce: There. She’s seen us. She’s coming down softly.
+> io dolce: Everyone’s got a lamp tonight. Even in the boot.
+> luna meraviglia: From above, it must look as if the stars had moved in.
+-- lotta ; at=-20,-14 ; w=medusa,medusa,sentinella/alfiere,sentinella/alfiere,medusa,medusa ; o=Gli Immoti senza ombra attaccano il villaggio
+> bro grido: I can’t see where they’re landing!
+> luna deciso: Listen for them! Shadows make no sound, but feet do!
+-- cerca ; p=30,18/38,6/42,22/24,8/18,-8 ; o=Ritrova le ombre scappate
+> io meraviglia: This one’s mine! It’s waving at me!
+> luna dolce: They get frightened. Hold still, and let it come to you.
+> bro risata: That’s Maeve’s. It’s carrying a ladle.
+> io curioso: This one’s tiny. It’s got a suitcase.
+> luna triste: Hers. It didn’t want to go with her.
+-- parla ; npc=neve ; at=-40,16 ; o=Eirwen è scesa dai fari con una brutta notizia
+== fari11 ; cast=neve,bro ; at=-40,16
+* cielo notte
+neve serio: The lighthouses are too tall. Or we’re too low. I can’t tell any more. The beam goes right over our heads.
+io paura: How long have we got?
+neve pensa: At dawn we’ll drift clear of the wind that carries us. After that, being light won’t help. A feather falls, too, in the end.
+* tace bro paura
+bro dolce: You came all this way in the dark to tell us?
+neve dolce: No. I came because everybody’s going up there tomorrow. I’ve watched enough things from a tower.
+io dolce: There’s room in the hat.
+neve sorriso: I’ll walk, thank you.
+-- eco ; at=-16,-26 ; n=6 ; o=Suona l’adunata: tutto il villaggio deve sentirla
+> io deciso: Everyone who can climb, tomorrow, at the south gate!
+> tamburo entusiasta: Louder! They’re deaf on the east road!
+> bro meraviglia: Look at the windows. They’re all coming out.
+-- parla ; npc=fuliggine ; at=0,-14 ; o=Soot sa dove Astrid ha portato la bilancia
+== strada11 ; cast=fuliggine,zanna,bro ; at=0,-14
+* cielo notte
+fuliggine serio: She’s taken the scales up to the Knot. All eleven Measures on one side.
+io serio: And herself on the other.
+zanna rabbia: Then we go up there, and we tip it over!
+fuliggine pensa: If you tip it, everything comes back at once. All that weight, in one go.
+* tace bro paura
+bro paura: And the island drops like a stone.
+io pensa: Unless it knows that it can hold us.
+zanna dubbio: And how do you tell an island that?
+io deciso: The same way you tell anyone. You show up, and you don’t leave.
+-- minuscolo ; at=0,-18 ; o=Vai a dare la notizia alla gente nella scarpa
+> io dolce: They’ve got a right to know. It’s their size we’re gambling with.
+> bro dolce: I’ll walk behind you. With a lamp, and very careful feet.
+== passo11 ; cast=cenere ; mini=1 ; at=0,-18
+* prima
+io dolce: I told them everything. Tilda stood on a cotton reel, and they voted.
+io meraviglia: They all want to come. Every one of them. They’re going to climb the Knot in a hat.
+cenere triste: Twenty-three bowls. I’ll wash them all the same. They’ll want them back one day.
+io paura: Maeve? Maeve, you’re walking this way!
+* grida
+io grido: Maeve! It’s me! Down here, by the ladle!
+cenere choc: Traveller! Heavens above! I nearly made pancake of you!
+cenere pianto: I can’t do this, darling. I can’t be frightened of my own feet.
+io dolce: One more night. Can you find me a hat? A big one?
+cenere deciso: I’ll find you the biggest hat in Velaria.
+* suola
+cenere dubbio: Now what have I trodden in? If it’s a dumpling, that’s bad luck.
+cenere dolce: Oh, it’s you! Well, stay there, love. My hands are full, and at least I know where you are.
+io dolce: She talked to me all the way home. I didn’t have the heart to get off.
+* zitto
+cenere triste: Good night, little ones. Wherever you are.
+-- minuscolo ; at=-7,5 ; o=Un ultimo saluto alla panchina di Perrin
+> bro dolce: Come on. Five minutes. Just us, before it all starts.
+> io sorriso: On the bench? You’re going to sit on me, aren’t you?
+> bro ironico: I would never plan a thing like that.
+== panca11 ; cast=bro,sarta ; mini=panca ; at=-7,3
+* prima
+io dolce: You can see the whole square from here. All the lights.
+-- parla ; npc=ombrello ; at=14,-20 ; o=Amaya ha qualcosa contro le cadute
+== cappello11 ; cast=ombrello,sipario,bro ; at=14,-20
+ombrello dolce: Every umbrella in the village. I’ve sewn them into one. If the island falls, it won’t fall fast.
+sipario entusiasta: And I’ve told everyone their places! It’s a full house, darling! Standing room only!
+io meraviglia: All of you are coming?
+sipario serio: The woman thinks there are too many of us. I want her to count us. Slowly. Out loud.
+* tace io pianto
+io dolce: You’re wonderful. Every one of you.
+bro sorriso: We leave at dawn.
+io ironico: Four minutes before dawn.
+-- difendi ; at=0,2 ; t=90 ; w=guscio,guscio,guscio/sentinella,sentinella,guscio/medusa,medusa,sentinella/alfiere,sentinella ; o=Un’ultima notte: difendi la piazza
+> cenere deciso: They’re not having my square! Not tonight!
+> spina gioia: Point at something!
+> io grido: That one!
+> spina risata: Best! Side! Ever!
+== vigilia11 ; cast=bro ; at=0,2
+* cielo notte
+bro dolce: Are you frightened?
+io pensa: I’ve been stepped on by half this village. I’ve been stuck to shoes, and sat on, and called Gerald.
+bro risata: That’s not an answer.
+io dolce: It is, though. Every time, I got up again, and the world was still there, and it was enormous. I used to think that meant I didn’t matter much.
+* tace bro curioso
+bro curioso: And now?
+io sorriso: Now I think it means there’s plenty of room.
+
+# La misura giusta | The Right Size | il Cuore
+-- cerca ; p=14,14/-14,16/-18,-6/0,-18/18,-8/24,8 ; o=Raduna il villaggio per la salita
+> cenere deciso: I’ve packed for four hundred. It’s in case we get peckish.
+> fornaia deciso: I’ve got the bread. All forty loaves. They’re in my pocket.
+> sarta sorriso: I’ve lined the hat with silk.
+> corallo dolce: I’ve brought the lake. I didn’t like to leave it on its own.
+> mulino deciso: And I’ve got the mill. Mind the hens.
+> bro meraviglia: That’s everyone. That’s actually everyone.
+-- parla ; npc=vessilli ; at=8,-40 ; o=La portabandiera apre la marcia
+== marcia12 ; cast=vessilli,spina,bro ; at=8,-40
+* cielo alba
+* largo
+vessilli deciso: I’ve carried a flag into eleven battles. I’ve never carried one up a hill with a picnic.
+spina curioso: What’s on it?
+vessilli dolce: Nothing. I washed it. I thought that everybody could sign it.
+* tace spina meraviglia
+spina dubbio: Us, too?
+vessilli serio: Can you write?
+spina colpa: I can do a T.
+io dolce: Then do a T, Thorn. As big as you like.
+-- luci ; p=8,-112/0,-126/12,-138/2,-150 ; o=Riaccendi i bracieri sulla salita
+> bro nostalgia: The last time we climbed this, there was only one of us at the top.
+> io deciso: That’s why it hurt.
+> tamburo gioia: Boom, and step! Boom, and step! Come on, you lot, my granny marches faster!
+-- vai ; at=0,-126 ; o=Sali verso il Nodo con tutto il villaggio
+> cenere sforzo: I’ve carried pots heavier than this hill!
+> zanna ironico: Is that hat waving at me?
+> io risata: That’s Tilda. She says you’ve got a kind face.
+> zanna choc: She can take that back!
+-- lotta ; at=-8,-152 ; w=sentinella,sentinella,sentinella/alfiere,medusa,medusa/alfiere,alfiere ; o=Apri la via per il cappello
+> bro grido: Protect the hat! Whatever happens, protect the hat!
+> io deciso: Straight through the middle!
+-- difendi ; at=0,-132 ; t=90 ; w=sentinella,sentinella,guscio/medusa,medusa,sentinella/alfiere,medusa/sentinella,sentinella,guscio,guscio ; o=Il cappello è rimasto indietro: difendilo
+> sarta grido: The strap’s caught! Don’t leave us!
+> io grido: Nobody’s leaving anybody! Circle round!
+> spina grido: Touch the hat, and I’ll break your everything!
+> zanna sforzo: Nineteen! Are you all right in there? She says yes! Keep going!
+-- eco ; at=4,-160 ; n=5 ; o=Canta la filastrocca di Halden verso la cima
+> io dolce: “One for the harbour, two for the hill.” Come on. Everybody.
+> cenere dolce: “Three for the kettle, and four for the mill.”
+> bro meraviglia: She’s stopped. Up there. I think she can hear us.
+== jinx12 ; cast=jinx,zanna ; at=4,-156
+* largo
+jinx rabbia: That’s far enough!
+zanna serio: Move, Jinx.
+jinx rabbia: She trusts me! She said I could guard the gate! Nobody’s ever let me guard anything!
+* tace io dolce
+io dolce: And when she’s gone? Who’ll say please to you then?
+* tace jinx choc
+jinx dubbio: Gone where?
+io triste: She’s going to put herself on the scales, Jinx. She’s going to shrink until there’s nothing left. That’s the plan. It always was.
+jinx pianto: No. No, she said there’d be room for me. She counted. She said, “With you, it comes to exactly the right number.”
+zanna triste: Because she wasn’t counting herself, you idiot.
+* tace jinx pianto
+jinx rabbia: The gate only opens a crack! I’m not sorry about the grape thing! Go and get her!
+-- minuscolo ; at=0,-152 ; o=Passa dalla fessura del cancello
+> io deciso: Small enough for the door. Big enough for the job.
+== soglia12 ; cast=jinx ; mini=cancello ; at=0,-152
+* prima
+jinx serio: It shuts if it hears me coming. Everything shuts if it hears me coming.
+io deciso: Then run faster than your reputation.
+jinx entusiasta: Ha! You jump when I say! Not before! I’m the one guarding this!
+* ignara
+jinx dubbio: Hey! Hero! Did you chicken out?
+* sente
+jinx sforzo: You’re on my shoe, aren’t you? Typical! Hang on!
+* corre
+jinx grido: I hate this! I hate this! I hate this!
+jinx grido: Now! Go and save my friend!
+* vola
+io grido: She said friend!
+* fine
+io gioia: I’m through! Jinx! You did it!
+jinx pianto: Shut up! Run!
+* tardi
+jinx rabbia: Ow! That was the gate’s fault!
+-- anelli ; p=4,34,-164/-10,38,-172/-18,42,-184/-10,46,-196/6,48,-200/18,46,-206/14,42,-214 ; t=65 ; o=Sali con il vento fino alla bilancia
+> io sforzo: It’s so light up here! There’s hardly any island left to hold on to!
+> io grido: Astrid! Don’t you dare step on that!
+== piatto12 ; cast=bilancia ; at=4,-206
+* cielo buio
+* vista 4,30,-250
+bilancia serio: Eleven on the left. One on the right. It’s nearly level.
+io grido: Get off the scales!
+bilancia dolce: It’s all right. I’ve checked it nine times. If I’m small enough, everyone else can come back. Nobody has to live in a boot. It works, Traveller. It’s the only sum that ever worked.
+io rabbia: It’s wrong!
+bilancia rabbia: I am never wrong! I was right about Halden! I was the only one who was right!
+* tace io triste
+io triste: You were eight, and you were scared, and somebody should have picked you up. That’s all. That’s the whole sum.
+* tace bilancia pianto
+bilancia pianto: There were too many of us.
+io dolce: There weren’t. There was a storm, and there was old rope, and nobody was holding on. Turn round, Astrid. Look down the hill.
+narra: And the judge looked down the hill, and began to count, because she couldn’t help it.
+bilancia dubbio: Forty. Sixty. Is that a hat?
+* scossa
+bilancia paura: It’s waking up. I’ve pulled it too tight! Traveller, behind you!
+-- boss ; at=4,-222 ; o=Ferma il Custode della Bilancia
+== misura12 ; base=nodo ; foe=custode
+* cielo sera
+* largo
+io sforzo: It’s going to tip! Everything’s coming back at once!
+narra: The scales went over. And all the weight of Velaria came home in a single breath.
+io grido: Hold on! Everybody, hold on to somebody!
+narra: Forty loaves of bread. A mill. A lake. A house with a cat in it. Twenty-three people, and a very large hat.
+io pianto: Do you feel that? That’s us! That’s how big you are!
+* luce
+narra: And the island dropped the height of one stair. And then it stopped. Because everyone on it was standing still, and holding on.
+io dolce: There. That’s the right size.
+== abbraccio12 ; cast=bilancia,jinx,bro ; at=4,-150
+* largo
+bilancia pianto: A hundred and nineteen. I counted a hundred and nineteen. It should have fallen.
+bro dolce: A hundred and twenty.
+bilancia dubbio: No. I counted everyone.
+* tace io dolce
+io dolce: You did it again. You left yourself out.
+* tace bilancia pianto
+jinx dubbio: Is she going to cry? What do I do? Do I step on something?
+bro sorriso: You could just stand there. Next to her. That’s most of it.
+jinx serio: Fine. I’m standing. I’m guarding.
+bilancia dolce: Thank you, Jinx. Please don’t move.
+-- parla ; npc=cenere ; at=-2,12 ; o=Torna alla tavola di Maeve
+== tavola12 ; cast=cenere,zanna,bilancia,bro ; at=-2,12
+* cielo sera
+* largo
+cenere gioia: My pot! Forty years, and not a scratch! Well, one. The tax collector’s still there!
+zanna ironico: So we’re invited? Just like that?
+cenere serio: No. You’re washing up. For a year.
+* tace zanna choc
+bilancia dubbio: How much may I have?
+cenere dolce: As much as you want, darling. That’s what a big pot’s for.
+* tace bilancia sorriso
+bilancia sorriso: Then a whole cup. Please.
+bro risata: Raze, where’s your sister?
+zanna sorriso: Over there. Telling everyone about her walnut.
+io gioia: And nobody’s stepped on anybody all evening.
+zanna risata: Evening’s not over, doormat.
+io pensa: Astrid, how many islands like Halden were there? How many just let go?
+bilancia serio: I’ve never dared to count.
+io deciso: Then we’ll do it together. Out loud. Slowly.
+narra: They say that Velaria is a small island. It isn’t true. It’s exactly as big as the people who hold on to it.
+* titolo Fine del Capitolo Due | Dodici misure, e un posto per tutti
