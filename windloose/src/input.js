@@ -1,6 +1,6 @@
 import {T,V,PHONE,cl} from './kit.js';
 /** Tastiera e mouse, dita, oppure entrambi */
-export const input=g=>{const I={mv:V(),dir:0,held:{},touch:PHONE,k:{}},K=I.k,cv=document.querySelector('#gl'),map={Space:'jump',ShiftLeft:'dodge',ShiftRight:'dodge',KeyE:'skill',KeyR:'ult',KeyQ:'crea',KeyZ:'mini',KeyF:'use',Tab:'lock',Digit1:'s1',Digit2:'s2',Digit3:'s3',KeyX:'drop'};let jx=0,jy=0,lk=0;const play=()=>g.mode=='play'&&!g.paused&&!g.stage.on;
+export const input=g=>{const I={mv:V(),dir:0,held:{},touch:PHONE,k:{}},K=I.k,cv=document.querySelector('#gl'),map={Space:'jump',ShiftLeft:'dodge',ShiftRight:'dodge',KeyE:'skill',KeyR:'ult',KeyQ:'crea',KeyZ:'mini',KeyT:'emote',KeyF:'use',Tab:'lock',Digit1:'s1',Digit2:'s2',Digit3:'s3',KeyX:'drop'};let jx=0,jy=0,lk=0;const play=()=>g.mode=='play'&&!g.paused&&!g.stage.on;
 const look=(x,y,k=1)=>{const s=.0026*g.S.set.sen*k;g.yawC-=x*s;g.pitchC=cl(g.pitchC+y*s*.8,-.5,1.25)};
 addEventListener('keydown',e=>{if(/INPUT/.test(e.target.tagName))return;if(['Space','Tab','AltLeft'].includes(e.code))e.preventDefault();if(e.repeat)return;K[e.code]=1;if(g.ui?.key(e.code))return;const a=map[e.code];if(a&&play()){if(g.cine?.next&&(a=='jump'||a=='use'))return g.do('attack');I.held[a]=1;g.do(a)}if(e.code=='AltLeft')document.exitPointerLock?.()});
 addEventListener('keyup',e=>{K[e.code]=0;const a=map[e.code];if(a)I.held[a]=0});addEventListener('blur',()=>{for(const k in K)K[k]=0;I.held={}});
