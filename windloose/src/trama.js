@@ -82,6 +82,6 @@ TR.testo=()=>{const s=S();if(AT)return{t:AT.t,o:run&&run.testo()?[[run.testo(),c
 TR.morto=()=>{g.ui.quest()};
 let tx='';TR.hud=()=>{const t=TR.testo().o[0]?.[0]||'';if(t!=tx){tx=t;g.ui.quest()}};
 /** scene già viste, per rivederle */
-TR.scene=()=>{const m=S().max||0,R=[];EP.forEach((e,i)=>{let n=0;const L=[];if(!i)L.push(['prologo','Prologo']);e.s.forEach((s,j)=>{if(s.k=='film'){n++;if(i*100+j<m||i<(S().fatti||0))L.push([i+':'+j,'Scena '+n])}});if(L.length)R.push([e,L])});return R};
+TR.scene=()=>{const m=S().max||0,R=[];EP.forEach((e,i)=>{let n=0;const L=[];if(!i)L.push(['prologo','Prologo']);e.s.forEach((s,j)=>{if(s.k=='film'){n++;if(i*100+j<m||i<(S().fatti||0)||S().dev)L.push([i+':'+j,'Scena '+n])}});if(L.length)R.push([e,L])});return R};
 TR.rivedi=async k=>{const [i,j]=k.split(':').map(Number),s=EP[i].s[j];let b=baseDi(s);if(!s.at&&b!=PLACE.nodo)for(let q=j-1;q>=0;q--){const r=EP[i].s[q],a=r.at||r.path?.at(-1)||(r.p?[r.p.at(-1)[0],r.p.at(-1).at(-1)]:null);if(a){b=luogo(...a);break}if(r.k=='faro'){const f=g.W.fari[r.i].p;b=luogo(f.x+5,f.z+4);break}}for(const c of s.cast||[])await npc(c);const B=bro(),v=B.via;B.via=0;g.RG.gira(filmDi(s,i*31+j,b),b==PLACE.nodo&&FILM[s.id]?{resta:1}:{base:b,yaw:s.banco?s.banco.yaw:.4,resta:1},()=>{B.via=v;for(const n of npcs)if(n.extra&&!n.posto)n.via=1;pulizia()});return 1};
 return TR};
