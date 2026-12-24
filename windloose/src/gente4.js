@@ -29,7 +29,7 @@ siren o3 p1.4 l.8 S1.7 o2 r2 S1.8|danza|onda capelli civetta|1.6 .5 w3 c1 B1 i1 
 hemlock t1.1 g4 t1.1 g4 S1.9 a2 r1|mento|conta asciuga ride|1.2 1.1 B1 c1 w1 B2 c1
 drusilla l1.1 S1.8 w1 l1.1 S1.9 g3 e1.5|naso|no spalle inchino|1.7 .6 i1 w1 B2 w2 B1
 obsidian S2 w1 S2 g3 b2 S2.1 g4|pugni|nocche polvere muscoli|1.0 1.7 B2 w1 B3
-requiem S1.7 w1.5 p1.7 w1.3 S2 o2 g2|dietro|inchino asciuga sbadiglio|2 .3 i1 w1 B1 w1
+requiem S1.7 w1.5 p1.7 w1.3 S2 o2 g2|dietro|inchino asciuga sbadiglio|1.9 .3 i1 w1 B1 w1
 mordant u1.3 e1.4 S1.8 l.9 g2 e1.4 S1.9 a3|mento|cornice no spalle|1.4 1.0 w1 B1 c1 i1 B1`;
 export const SCARPE_={nyx:'plateau',sloane:'mocassino',belladonna:'cinturino',vandal:'plateau',siren:'infradito',hemlock:'stringata',drusilla:'cinturino',obsidian:'stivaletto',requiem:'stringata',mordant:'stivaletto'};
 /* chi c'era già parla di più */
