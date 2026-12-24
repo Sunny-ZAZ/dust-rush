@@ -1,5 +1,5 @@
 // Come calpesta ciascuno: il gesto, la forza, l'umore del momento e che cosa dice. Tutto da cartone animato: chi è sotto diventa una figurina e poi torna su
-import {SCHEDE,BANDA,BURLONE} from './gente.js';
+import {SCHEDE,BANDA,BURLONE,SPIETATE} from './gente.js';import {SPARTITI} from './spartiti.js';import {BRACCIA,piede,firma} from './mosse.js';import {EXTRA} from './gente2.js';export {EXTRA};
 const S=Math.sin,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};
 /** che tempo fa, che ore sono, se si è appena combattuto: chi passa ne risente. vuole: umore imposto (prove) */
 export const STATO={piove:0,notte:0,lotta:0,vuole:null};
@@ -59,8 +59,10 @@ ragno:['pestone',1.7,'fila','Something small. Not any more.','I do not step arou
 corvo:['pestone',1.6,'ghigna','Did it have a name? Pity.','Out of my way! All of you, out of my way!','The crows will laugh at that for a week.'],
 bro:['doppia',.9,'controlla']};
 for(const k of BURLONE)INDOLE[k]=[.05,.75];
-for(const k in SCHEDE){const v=SCHEDE[k];if(v[8])STILI[k]=[{tamburella_:'gira'}[v[8]]||v[8],v[9],{inchino:'giravolta',scalda:'stira',esulta_:'salta'}[v[10]]||v[10],...v.slice(11,14)]}
-/** la banda non si accontenta: col peso sopra, il piede gira a lungo sul posto */
-const schiaccia=M=>{const TU=M.c.at(-1)[0]+.25,G=1.9,b=M.r(TU);return{...M,d:M.d+G,macina:[TU,TU+G],r:t=>{if(t<TU)return M.r(t);if(t>TU+G)return M.r(t-G);const u=t-TU,k=ss(0,.25,u)*(1-ss(G-.25,G,u));return{r:0,z:0,roll:(b.roll||0)*(1-k),av:(b.av||0)+(.45-(b.av||0))*k,tw:.36*S(u*8.4)*k,ira:b.ira}}}};
-/** la scelta di questa volta: modo, forza, gesto, frase, faccia */
-export const stile=(g,PASSO,u=umore(g))=>{const [m,f,ge,c,r,a]=STILI[g]||['passo',1,null];const modo=u=='rabbia'?(m=='fretta'||m=='doppia'?'doppia':'pestone'):u=='gioia'&&!CATTIVI.has(g)?(['ritmo','salta','punta'].includes(m)?m:'salta'):u=='stanco'?'struscia':m;return{u,modo,...(BANDA.has(g)?schiaccia(MODI[modo](PASSO)):MODI[modo](PASSO)),forza:f*FORZA[u],gesto:u=='rabbia'?'sfuria':u=='gioia'?(CATTIVI.has(g)?'ghigna':g.length%2?'salta':'giravolta'):ge,frase:u=='rabbia'?r:u=='gioia'?a:c,em:{rabbia:'rabbia',gioia:'gioia',stanco:'sollievo',calmo:CATTIVI.has(g)?'ironico':'dubbio'}[u]}};
+for(const k in SCHEDE){const v=SCHEDE[k];if(v[8])STILI[k]=['passo',v[9],null,...v.slice(11,14)]}
+/** lo spartito di chi pesta; l'umore lo cambia: con la rabbia più colpi e più in fretta, con la gioia un saltello, da stanchi piano. Le peggiori vanno avanti una ventina di secondi, e mai due volte uguale */
+export const spartito=(k,u='calmo')=>{const P=SPARTITI[k];if(!P)return null;let L=P[0].split(' ');if(SPIETATE.has(k)){const [a,...b]=L;for(let i=1,n=0;piede(L.join(' '),{io:firma(k)}).fine<18.5&&n<6;n++,i++)L=L.concat(i%2?b.slice().reverse():b,i%2?['l.6',a]:[a])}
+if(u=='rabbia')L=['S1.3',...L];else if(u=='gioia'&&!CATTIVI.has(k))L=[...L,'h1'];return{str:L.join(' '),v:u=='rabbia'?1.15:u=='stanco'?.85:1,braccia:u=='rabbia'?'pugni':P[1],gesti:P[2].split(' ')}};
+/** la scelta di questa volta: piede, forza, gesto, frase, faccia */
+export const stile=(g,PASSO,u=umore(g))=>{const [,f,,c,r,a]=STILI[g]||['passo',1,null],Q=spartito(g,u)||{str:'S1',v:1,braccia:'giu',gesti:null},M=piede(Q.str,{v:Q.v,io:firma(g)}),br=BRACCIA[Q.braccia],coda=PASSO(0,.6);
+return{u,d:M.fine+2.25,c:M.c,gr:M.gr,fine:M.fine,r:t=>t<M.fine?{...M.r(t),su:br(t)}:{...coda(t-M.fine+1e-4),...(t<M.fine+1.4?{su:br(t)}:{})},forza:f*FORZA[u],gesto:Q.gesti?'g_'+g:null,frase:u=='rabbia'?r:u=='gioia'?a:c,em:{rabbia:'rabbia',gioia:'gioia',stanco:'sollievo',calmo:CATTIVI.has(g)?'ironico':'dubbio'}[u]}};

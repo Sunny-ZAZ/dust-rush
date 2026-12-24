@@ -1,4 +1,5 @@
 // La gente comune di Velaria e la banda della Cenere. Non si evocano e non combattono: vivono qui. In fondo, le schede di chi può passare mentre sei minuscolo.
+import {ALTRE,FRASI2,PEGGIORI,CRUDELI,GENTILI,ALLEGRE} from './gente2.js';
 export const GENTE=[
 {id:'fornaia',n:'Hazel',t:'Fornaia',f:1,face:'vita',hair:'side',bun:1,hc:['#4a3020','#8a5a38','#c89060'],eye:['#5a3a1c','#d8b080'],a:'#d8b088',b:'#fbf4e6',lin:'#a85a34',leg:'#7a5a44',boot:'#5a3a28',gem:'#ffcf8a',pat:0,sl:'half',skirt:'pants',h:.99},
 {id:'sarta',n:'Clara',t:'Sarta',f:1,face:'shibu',hair:'bob',hc:['#2c2430','#5a4a60','#8a7a90'],eye:['#3a3a5a','#b8c0e8'],a:'#5a6a8a',b:'#e8e4ee',lin:'#b86a7a',leg:'#3a3a48',boot:'#3a2c30',gem:'#b8c8ff',pat:4,sl:'long',skirt:'pants',h:1},
@@ -63,15 +64,15 @@ export const GENTE=[
 ['snare','Snare','Banda della Cenere',1,'vivi','side','#1a2a20 #2e5a44 #6af0b0','#1a7a4a #b0ffd8','#1a2a22','#3e5a4c','#3ad890','#121e18','#0c1410','#5af0a8',4,'armor','portafoglio',1],
 ['ash','Ash','Banda della Cenere',1,'shino','bob','#6a6a70 #b0b0b8 #f0f0f8','#6a2a3a #ffb0c0','#3a3a40','#84848c','#c83a4a','#2a2a30','#1a1a1e','#ff8090',8,'bell','portafoglio',1.02],
 ['thistle','Thistle','Banda della Cenere',1,'vita','wolf','#3a1a3a #7a3a70 #f0a0e0','#4a7a2a #d0ff90','#2c1c2e','#5c4060','#80b83a','#1e141f','#140e15','#e890d8',9,'half','pants',.99]
-].map(([id,n,t,f,face,hair,hc,eye,a,b,lin,leg,boot,gem,pat,sl,skirt,h])=>({id,n,t,f,...(face?{face}:{}),hair,hc:hc.split(' '),eye:eye.split(' '),a,b,lin,leg,boot,gem,pat,sl,skirt,h}))
-].map(c=>({s:0,gente:1,el:'vento',w:'bastone',coat:0,shoulder:0,collar:0,chest:0,chain:0,pin:0,low:1,...c}));
+].map(([id,n,t,f,face,hair,hc,eye,a,b,lin,leg,boot,gem,pat,sl,skirt,h])=>({id,n,t,f,...(face?{face}:{}),hair,hc:hc.split(' '),eye:eye.split(' '),a,b,lin,leg,boot,gem,pat,sl,skirt,h})),
+...ALTRE].map(c=>({s:0,gente:1,el:'vento',w:'bastone',coat:0,shoulder:0,collar:0,chest:0,chain:0,pin:0,low:1,...c}));
 /** la banda: ti hanno visto benissimo, e lo fanno apposta */
 const NUOVE=['jinx','brine','nettle','slate','rook','sable','hex','tar','flint','wasp','onyx','cinder','gravel','snare','ash','thistle'],BRAVE=['tessitrice','lattaia','vasaia','scrivana','ostetrica','cantiniera','fioraia','candelaia','bibliotecaria','pescatore','fabbro','carrettiere'];
 /** le burlone: allegre e distratte, non fanno mai caso a dove mettono i piedi */
-export const BURLONE=new Set(['giocoliera', 'burattinaia', 'acrobata', 'gelataia', 'ballerina', 'suonatrice', 'pasticcera', 'barcaiola', 'attrice', 'cartolaia', 'tintora', 'sellaia', 'ombrellaia', 'giostraia', 'profumiera', 'spazzacamino', 'guida', 'locandiera', 'mongolfierista', 'bandista']);
-export const BANDA=new Set(['zanna','spina','fuliggine','lama',...NUOVE]);
-/** le cinque peggiori: non smettono finché non sei tutt'uno col prato (poi ti scrolli e torni come prima) */
-export const SPIETATE=new Set(['zanna','spina','fuliggine','lama','jinx']);
+export const BURLONE=new Set(['giocoliera', 'burattinaia', 'acrobata', 'gelataia', 'ballerina', 'suonatrice', 'pasticcera', 'barcaiola', 'attrice', 'cartolaia', 'tintora', 'sellaia', 'ombrellaia', 'giostraia', 'profumiera', 'spazzacamino', 'guida', 'locandiera', 'mongolfierista', 'bandista',...ALLEGRE]);
+export const BANDA=new Set(['zanna','spina','fuliggine','lama',...NUOVE,...PEGGIORI,...CRUDELI]);
+/** le peggiori: non smettono finché non sei tutt'uno col prato (poi ti scrolli e torni come prima) */
+export const SPIETATE=new Set(['zanna','spina','fuliggine','lama','jinx',...PEGGIORI]);
 /* chi: [mentre arriva, dopo, passo, peso, sotto la suola, poco dopo | da soli ×2 | modo, forza, gesto, calma, rabbia, gioia | si siede, da seduta]. I ragazzi guardano dove mettono i piedi */
 export const SCHEDE={
 drago:['Come back here! You’re a kite, you’re supposed to listen!','Eleven kites. And I’ve just stepped on a twelfth?',1.6,1,'Ugh! Something’s stuck to my shoe, and it isn’t string.','Traveller? You make a terrible kite! Hang on, I’m running!','The wind’s hiding. I can tell.','That cloud looks like a kite. Everything looks like a kite.','salta',1.05,'cannocchiale','Oops. Was that a kite peg?','Tangled! Again! I’ll stamp on every knot in the world!','Up, up, up! Oh. Down.','Just for a minute. My arms ache from all that string.','I should make a kite shaped like a bench.'],
@@ -144,6 +145,8 @@ M_([
 ['Ha ha! It went pop!','Again! Again! One more!','Stomp, stomp, stomp! I’m a parade!','Wheee! Oh, that’s satisfying!','And the crowd goes wild!','This grass is hilarious!'],
 ['Bench! Dibs!','Sit-down break! I’ve earned it! I haven’t, but still!','I’m going to sit here and do absolutely nothing!','Ooh, wobbly!','Room for one. Me!'],
 ['This bench makes funny noises! Listen!','Ha! It wriggled! What a bench!','If I bounce, it squeaks!','I’m the queen of the bench!','I could sit here and hum all day. So I will!']],
-[...BURLONE],['salta','ritmo','doppia','gira','punta'],i=>.85+(i%4)*.07,['giravolta','salta','stira','tamburella','raccoglie'],i=>1.35+(i%4)*.08,i=>.8+(i%3)*.08);
+[...BURLONE].filter(k=>!FRASI2[k]),['salta','ritmo','doppia','gira','punta'],i=>.85+(i%4)*.07,['giravolta','salta','stira','tamburella','raccoglie'],i=>1.35+(i%4)*.08,i=>.8+(i%3)*.08);
+/* le altre sessanta: frasi tutte loro, e passo e peso secondo il carattere */
+for(const [L,forza,passo,peso] of [[PEGGIORI,i=>2+(i%4)*.1,i=>1.25+(i*7%5)*.06,i=>1.55+(i%3)*.1],[CRUDELI,i=>1.5+(i%5)*.09,i=>1.3+(i*7%6)*.05,i=>1.25+(i%4)*.09],[GENTILI,i=>.55+(i%5)*.08,i=>1.1+(i*7%6)*.05,i=>.7+(i%4)*.08],[ALLEGRE,i=>.85+(i%4)*.07,i=>1.35+(i*3%5)*.07,i=>.8+(i%3)*.09]])L.forEach((k,i)=>{const F=FRASI2[k];SCHEDE[k]=[F[0],F[1],passo(i),peso(i),F[2],F[3],F[4],F[5],'passo',forza(i),null,...F.slice(6)]});
 /** chi si siede: [arriva, da seduta]; per chi aveva già la sua scheda */
 export const SEDE={cenere:['Oh, my feet. The soup can stir itself.','Bit of a lump in this bench.'],marmo:['I’ll sketch it from here.','Hold still, hill.'],valanga:['Long climb. Short sit.','Snow by Sunday.'],trivella:['Boots off the clock.','Solid bench, this.'],vetro:['Somewhere cool, at last.','I can still see the kiln when I blink.'],alba:['A little rest between verses.','Even the bench has a note. Low one.'],vespro:['Just to the end of the chapter.','Chapter two, then.'],orologio:['I have allowed myself four minutes.','Three minutes left.'],rame:['My arms are ringing.','That tower needs a bigger bell.'],notte:['Nobody saw me. I’m not here.','Good view of all the windows.'],bilancia:['The court will take a recess.','The bench is, on balance, comfortable.'],ragno:['A throne of planks. It will do.','Something is squirming. Let it.'],corvo:['Sit, my darlings. We are waiting for news.','They tell me I’m sitting on someone. How rude of them.']};

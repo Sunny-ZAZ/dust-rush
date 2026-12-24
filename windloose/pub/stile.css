@@ -88,3 +88,5 @@ body:has(#menu:not([hidden])) :is(#pl,#sub,#big),body:has(#get:not([hidden])) :i
 @media(max-width:1100px) and (min-height:481px){.bv{width:min(30vw,440px);padding-left:20px}.bb .bt{padding:9px 16px;font-size:16px}.gu{gap:7px}.gu button{width:52px;height:52px}}
 /* il tasto per rimpicciolirsi: fuori dal gruppo, più grande e riconoscibile; l'area sensibile sborda di un dito */
 .ab.mini{box-shadow:inset 0 0 0 2px #8ff5e0,0 0 14px rgba(143,245,224,.28)}.ab.mini:after{content:"";position:absolute;inset:-9px;border-radius:50%}
+#rin{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:2px;padding:12px 40px;min-width:230px;border:1px solid #8ff5e0;border-radius:999px;background:rgba(9,32,40,.82);color:#eafffa;font:inherit;pointer-events:auto;touch-action:none;box-shadow:0 0 22px rgba(120,245,220,.35)}
+#rin.on{display:flex}#rin small{font-size:12px;opacity:.85}#rin b{font-size:21px;letter-spacing:.04em}#rin kbd{display:none}
