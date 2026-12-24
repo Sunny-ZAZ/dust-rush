@@ -60,7 +60,7 @@ tamburo:g(1.9,'sorriso',t=>({ra:[.45+.2*Math.max(0,S(t*12)),.1,-1.1],rf:[0,1.2,0
 civetta:g(2,'ironico',t=>({ra:[1.0,.6,-.95],rf:[0,2.25,0],la:[-.1,0,.75],lf:[0,-.5,0],s:[0,.14,.06],e:[-.02,-.30+.1*S(t*2),.18]})),
 trema:g(1.6,'sforzo',t=>({ra:[.3,.6,-1.1],rf:[0,1.9,0],la:[.3,-.6,1.1],lf:[0,-1.9,0],s:[-.12,.05*S(t*26),0],e:[-.08,.05*S(t*26),0]}))};
 const BASE={ra:[0,0,-1.24],la:[0,0,1.24],rf:[0,.35,0],lf:[0,-.35,0]};
-/* somma dolce di una posa sopra un'altra */const mesci=(b,o,k)=>{if(k<=0)return b;const q={...b};for(const n in o){const a=q[n]||BASE[n]||[0,0,0];q[n]=a.map((v,i)=>v+(o[n][i]-v)*k)}return q};
+/* somma dolce di una posa sopra un'altra */const mesci=(b,o,k)=>{if(k<=0)return b;const q={...b};for(const n in o){const a=q[n]||BASE[n]||[0,0,0];q[n]=[0,1,2].map(i=>{const v=+a[i]||0,w=o[n][i];return v+((Number.isFinite(w)?w:v)-v)*k})}return q};
 /** più gesti di fila, uno nell'altro. t dentro la sequenza */
 export const catena=(L,t,b={})=>{let T=0,q=b;for(const n of L){const G=GESTI_[n],u=t-T;if(u>-.05&&u<G.d+.4)q=mesci(q,G.p(Math.max(0,u)),ss(0,.4,u)*(1-ss(G.d,G.d+.4,u)));T+=G.d}return q};
 export const durata=L=>L.reduce((a,n)=>a+GESTI_[n].d,0),faccia=(L,t)=>{for(const n of L){if((t-=GESTI_[n].d)<0)return GESTI_[n].em}return null};

@@ -1,5 +1,5 @@
 // Che cosa fa, oltre a camminare, chi ha un minuscolo Traveller attaccato alla suola
-import {ss,PHONE,T} from './kit.js';import {SPARTITI} from './spartiti.js';import {catena,durata,GESTI_} from './mosse.js';import {ALTRE} from './gente2.js';import {suolo} from './world.js';import {GE} from './gesti.js';import {PASSANTI,attento} from './passanti.js';
+import {PORTE_} from './borgo.js';import {ss,PHONE,T} from './kit.js';import {SPARTITI} from './spartiti.js';import {catena,durata,GESTI_} from './mosse.js';import {ALTRE} from './gente2.js';import {suolo} from './world.js';import {GE} from './gesti.js';import {PASSANTI,attento} from './passanti.js';
 const pieghe=a=>({rt:[a,0,.02],rk:[-2*a,0,0],rp:[a,0,0],lt:[a,0,-.02],lk:[-2*a,0,0],lp:[a,0,0]});
 const S=Math.sin,TAU=Math.PI*2,piega=a=>({rt:[a,0,.02],rk:[-2*a,0,0],rp:[a,0,0],lt:[a,0,-.02],lk:[-2*a,0,0],lp:[a,0,0]});
 const rel=(g,a,b,la,o={})=>({k:'mi',rel:g,ref:g,ferma:1,alta:1,a,b,la,lb:la,fov:42,foc:2,molle:6,...o}),vicino=(g,a,b,o={})=>({k:'mi',rel:g,ferma:1,alta:1,a,b,la:'io',lb:'io',fov:44,molle:14,...o});
@@ -90,7 +90,7 @@ for(const k in SPARTITI){const L=SPARTITI[k][2].split(' '),ev=[];let t=.05;for(c
 /* e le sessanta nuove: il gesto proprio e due cose da fare, secondo il mestiere */
 {const C=['sbircia','macina','guarda','sfuria','fila','cannocchiale','martella','mappa'],B=['annaffia','raccoglie','legge','mescola','lume','fila','merenda','pesa'],A=['giravolta','salta','tamburo','cannocchiale','merenda'];ALTRE.forEach((c,i)=>{const P=i<30?C:i<50?B:A;MESTIERI[c.id]=['g_'+c.id,P[i%P.length],P[(i*3+1+(i/P.length|0))%P.length]]})}
 /* le porte delle case del villaggio: dove ci si ferma e da che parte si guarda */
-export const PORTE=[[-15,-3,1.25,1.1],[-12,-15,.75,.95],[15,-6,-1.2,1.05],[13,13,-2.4,1],[-13,14,2.3,1.15]].map(([x,z,r,k])=>({x:x+S(r)*3.15*k,z:z+Math.cos(r)*3.15*k,yaw:r+Math.PI}));
+export const PORTE=[[-15,-3,1.25,1.1],[-12,-15,.75,.95],[15,-6,-1.2,1.05],[13,13,-2.4,1],[-13,14,2.3,1.15]].map(([x,z,r,k])=>({x:x+S(r)*3.15*k,z:z+Math.cos(r)*3.15*k,yaw:r+Math.PI})).concat(PORTE_);
 /** ogni tanto la prossima tappa è casa propria (sempre la stessa per ciascuno, se non è lontanissima) */
 export const verso=a=>{a.nc=(a.nc||0)+1;a.porta=null;if(a.nc%3!=2)return null;let h=0;for(const c of a.n)h+=c.charCodeAt(0);const p=PORTE[h%PORTE.length];if(Math.hypot(p.x-a.p.x,p.z-a.p.z)>75)return null;a.porta=p;return[p.x,p.z]};
 const parte=(a,X,n)=>{const D=GESTA[n];a.fu=n;a.fa={n,t:0,D,ev:D.ev(a.n).slice(),y0:a.yaw,cam:D.cam?.(a.n)};X.fa=a.fa;return a.fa};
