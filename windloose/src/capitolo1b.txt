@@ -47,6 +47,28 @@ corallo pianto: She’d have done that. She waved at everyone. I don’t know ho
 > marea entusiasta: Hard to port! No, your other port!
 > io meraviglia: I can see it! There’s a line on the bottom! Like a path!
 > marea gioia: That’s her wake! Water remembers a good rower!
+-- minuscolo ; at=-20,112 ; o=Naia dice che il lago parla solo alle cose piccole
+> corallo dolce: The lake only talks to little things. It’s shy. Would you be little for a moment?
+== spalla6 ; cast=corallo ; mini=spalla ; at=-20,112
+* prima
+corallo meraviglia: Oh, look at you! You’d fit in a seashell!
+corallo dolce: Come up, if you like. It’s a better view from my shoulder.
+* sale
+io meraviglia: Everything’s so far away. Is this how birds feel?
+corallo dolce: Listen to the water. Low, then high. That’s it saying hello.
+io curioso: It’s saying a name. Is, something. Is it always the same one?
+corallo triste: Always. I used to think that it was only the waves.
+* fine
+io serio: It wasn’t the waves. It’s been calling her.
+corallo pianto: Then let’s light the way for her.
+* muto
+corallo dubbio: Shy, too? All right. I’ll look the other way.
+corallo sorriso: I wonder where that little thing went.
+* suola
+corallo choc: Oh, no! Was that a water beetle?
+corallo sollievo: I’ll rinse my shoe in the lake. Traveller? Where did you go?
+* sceso
+io risata: I was closer than you think. Ask your left shoe.
 -- luci ; o=Accendi i fanali lungo la rotta ; p=-30,66/-46,58/-70,60/-92,72/-100,90/-92,108
 > marea serio: A light for every page in the log. That’s the custom.
 > corallo dolce: She’d have liked this. She hated rowing in the dark.
@@ -169,6 +191,10 @@ trivella sorpresa: Mind my what?
 trivella risata: Well, I’ll be! No helmet, either!
 io ironico: Do you make them in my size?
 trivella dolce: I’ve got a thimble. Now grow, before I lose you in my turn-ups.
+* suola
+trivella dubbio: Big bug, that. Sorry, little fellow.
+trivella serio: I’ll scrape it off at the end of my shift.
+io ironico: It was, Dagny. It really was.
 * zitto
 trivella serio: Good solid floor, this. My grandfather laid it.
 -- lotta ; at=130,-96 ; w=sentinella,sentinella/sentinella,sentinella,medusa/sentinella,sentinella,sentinella,guscio ; o=Rompi l’assedio nella gola
@@ -326,6 +352,26 @@ io dolce: Your partner first. Then tell me.
 -- anelli ; p=10,16,-24/0,20,-10/-10,22,4/-18,22,20/-12,20,34/2,18,40/16,16,34/22,12,20 ; t=50 ; o=Segui Ophra sui tetti
 > notte ironico: Try to keep up. And do try not to jingle.
 > notte sorriso: Oh, you’ve done this before. Pity you can’t remember.
+-- minuscolo ; at=24,18 ; o=Ophra non dirà mai dov’è il nascondiglio: seguila di nascosto
+> notte ironico: This is as far as you go. A hideout’s only a hideout if nobody knows it.
+> io pensa: Nobody my size, she means.
+== passeggero ; cast=notte ; mini=spia ; at=24,18
+* prima
+notte serio: Good. Nobody behind me. Nobody’s ever behind me.
+io deciso: Nobody’s behind you, Ophra. Look lower.
+* ignara
+notte sorriso: Alone at last.
+* sente
+notte dubbio: There’s something under my shoe. Not worth stopping for.
+* giro
+notte pensa: Left at the crooked stone. Forty steps. Don’t look at the moon.
+notte triste: You always said I walked too loudly. You should hear me today.
+notte nostalgia: I still leave room for you on the path. Isn’t that silly? I don’t even know who I’m leaving it for.
+* ancora
+notte ironico: I know it’s you, Traveller. Fine. Come along, then.
+* fine
+io meraviglia: So this is where they kept it all.
+io dolce: I won’t tell anybody how I found it. Except her, one day.
 -- cerca ; o=Cerca il nascondiglio di Ophra ; p=30,18/38,6/42,22
 > notte serio: We hid the best things out here. She chose the places. I only ever remembered the digging.
 > io curioso: A pair of gloves. Two pairs. One’s much too small for you.
@@ -419,6 +465,18 @@ io deciso: No. That’s the one thing that nobody’s doing tonight.
 > tamburo entusiasta: I play, you answer! Don’t think! Thinking’s for flutes!
 > tamburo gioia: Ha! Look at their feet! They’re tripping over each other!
 > neve meraviglia: The whole eastern line has stopped. They’re listening.
+-- minuscolo ; at=18,-30 ; o=Passa sotto la marcia degli Immoti
+> tamburo serio: The big drum’s rolled right under their line. Nobody can get through that.
+> io deciso: Nobody tall.
+== marcia9 ; cast=tamburo ; mini=marcia ; at=18,-30
+* prima
+io paura: Three of them. All in step.
+tamburo deciso: Listen to me, not to them! Boom, and step! Boom, and step!
+io deciso: Boom. And step.
+* fine
+io gioia: Your drum’s safe, Kaito. They walked right over me!
+* sceso
+io ironico: It marched me straight to the drum. Very kind of it.
 -- cerca ; o=Porta i tamburi alle quattro porte ; p=26,-14/22,20/-6,30/-28,10/-24,-18
 > tamburo entusiasta: That’s the big one! Her name’s Martha! Hit her like you mean it!
 > io sforzo: She’s heavier than she looks!
@@ -521,6 +579,28 @@ io deciso: Go back down, Nadir. Draw it all. Draw every single one of them.
 -- eco ; at=4,-160 ; n=6 ; o=Apri il cancello del vento con la melodia ritrovata
 > io deciso: It’s Eirwen’s tune. And the forest’s. It was one song, all along.
 > io meraviglia: It’s opening!
+-- minuscolo ; at=0,-152 ; o=Il cancello si è aperto appena: ci passa solo qualcosa di piccolo
+> io paura: It’s stopped. That gap is no wider than my hand!
+> lampo entusiasta: Then be smaller than your hand! I’ll do the running!
+== cancello10 ; cast=lampo ; mini=cancello ; at=0,-152
+* prima
+lampo serio: There it is. I’ve hit it eleven times. It hits back.
+io deciso: It only stops big things. So throw me something small. Me.
+lampo entusiasta: I run, you jump! Don’t jump early! Don’t jump late!
+* ignara
+lampo dubbio: Ready? Traveller? Did you go without me?
+* sente
+lampo sforzo: Something’s stuck to my shoe! No time! Running!
+* corre
+lampo grido: Hold on! Here we go!
+lampo grido: Now would be good!
+* vola
+io grido: Four minutes early!
+* fine
+io gioia: I’m through! Zuri, I’m through!
+lampo gioia: Twelfth time lucky! Go and get them!
+* tardi
+lampo sforzo: Ow. Twelve.
 -- anelli ; p=4,34,-164/-10,38,-172/-18,42,-184/-10,46,-196/6,48,-200/18,46,-206/14,42,-214 ; t=60 ; o=Risali la corrente fino al Nodo
 > io sforzo: Higher! Come on! Higher!
 == legato ; cast=bro ; at=4,-206

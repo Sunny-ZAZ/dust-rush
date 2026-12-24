@@ -1,12 +1,12 @@
 // La storia giocata: episodi, obiettivi, compagni, battute durante il gioco. Il copione è in capitolo1a/b.txt
-import a from './capitolo1a.txt';import b from './capitolo1b.txt';
+import {GIOCA} from './passanti.js';import a from './capitolo1a.txt';import b from './capitolo1b.txt';
 import {V,TAU,cl,damp,PHONE} from './kit.js';import {leggi} from './capitolo.js';import {FILM} from './film.js';import {filmDi} from './monta.js';import {audio} from './audio.js';import {byId} from './data.js';import {PLACE,LAKE,collide,hAt,rayClear} from './world.js';import {luogo} from './regia.js';import {Anim} from './anim.js';
 import {lanterna,ricordo,specchio,campanella,anello,raggio,cerchio,carro,cippo,via} from './oggetti.js';
 export const EP=leggi(a+'\n'+b);const TOT=e=>e.s.length,ANG=a=>Math.atan2(Math.sin(a),Math.cos(a)),D2=(p,x,z)=>Math.hypot(p.x-x,p.z-z);
 const DOPO=(e,s)=>EP[e].s.findIndex(q=>q.id==s);
 export const trama=(g,o)=>{const {sc,find,spawn,rmF,npcs,hero,wings,solid,comp}=o;const S=()=>g.S;let run=null,passo=0,coda=[],prox=0,bk=null,att=0,occupato=0,tieni=0;const TR={corr:[],EP,get run(){return run}};
 let AT=null;const ep=()=>AT||EP[S().ep],ix=()=>AT?AT.i:S().st,st=()=>ep()?.s[ix()];TR.attiva=()=>!!AT||!!ep()&&!S().pausa;Object.defineProperty(TR,'att',{get:()=>AT});TR.fine=()=>S().ep>=EP.length;
-const nome=w=>w=='io'?'Traveller':w=='bro'?g.bro().n:w=='nadir'?'Nadir':byId[w]?.n||w,vid=w=>w=='io'?S().trav:w=='bro'?g.bro().id:w=='nadir'?'lino':w=='narra'?'n':w;TR.nome=nome;TR.vid=vid;
+const nome=w=>w=='io'?'Traveller':w=='bro'?g.bro().n:w=='nadir'?'Nadir':byId[w]?.n||w,vid=w=>w=='io'?S().trav:w=='bro'?g.bro().id:w=='nadir'?'lino':w=='narra'?'n':w;/* chi si è scelto all'inizio, letto sempre dal vivo */Object.defineProperty(GIOCA,'trav',{get:()=>S().trav||'lei',configurable:true});TR.nome=nome;TR.vid=vid;
 // ---------- battute mentre si gioca
 const di=(L,gap=.5)=>{for(const l of L)coda.push({...l,gap});const n=coda[0];if(n)audio.prepara([[n.t,vid(n.w)]])};
 const voci=()=>{if(bk&&g.T>bk.f)bk=null;if(!coda.length||g.cine||g.ult||g.paused||g.T<prox||audio.parla)return;const l=coda.shift();let d=l.t.length/14+1;bk={w:l.w,f:g.T+d};prox=g.T+d+l.gap;const me=bk;g.ui.sub(nome(l.w),l.t,d+.4);audio.voce(l.t,vid(l.w)).then(x=>{if(x>0&&bk==me){bk.f=g.T+x;prox=g.T+x+l.gap;g.ui.sub(nome(l.w),l.t,x+.5)}}).catch(()=>{});if(coda[0])audio.prepara([[coda[0].t,vid(coda[0].w)]])};
@@ -21,6 +21,7 @@ const bro=()=>npcs.find(n=>n.k=='bro');
 const broVia=()=>{const s=S();return !!AT||TR.attiva()&&(s.ep==7||s.ep==8||s.ep==9&&s.st<=DOPO(9,'nodo_d'))};
 /** cammina verso un punto; restituisce la distanza rimasta */
 const cammina=(n,x,z,v,dt)=>{const dx=x-n.p.x,dz=z-n.p.z,l=Math.hypot(dx,dz);const w=l<.25?0:Math.min(v,l*2.2);n.vv=damp(n.vv||0,w,7,dt);if(n.vv>.15&&l>.05){const t=Math.atan2(dx,dz);n.yaw+=ANG(t-n.yaw)*(1-Math.exp(-8*dt));n.y0=n.yaw;const ox=n.p.x,oz=n.p.z;n.p.x+=Math.sin(n.yaw)*n.vv*dt;n.p.z+=Math.cos(n.yaw)*n.vv*dt;for(const o of [g.me(),...npcs]){if(o==n||!o||o.via||g.mini&&o==g.me())continue;const x=n.p.x-o.p.x,z=n.p.z-o.p.z,l=Math.hypot(x,z);if(l<.56&&l>.001&&Math.abs(n.p.y-o.p.y)<1.5){n.p.x+=x/l*(.56-l);n.p.z+=z/l*(.56-l)}}const f=collide(n.p,.3,1.6);n.p.y=damp(n.p.y,f,18,dt);if(f-n.p.y>.5)n.p.y=f;n.vel=V((n.p.x-ox)/dt,0,(n.p.z-oz)/dt);n.fm=Math.hypot(n.p.x-ox,n.p.z-oz)<n.vv*dt*.25?(n.fm||0)+dt:0}else{n.vv=0;n.vel=null}n.h.root.rotation.y=n.yaw;return l};
+GIOCA.vicina=()=>!!bro()&&!broVia();
 const compagno=dt=>{const n=bro();if(!n)return;const v=broVia();if(v){n.via=1;return}if(n.via){n.via=0;n.lontano=1}
 if(!TR.attiva()){if(n.segue){n.segue=0;const p=find(2.4,4.6);metti(n,p.x,p.z,-2.4);n.s.off=0}return}
 if(!S().ep&&!S().st)return;n.segue=1;n.s.off=1;if(g.cine?.film||run?.guida==n)return;const m=g.me(),d=D2(n.p,m.p.x,m.p.z),dietro=()=>{const y=g.yawC,q=find(m.p.x+Math.sin(y)*7+1.5,m.p.z+Math.cos(y)*7);metti(n,q.x,q.z,Math.atan2(m.p.x-q.x,m.p.z-q.z))};

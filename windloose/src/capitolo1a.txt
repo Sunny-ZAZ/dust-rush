@@ -160,6 +160,10 @@ valanga pensa: On the ridge it was the bells. As if someone were untying the isl
 marmo triste: And who’d believe three women and a cold pot of tea?
 io choc: One rope at a time. I have to get out of here.
 io serio: Untied. Not broken. Untied.
+* suola
+marmo dubbio: Ugh! Did I just step on a beetle?
+marmo pensa: Sorry, little beetle. I’ll clean you off when I get home.
+io sollievo: And that’s how you cross a meadow without walking.
 * zitto
 marmo sorriso: Ah, there it is. What a lovely stone.
 -- lotta ; at=-40,30 ; w=medusa,guscio/medusa,medusa ; o=Libera l’ultimo picchetto
@@ -306,6 +310,29 @@ io deciso: Then let’s light it again. All of it. From the road to the tower.
 > filo paura: So somebody left-handed was lighting your lamps?
 > lanterna meraviglia: Alongside me. Every night. On the other side of the road.
 > io dolce: The road’s awake, Akari. All the way to the tower.
+-- minuscolo ; at=84,28 ; o=Recupera la chiave dei lampioni, finita in una fessura
+> lanterna triste: The lamp key! It’s gone down a crack. Nobody’s fingers are that thin.
+> io deciso: Mine can be.
+== chiave ; cast=filo,lanterna,bro ; mini=corsa ; at=84,28
+* prima
+io sorriso: Got it. Heavier than it looked from up there.
+lanterna curioso: Are we sure it fell here? Let’s walk up and down and look for it.
+io choc: No. No walking up and down!
+* passa
+io sforzo: That’s one!
+io sforzo: That’s two! She doesn’t even slow down!
+io grido: And that’s my own family!
+* via
+lanterna serio: No key here, either.
+* fine
+io gioia: Found it! It was right under your feet. So was I.
+lanterna choc: How long have you been standing there?
+bro risata: Next time, wear a bell.
+* suola
+lanterna dubbio: There’s something on my shoe.
+lanterna pensa: Traveller? Stay there, then. The lamps won’t light themselves.
+* sceso
+io ironico: Smooth ride. She lights every lamp on the way.
 -- difendi ; at=90,34 ; t=80 ; w=sentinella,guscio/medusa,medusa,guscio/sentinella,sentinella/guscio,guscio,medusa ; o=Proteggi la strada illuminata
 > lanterna deciso: Not one lamp! Do you hear me? They shan’t put out a single one!
 > io sforzo: Stay in the light! They hate it!
@@ -429,6 +456,10 @@ valanga sorpresa: Now the ground’s talking to me.
 valanga curioso: Oh. It’s you. You’ve shrunk in the cold.
 io ironico: It’s more of a talent than a condition.
 valanga risata: Up you come, then. I’ve lost count, and that’s your fault!
+* suola
+valanga dubbio: Three hundred and nine. Hm. Something’s stuck to my boot.
+valanga serio: Three hundred and twenty. Oh, it’s you, Traveller. Hold on. I’m not losing count again.
+io risata: Best guide on the ridge, and I had the best seat.
 * zitto
 valanga sorriso: Three hundred and eight. Good firm ground.
 == ulrica2 ; cast=valanga,neve ; at=-80,-114
@@ -538,6 +569,25 @@ alba pianto: I think I’ve been missing it.
 > io curioso: This piece is humming. Low, then high.
 > vetro meraviglia: They’re trying to fit back together by themselves. I’ve never seen that.
 > io deciso: That’s every piece. Breathe on it, Sylke.
+-- minuscolo ; at=-108,-26 ; o=Ascolta da vicino la sfera che ride
+> vetro curioso: There’s a laugh trapped in this one. It’s too quiet for ears our size.
+> io ironico: Then I’ll bring smaller ears.
+== sfera ; cast=vetro ; mini=biglia ; at=-108,-26
+* prima
+io meraviglia: It’s like standing next to the moon.
+io dubbio: Hello? Is somebody laughing in there?
+vetro choc: No, no, no! It’s rolling! Come back here!
+* lato
+io sforzo: Not today!
+vetro sollievo: Got it! Not a scratch. Where did you jump out from?
+vetro dolce: It’s still laughing. I think it enjoyed that.
+* ignara
+vetro grido: Slow down! You’re made of glass!
+* suola
+vetro dubbio: Eek! Was that an insect?
+vetro sforzo: Sorry, insect! No time! It’s still rolling!
+* sceso
+io risata: She never did catch it. I had a wonderful view.
 -- difendi ; at=-114,-34 ; t=90 ; w=medusa,medusa,medusa/sentinella,medusa/sentinella,sentinella,medusa/alfiere ; o=Proteggi la fornace mentre Sylke soffia
 > vetro serio: I only get one breath. I need it to be quiet.
 > io sforzo: Quiet! Right! We’ll fight very quietly!
