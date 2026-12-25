@@ -9,7 +9,8 @@ const NUDO=[[-.08],[-.03],[.05],[.13]].map(([z])=>V(0,0,z));
 export const pend=(x,z,f,l)=>{const u=suolo(x+f.x*.10,z+f.z*.10)-suolo(x-f.x*.10,z-f.z*.10),w=suolo(x+l.x*.045,z+l.z*.045)-suolo(x-l.x*.045,z-l.z*.045);return V(0,1,0).addScaledVector(f,-u/.20).addScaledVector(l,-w/.09).normalize()};
 /** caviglia più bassa possibile in (x,z) con il piede girato fq: la decide il punto di suola che tocca per primo */
 const quota=(H,s,x,z,fq,k,punta)=>{const P=H.pti?.[s+'_Foot'];if(!P)return suolo(x,z)+(H.suY||.142)*k;/* con la punta piegata le dita stanno in piano: comanda la base delle dita */let y=-1e9;for(let i=0;i<P.length;i++){if(punta&&i>6)break;const p=P[i];wp.copy(p).multiplyScalar(k).applyQuaternion(fq);y=Math.max(y,suolo(x+wp.x,z+wp.z)-wp.y)}return y};
-const piega=(b,ax,an)=>{if(Math.abs(an)<1e-4)return;b.parent.getWorldQuaternion(wq);const q=Q().setFromAxisAngle(ax,an);b.quaternion.premultiply(wq).premultiply(q).premultiply(wq.invert());b.updateWorldMatrix(false,true)};
+const rotazione=Q();
+const piega=(b,ax,an)=>{if(Math.abs(an)<1e-4)return;b.parent.getWorldQuaternion(wq);const q=rotazione.setFromAxisAngle(ax,an);b.quaternion.premultiply(wq).premultiply(q).premultiply(wq.invert());b.updateWorldMatrix(false,true)};
 /** a attore · c punto a terra · r quanto è alto il piede (0–1) · PO ritocchi · r2 quanto sarà alto fra un attimo: il peso si sposta prima di staccare */
 export const calca=(a,c,r,PO,r2,dt,nuovo)=>{const H=a.h,R=H.root,B=H.B,k=R.scale.x||1,h=(H.o.h||1)*k,/* attrito: la suola tiene finché può, poi scivola di colpo e si riaggancia */tw=(()=>{const w=PO?.tw||0,q=a.att_??={v:w,sl:0};if(nuovo||r>.02){q.v=w;q.sl=0;return w}const d=w-q.v;if(Math.abs(d)>.075)q.sl=1;if(q.sl){q.v+=d*(1-Math.exp(-26*Math.min(dt,.05)));if(Math.abs(w-q.v)<.014)q.sl=0}else q.v+=d*(1-Math.exp(-3*Math.min(dt,.05)));return q.v})(),y=a.yaw+tw,f=V(S(y),0,C(y)),l=V(C(y),0,-S(y)),yq=Q().setFromAxisAngle(Y1,y),P=a.pe&&!nuovo?a.pe:(a.pe={x:0,v:0,w:null,s:null,r}),fr=a.a.fr,dd=Math.min(dt,.05);
 const th=a.L1??=B.R_UpperLeg.getWorldPosition(V()).distanceTo(B.R_LowerLeg.getWorldPosition(V()))/k,sh=a.L2??=B.R_LowerLeg.getWorldPosition(V()).distanceTo(B.R_Foot.getWorldPosition(V()))/k,L=(th+sh)*k;
@@ -24,7 +25,11 @@ if(!P.s)P.s=casa.clone();const di=Math.hypot(P.s.x-casa.x,P.s.z-casa.z);if(!P.pa
 const D=V(P.s.x,0,P.s.z),qL=piede('L',D,al*2.5,1);D.y+=al+(PO?.h||0)*.9-(P.pa?0:S_[0]*.4*(1-(P.w??.3))*k);
 /* il peso: tutto sull'appoggio con il piede in aria, metà e metà quando preme, di più quando schiaccia forte */const su=Math.max(r,r2??r)>.03,wt=su?.06:cl(.30+.52*(PO?.av??.4),.2,.66)*(PO?.dietro>.3?.72:1);P.w=P.w==null?wt:damp(P.w,P.pa?.8:wt,su?11:13,dd);const w=P.w;
 const a1=D.clone().addScaledVector(f,.050).addScaledVector(l,-.050*h),a2=A.clone().addScaledVector(f,.010).addScaledVector(l,.070*h),p=a1.lerp(a2,w);
-/* il busto: indietro per bilanciare la gamba alzata, avanti con il colpo */R.rotation.set(0,y,0);R.updateMatrixWorld(true);const lift=Math.min(1,r*2.2);piega(B.C_Hips,f,-.075*lift+.05*(w-.3));piega(B.C_Spine,f,.060*lift-.04*(w-.3));const av=cl(P.x,-.3,1)*.15+.05*(1-lift)*w-.075*lift;piega(B.C_Hips,l,av*.35);piega(B.C_Spine,l,av*.65);if(B.C_Chest)piega(B.C_Chest,l,av*.3);if(B.C_Neck)piega(B.C_Neck,l,-av*.7);
+/* il busto: indietro per bilanciare la gamba alzata, avanti con il colpo */R.rotation.set(0,y,0);R.updateMatrixWorld(true);const lift=Math.min(1,r*2.2);piega(B.C_Hips,f,-.075*lift+.05*(w-.3));piega(B.C_Spine,f,.060*lift-.04*(w-.3));// Il torace segue il bacino, il collo compensa con un ritardo più breve.
+const anticipo=cl((r-(r2??r))*2,0,1)*ss(.015,.19,r);
+P.torace=damp(P.torace??P.x,P.x,15,dd);
+P.collo=damp(P.collo??P.torace,P.torace,21,dd);
+const av=.068*anticipo+cl(P.x,-.3,1)*.15+.05*(1-lift)*w-.075*lift;piega(B.C_Hips,l,av*.35);piega(B.C_Spine,l,av*.65);if(B.C_Chest)piega(B.C_Chest,l,av*.3+.16*(P.torace-P.x));if(B.C_Neck)piega(B.C_Neck,l,-av*.7+.12*(P.collo-P.torace));
 const hp=B.C_Hips.getWorldPosition(V()),jl=B.L_UpperLeg.getWorldPosition(V()).sub(hp),jr=B.R_UpperLeg.getWorldPosition(V()).sub(hp),alt=(F,j,q)=>{const e=Math.hypot(p.x+j.x-F.x,p.z+j.z-F.z);return F.y+Math.sqrt(Math.max(.05,(L*q)**2-e*e))-j.y};
 const tiro=.988-.010*lift;let py=alt(D,jl,tiro);const pr=alt(A,jr,.990);py=Math.min(py,pr+.5*ss(.02,.16,r));py-=(.062*cl(P.x,-.4,1.1)+.010*w)*k;P.y=P.y==null||nuovo?py:damp(P.y,py,30,dd);
 R.position.x+=p.x-hp.x;R.position.z+=p.z-hp.z;R.position.y+=Math.min(P.y,py+.03)-hp.y;R.updateMatrixWorld(true);
