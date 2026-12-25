@@ -131,16 +131,3 @@ body:has(#menu:not([hidden])) :is(#pl,#sub,#big),body:has(#get:not([hidden])) :i
 /* si gioca mentre la scena va avanti: tre gesti a destra, le uscite a sinistra, il centro resta libero */#film .sce.lati:not(:has(h2)) div:has(button:nth-child(4)){display:grid;grid-template-columns:auto auto;grid-template-rows:repeat(3,auto);justify-content:space-between;align-items:center;gap:10px;top:50%;bottom:auto;transform:translateY(-50%)}#film .sce.lati:not(:has(h2)) div:has(button:nth-child(4)) button{grid-column:2;min-width:0;width:min(178px,27vw);min-height:46px;height:auto;padding:6px 12px;font-size:16px;line-height:1.15;background:#0a1826c4}#film .sce.lati:not(:has(h2)) div:has(button:nth-child(4)) button:nth-child(1){grid-row:1}#film .sce.lati:not(:has(h2)) div:has(button:nth-child(4)) button:nth-child(2){grid-row:2}#film .sce.lati:not(:has(h2)) div:has(button:nth-child(4)) button:nth-child(3){grid-row:3}#film .sce.lati:not(:has(h2)) div:has(button:nth-child(4)) button:nth-child(n+4){grid-column:1}#film .sce.lati:not(:has(h2)) div:has(button:nth-child(4)) button:nth-child(4){grid-row:1}#film .sce.lati:not(:has(h2)) div:has(button:nth-child(4)) button:nth-child(5){grid-row:2}
 #hud.cade>*:not(#sub){opacity:0!important;pointer-events:none}
 /* sei o più scelte: quattro per riga, strette, in basso */#film .sce:not(.lati):not(:has(h2)) div:has(button:nth-child(6)){grid-template-columns:repeat(4,1fr);gap:8px 10px}#film .sce:not(.lati):not(:has(h2)) div:has(button:nth-child(6)) button:nth-child(n){grid-column:auto;font-size:15px;line-height:1.15;height:auto}
-
-/* WindLoose • Luce di marea */
-#tit:not(.k){background:linear-gradient(112deg,#06132191,transparent 46%,#07172544),linear-gradient(0deg,#041321bc,transparent 58%)}
-#tit h1{color:#fffaf0;text-shadow:0 2px 3px #00121e90,0 6px 28px #042033da;letter-spacing:-.03em}
-#tit .lg p{letter-spacing:.085em;color:#e3faf9}
-#lb{height:3px;background:#a4e7ef30}
-#lb i,#hp .bar i{background:linear-gradient(90deg,#50b9c9,#95ffed 74%,#fff5ce);box-shadow:0 0 9px #57f4e980}
-.acc{background:linear-gradient(122deg,#12293af5,#091624e8);border:1px solid #b1e6f04d;border-radius:4px 18px;box-shadow:0 14px 44px #01081154}
-#ch .bt:not(.o),.acc .bt:not(.o){background:linear-gradient(108deg,#ecdebc,#fff7df 48%,#ecd295);color:#142233;box-shadow:inset 0 0 0 1px #fffa}
-#ch .two button{border-radius:3px 20px;box-shadow:0 0 0 1px #ebce94,0 10px 24px #020e1a90}
-#mm canvas{box-shadow:0 0 0 1px #f7e1b0,0 0 0 4px #071222a0,0 0 0 5px #b4e6f14d,0 4px 12px #041e3280}
-#qs h4{color:#ffe5af;text-shadow:0 1px 4px #00111f,0 0 9px #00111faa}
-@media(max-height:480px){#tit .lg p{letter-spacing:.05em}}

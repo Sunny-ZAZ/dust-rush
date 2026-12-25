@@ -33,9 +33,4 @@ export const maniere=id=>{let h=2166136261;for(const c of id+'§')h=Math.imul(h^
 /* si alternano: una sua, una qualunque */const q=n=='s'?out:[0,3,1,4,2,5].map(i=>out[i]);const forza=n=='c'?1.22:n=='g'?.82:1.05,tempo=.86+.30*(f.ritmo-.84)/.36;return q.map((m,i)=>({n:m,M:MANIERE[m],v:tempo,k:forza*(.88+.24*(f.alt-.78)/.58),giro:(h>>>(3+i))&1}))};
 const BASE={ra:[.15,0,-1.12],la:[.15,0,1.12],rf:[0,.3,0],lf:[0,-.3,0]};
 /** posa e movimento a un istante. e: quanto è entrata nella maniera */
-export const maniera=(q,T)=>{const t=T*q.v,M=q.M,d=M.d,e=ss(0,.55,t)*(1-ss(d-.6,d,t)),s=q.giro?-1:1;return{fine:t>=d,e,t,y:(M.y?.(t)||0)*q.k,i:(M.i?.(t)??.03)*e+.03*(1-e),x:(M.x?.(t)||0)*e*s,g:(M.g?.(t)||0)*e*s,posa:b=>{const p=q.giro?scambia(M.p(t)):M.p(t),o={...b,...G(F,F),h:[0,0,0]};for(const n in p){const a=o[n]||BASE[n]||[0,0,0];o[n]=[0,1,2].map(i=>(+a[i]||0)+((p[n][i]||0)-(+a[i]||0))*e)}// Respiro e contro-rotazione del capo senza modificare bacino o appoggi.
-const fiato=.015*S(T*1.72)*e,carico=.044*e*s*cl(M.x?.(t)||0,-1,1);
-for(const [n,bend,tilt] of [['s',fiato,-carico],['e',-.6*fiato,.7*carico]]){
- const v=o[n]||[0,0,0];o[n]=[(v[0]||0)+bend,v[1]||0,(v[2]||0)+tilt]
-}
-return o}}};
+export const maniera=(q,T)=>{const t=T*q.v,M=q.M,d=M.d,e=ss(0,.55,t)*(1-ss(d-.6,d,t)),s=q.giro?-1:1;return{fine:t>=d,e,t,y:(M.y?.(t)||0)*q.k,i:(M.i?.(t)??.03)*e+.03*(1-e),x:(M.x?.(t)||0)*e*s,g:(M.g?.(t)||0)*e*s,posa:b=>{const p=q.giro?scambia(M.p(t)):M.p(t),o={...b,...G(F,F),h:[0,0,0]};for(const n in p){const a=o[n]||BASE[n]||[0,0,0];o[n]=[0,1,2].map(i=>(+a[i]||0)+((p[n][i]||0)-(+a[i]||0))*e)}return o}}};
