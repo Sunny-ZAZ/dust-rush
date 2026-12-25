@@ -1,10 +1,11 @@
 // Il calzolaio: che scarpe porta ciascuno, come sono fatte (si cuociono col personaggio) e com'è il disegno della suola (serve quando la si vede da sotto)
+import {SCARPE_R} from './regine.js';
 import {T,C,V,TAU,cl,ss,lerp} from './kit.js';
 import {SCARPE_} from './gente4.js';
 export const ALTO=.012;
 /* aperte: si vede la calza. alte: tengono il gambale */
 export const APERTE=new Set(['ciabatta','pantofola','sandalo','zoccolo','infradito']),ALTE=new Set(['stivale','anfibio','tacco']),CIABATTE=new Set(['ciabatta','pantofola','infradito']);
-const FISSE={bro:'stivale',lei:'stivale',lui:'stivale',menta:'sneaker',radio:'sneaker',pattini:'sneaker',lampo:'sneaker',pallone:'sneaker',origami:'zoccolo',te:'zoccolo',gatto:'sneaker',carillon:'ballerina',sapone:'pantofola',dadi:'sneaker',tamburo:'sneaker',rosa:'ballerina',profumo:'tacco',corvo:'tacco',ragno:'tacco',cura:'zoccolo',vetro:'zoccolo',binario:'anfibio',muro:'anfibio',trivella:'anfibio',valanga:'anfibio',sipario:'tacco',specchio:'tacco',semina:'sandalo',stella:'pantofola',
+const FISSE={...SCARPE_R,bro:'stivale',lei:'stivale',lui:'stivale',menta:'sneaker',radio:'sneaker',pattini:'sneaker',lampo:'sneaker',pallone:'sneaker',origami:'zoccolo',te:'zoccolo',gatto:'sneaker',carillon:'ballerina',lente:'stivale',sapone:'pantofola',dadi:'sneaker',tamburo:'sneaker',rosa:'ballerina',profumo:'tacco',corvo:'tacco',ragno:'tacco',cura:'zoccolo',vetro:'zoccolo',binario:'anfibio',muro:'anfibio',trivella:'anfibio',valanga:'anfibio',sipario:'tacco',specchio:'tacco',semina:'sandalo',stella:'pantofola',
 lattaia:'zoccolo',fornaia:'ciabatta',lavandaia:'ciabatta',pasticcera:'pantofola',sarta:'pantofola',bibliotecaria:'pantofola',ballerina:'ballerina',pescatore:'anfibio',boscaiolo:'anfibio',mugnaio:'zoccolo',fabbro:'anfibio',vasaia:'zoccolo',candelaia:'ciabatta',acrobata:'ballerina',pastora:'sandalo',erborista:'sandalo',
 malice:'tacco',viper:'tacco',scythe:'anfibio',ruin:'anfibio',venom:'ciabatta',dirge:'stivale',havoc:'sneaker',scorn:'zoccolo',wraith:'pantofola',bane:'anfibio',...SCARPE_};
 const GIRO=['stivale','anfibio','sneaker','ciabatta','tacco','zoccolo','anfibio','sandalo','stivale','sneaker'],LIEVI=['ciabatta','sneaker','ballerina','pantofola','sandalo','zoccolo','ciabatta','ballerina','sneaker','pantofola'],DURI='zanna fuliggine cenere jinx brine nettle slate rook sable hex tar flint wasp onyx cinder gravel snare ash thistle rust barb spite grit fang smoke shiv kestrel dusk storm knox blaze pike riot moth widow lynx sleet burr coal'.split(' '),

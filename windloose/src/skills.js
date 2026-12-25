@@ -1,3 +1,5 @@
+import {KIT5} from './skills5.js';
+import {W_R} from './regine.js';
 import {T,C,V,TAU,cl,ss,lerp,blade,grid,G,rng} from './kit.js';import {std as std2,met} from './skills2.js';import {KIT2} from './skills2.js';import {KIT3} from './skills3.js';import {KIT4} from './skills4.js';import {EL} from './data.js';import {hAt} from './world.js';
 // 12 abilità e 12 scatenamenti, nessuno uguale a un altro. c = contesto di battaglia fornito dal gioco
 const S=Math.sin,Co=Math.cos,rnd=(a=1)=>(Math.random()-.5)*2*a,gd=(p,dy=0)=>V(p.x,hAt(p.x,p.z)+dy,p.z);
@@ -53,7 +55,7 @@ ult(c){const Cs=[];for(let i=0;i<6;i++){const g=coil(1.4),a=i*TAU/6;g.position.c
 tick(t,dt){Cs.forEach((g,i)=>g.scale.setScalar(1.4*ss(1.2+i*.18,1.4+i*.18,t)*(1-ss(6.4,6.8,t))+.001));const top=i=>Cs[i%6].position.clone().add(V(0,3.45,0));if((n-=dt)<0&&t>2.4&&t<6.2){const big=t>5;n=big?.07:.16;const i=Math.random()*6|0;c.fx.bolt(top(i),top(i+1),c.col,.05,.22);if(big||Math.random()<.3){const p=gd(V(c.c.x+rnd(2),0,c.c.z+rnd(2)));c.fx.bolt(top(i),p,c.col,.08,.25);c.fx.burst(p,'#e0c0ff',8,6);c.fx.shake=big?.6:.2}}if(t>5&&t-dt<=5){c.flash(.4);c.fx.ring(gd(c.c),c.col,9,1);c.fx.sphere(gd(c.c,1),c.col,5,.9)}}}}}};
 const planeG=()=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([0,0,.5,-.32,.05,-.4,0,0,-.4, 0,0,.5,0,0,-.4,.32,.05,-.4, 0,0,.5,0,-.18,-.4,0,0,-.4, 0,0,.5,-.06,.0,-.4,0,-.18,-.4],3));g.computeVertexNormals();return g},plane3=c=>new T.Mesh(planeG(),std(c,{e:.5,r:.8}));
 const coil=()=>{const g=new T.Group(),br=new T.MeshStandardMaterial({color:'#d89a52',metalness:1,roughness:.3}),dk=new T.MeshStandardMaterial({color:'#3a3444',metalness:.7,roughness:.4});g.add(new T.Mesh(new T.CylinderGeometry(.42,.55,.3,20).translate(0,.15,0),dk),new T.Mesh(new T.CylinderGeometry(.16,.2,1.7,16).translate(0,1.1,0),dk));for(let i=0;i<9;i++)g.add(new T.Mesh(new T.TorusGeometry(.22,.035,8,24).rotateX(1.57).translate(0,.5+i*.15,0),br));g.add(new T.Mesh(new T.TorusGeometry(.42,.12,12,30).rotateX(1.57).translate(0,2.05,0),br),new T.Mesh(new T.SphereGeometry(.2,18,12).translate(0,2.4,0),std('#c08bff',{e:1.6})));g.traverse(q=>q.castShadow=true);return g};
-Object.assign(KIT,KIT2,KIT3,KIT4);
+Object.assign(KIT,KIT2,KIT3,KIT4,KIT5);
 // ---- armi
 export const WPN=[
 {id:'w_neve',w:'lancia',s:5,lim:1,for:'neve',n:'Raggio Superstite',d:'Dopo un’abilità, +24% ai danni di Gelo per 8 s.',c:'#bfeaff',m:'#eef4ff',atk:58,cr:.12},
@@ -79,6 +81,8 @@ export const WPN=[
 {id:'w_te',w:'teiera',s:5,lim:1,for:'te',n:'Ghisa di Mezzanotte',d:'+20% alle cure, +15% ai danni dell’abilità.',c:'#ff9a6a',m:'#d8a860',atk:55,cr:0.1,fx:{he:.2,sk:.15}},
 {id:'w_origami',w:'gru',s:5,lim:1,for:'origami',n:'Mille e Una',d:'+18% velocità dei colpi, +10% critico.',c:'#ffd97a',m:'#f0c878',atk:54,cr:0.19,fx:{sp:.18}},
 {id:'w_carillon',w:'chiavetta',s:5,lim:1,for:'carillon',n:'Carica Lenta',d:'I nemici fermi subiscono il 20% in più, +15% energia.',c:'#e08aff',m:'#e8c890',atk:56,cr:0.13,fx:{fermo:.2,en:.15}},
+...W_R,
+{id:'w_lente',w:'lente',s:5,lim:1,for:'lente',n:'Vetro Buono',d:'I nemici fermi subiscono il 25% in più, +12% energia.',c:'#9af0b0',m:'#e6bc62',atk:57,cr:0.12,fx:{fermo:.25,en:.12}},
 {id:'w_binario',w:'paletta',s:5,lim:1,for:'binario',n:'Via Libera',d:'Il quarto colpo fa il 55% in più.',c:'#a08aff',m:'#e0b860',atk:58,cr:0.12,fx:{q4:.55}},
 {id:'s1',w:'spada',s:5,n:'Ago Maestro',d:'Il quarto colpo della sequenza fa il 40% in più.',c:'#6fffd6',m:'#f0be72',atk:52,cr:.08},
 {id:'s2',w:'spada',s:4,n:'Filo di Rientro',d:'+10% attacco.',c:'#8fd0ff',m:'#cfd6e0',atk:38,cr:.04},

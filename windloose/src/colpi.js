@@ -1,4 +1,5 @@
 // Le sequenze d'attacco: ognuno combatte a modo suo. I colpi sono riprese vere; l'istante del contatto è misurato, non indovinato (tools/scenari picchi2)
+import {SEQ_R} from './regine.js';
 import {CLIPS,FAM} from './anim.js';
 /** ripresa, inizio, contatto, fine · peso 0 svelto 1 medio 2 pesante · inclinazione della scia (null = affondo) · passo avanti (m) */
 const G_={affondo:['sword_regular_c',.12,.67,1.2],ginocchio:['fixing_kneeling',.2,.5,.8],largo:['two_handed_horizontal_swing',.15,.50,1.1],indietro:['dodge_back',.05,.40,.8],incrocio:['sword_regular_b',.02,.27,.57]};
@@ -18,13 +19,13 @@ na:['two_hand_blast',0,.18,.50,0,null,,,,G_.affondo],nb:['two_hand_blast',0,.18,
 ea:['overhandthrow',.05,.36,.9,0,1.2,,,,G_.affondo],eb:['~overhandthrow',.05,.36,.9,0,-1.2,,,,G_.incrocio]};
 const TEMPI=[[.13,.21],[.19,.27],[.27,.40]];
 /** arma → sequenza. Lettere: riprese qui sopra. Cifre: gesti della famiglia. L'ultimo chiude */
-const SEQ={spada:'C D B E F',lui:'A B H D G F',cazzuola:'A j B P Q',martelletto:'i A i H F',paletta:'A B G H E',martello:'P M j Q',chiave:'A I P g',
+const SEQ={...SEQ_R,spada:'C D B E F',lui:'A B H D G F',cazzuola:'A j B P Q',martelletto:'i A i H F',paletta:'A B G H E',martello:'P M j Q',chiave:'A I P g',
 lancia:'K M K N P',mestolo:'M i L O Q',arpione:'K K L f',canna:'L K O N P',trivella:'K N K j Q',pennello:'H M O I N',forcone:'K L P K Q',lanterna:'L M O N P',sporaio:'M i O P',lenza:'l L M O l',vessillo:'O K M O P',
 timone:'P M O Q',falce:'P N O M f',ancora:'P Q P g',pala:'M P j Q',
 fuso:'H J I J G',bastone:'J H O I G',ombrello:'J H K I G',righello:'A H I J F',antenna:'J J H K E',chiavetta:'H J I A F',
 lancette:'a b J c d',cesoie:'d a b c d',piccozze:'i a j d',carte:'e a b e d',lamine:'a b V c d',cerchi:'b c O a d',scalpelli:'i a i b d',piume:'a J b c J d',ventagli:'b a O c d',lame:'a b c d',
 guanti:'T S T R V P',artigli:'a R b X d',bacchette:'i T i R g',
-arpa:'ma mb nc 1 o',globo:'mc ea nb 3',libro:'ma mb 1 na o',affumica:'nc ea nb 3',scacchi:'mb na eb nc 3',aquilone:'ea l eb mc 3',crocetta:'mb ma nc na 3',bilancia:'mc 1 na nb 3',dadi:'ea mb eb l 3',bolle:'na mc nc nb 3',ampolla:'ea eb nc o',specchio:'nc na 0 mb 3',teiera:'ma ea 1 nb 3',gru:'mb nc ea 1 o',mantice:'na nc nb 3',archi:'mb ma 1 mc 3',
+arpa:'ma mb nc 1 o',globo:'mc ea nb 3',libro:'ma mb 1 na o',affumica:'nc ea nb 3',scacchi:'mb na eb nc 3',aquilone:'ea l eb mc 3',crocetta:'mb ma nc na 3',bilancia:'mc 1 na nb 3',dadi:'ea mb eb l 3',bolle:'na mc nc nb 3',ampolla:'ea eb nc o',specchio:'nc na 0 mb 3',lente:'mc na nb 0 3',teiera:'ma ea 1 nb 3',gru:'mb nc ea 1 o',mantice:'na nc nb 3',archi:'mb ma 1 mc 3',
 arco:'pa pc pd s X pb',telescopio:'pb pa X pd q',razzo:'pc pd pa pb'};
 const M=new Map();
 /** la sequenza di chi combatte: [{moc|k, hit, len, peso, incl, ultimo}] */

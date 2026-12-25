@@ -1,3 +1,4 @@
+import {CH_R} from './regine.js';
 // I 38 compagni arrivati dopo. Un mestiere a testa: da lì vengono abito, oggetto e modo di combattere
 export const CH2=[
 // ---- limitati
@@ -50,4 +51,7 @@ export const CH2=[
 {id:'marmo',n:'Blythe',t:'Scultrice di giganti',s:4,el:'luce',w:'scalpelli',f:1,face:'shibu',hair:'dark',extra:26,elen:.55,hc:['#6a6058','#d4c8b8','#ffffff'],eye:['#7a5a2c','#fff0c8'],a:'#a4583c',b:'#efe8dc',lin:'#4a6a7a',leg:'#5a5048',boot:'#6a4028',gem:'#ffe6b0',metal:'#d8c8a8',pat:1,sl:'armor',skirt:'pants',coat:0,shoulder:0,collar:0,chest:0,chain:0,pin:0,h:1.03},
 {id:'vessilli',n:'Rowena',t:'Portabandiera dell’alba',s:4,el:'brace',w:'vessillo',f:1,face:'vita',hair:'twin',hc:['#7a2c1c','#f08a4a','#ffe6a8'],eye:['#9a2c1c','#ffe08a'],a:'#b8283a',b:'#fbf0dc',lin:'#e8b040',leg:'#fbf0dc',boot:'#7a2028',gem:'#ffb04a',metal:'#f0c060',pat:8,sl:'long',skirt:'code',coat:0,shoulder:2,chest:0,chain:0,h:1.02},
 {id:'pallone',fr:6,n:'Otto',t:'Aeronauta per sbaglio',s:4,el:'vento',w:'mantice',f:0,hair:'dark',hc:['#4a2c1c','#a0623a','#ffe0a0'],eye:['#2a6a5a','#d0ffe8'],a:'#8a5a34',b:'#f2e4c8',lin:'#3a8a8a',leg:'#4a4a3c',boot:'#4a2e20',gem:'#7af0c8',pat:2,sl:'long',skirt:'pants',coat:0,shoulder:0,collar:0,chest:0,chain:0,pin:0,h:.96},
-{id:'corvo',n:'Morrigan',t:'Ambasciatrice dei corvi',s:4,el:'ombra',w:'piume',f:1,face:'dark',hair:'long',extra:34,elen:.8,hx:'ciuffo',hc:['#0c1014','#26343c','#6a8aa8'],eye:['#7a1c3a','#ffd070'],a:'#1a2028',b:'#4a5a6a',lin:'#a88ad8',leg:'#1c2026',boot:'#14181c',gem:'#b88aff',metal:'#b8c0cc',pat:5,sl:'bell',skirt:'gown',coat:0,shoulder:0,collar:0,chest:0,chain:0,pin:0,h:1.03}];
+{id:'corvo',n:'Morrigan',t:'Ambasciatrice dei corvi',s:4,el:'ombra',w:'piume',f:1,face:'dark',hair:'long',extra:34,elen:.8,hx:'ciuffo',hc:['#0c1014','#26343c','#6a8aa8'],eye:['#7a1c3a','#ffd070'],a:'#1a2028',b:'#4a5a6a',lin:'#a88ad8',leg:'#1c2026',boot:'#14181c',gem:'#b88aff',metal:'#b8c0cc',pat:5,sl:'bell',skirt:'gown',coat:0,shoulder:0,collar:0,chest:0,chain:0,pin:0,h:1.03},
+{id:'lente',n:'Quilla',t:'Custode del Giardino Smisurato',s:5,lim:1,el:'vento',w:'lente',f:1,face:'vivi',hair:'side',braid:1,blen:.62,bun:0,hx:'corona',hc:['#7a3f1e','#d98a4a','#ffe6b4'],eye:['#2c7a4a','#e4ffcf'],a:'#4f8f5a',b:'#fdf3de',lin:'#f2b53c',leg:'#f7ecd6',boot:'#8a4a2c',gem:'#9af0b0',metal:'#e6bc62',pat:4,sl:'puff',skirt:'balze',coat:0,shoulder:0,collar:0,chest:0,chain:0,low:1,pin:0,h:.98},
+// ---- le regine
+...CH_R];

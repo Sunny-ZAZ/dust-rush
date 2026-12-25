@@ -1,5 +1,6 @@
 /* Disegna le tavole dei richiami: posa dinamica, vento, nastro di stoffa. Ogni tavola esce in quattro passate
    (colore piatto, luce, materiali, profondità) che tools/dipingi.py trasforma in un'illustrazione. */
+import {POSE_R} from './regine.js';
 import {T,C,V} from './kit.js';import {hero} from './eroe.js';import {CH,byId,EL} from './data.js';import {Anim,FAM,DUE,GRIP,keepOut} from './anim.js';import {weapon} from './weapons.js';import {WPN} from './skills.js';
 const Q=new URLSearchParams(location.search),W=1600,H=900,SS=1.25;
 /* ossa come in anim.js: x avanti, z apre il braccio. Ogni posa ha anche giro del corpo, inclinazione e inquadratura */
@@ -14,7 +15,7 @@ slancio:{h:[-.05,-.25,-.14],s:[0,-.15,0],c:[.05,-.2,0],n:[0,.15,0],e:[.05,.3,-.0
 offerta:{h:[.06,0,0],s:[.06,.05,0],c:[.08,.05,0],e:[-.14,0,.06],ra:[.95,.1,-.60],rf:[.1,.55,0],la:[.80,-.1,.62],lf:[.1,-.60,0],rt:[.35,0,.05],rk:[-.80,0,0],rp:[-.7,0,0],lt:[.02,0,-.04],lk:[-.25,0,0],lp:[-.75,0,0],g:[.22,0,-.05]}};
 const PN=Object.keys(P);
 /* scelta a mano: che posa, da che lato, se l'arma è in mano */
-const SCELTE={neve:['volo',1],notte:['giro',1],corallo:['sospesa',1],drago:['giro',1],miele:['offerta',0],ragno:['quiete',0],vetro:['sospesa',0],luna:['volo',1],scacco:['quiete',0],stella:['offerta',0],orologio:['slancio',1],rosa:['giro',1],marea:['affondo',1],sipario:['offerta',0],valanga:['affondo',1],lampo:['slancio',1],valzer:['quiete',1],trivella:['salto',1],inchiostro:['giro',1],bilancia:['sospesa',0],te:['quiete',0],origami:['volo',0],carillon:['sospesa',0],binario:['slancio',1],lei:['volo',0],lui:['volo',0]};
+const SCELTE={...POSE_R,neve:['volo',1],notte:['giro',1],corallo:['sospesa',1],drago:['giro',1],miele:['offerta',0],ragno:['quiete',0],vetro:['sospesa',0],luna:['volo',1],scacco:['quiete',0],stella:['offerta',0],orologio:['slancio',1],rosa:['giro',1],marea:['affondo',1],sipario:['offerta',0],valanga:['affondo',1],lampo:['slancio',1],valzer:['quiete',1],trivella:['salto',1],inchiostro:['giro',1],bilancia:['sospesa',0],te:['quiete',0],origami:['volo',0],carillon:['sospesa',0],lente:['offerta',1],binario:['slancio',1],lei:['volo',0],lui:['volo',0]};
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 /* tre strisce di stoffa che il vento porta via: partono dalla vita, girano dietro e si aprono di lato, torcendosi */
 const nastro=(el,seed,k=1,arma)=>{const G=new T.Group(),a=C(EL[el].c),b=C(EL[el].d),w=C('#ffffff'),t=new T.Color(),R=i=>{const x=Math.sin(seed%997*12.9+i*78.2)*43758.5;return x-Math.floor(x)};

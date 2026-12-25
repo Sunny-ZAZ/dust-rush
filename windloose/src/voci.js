@@ -1,5 +1,6 @@
+import {VO_R} from './regine.js';
 // Battute in inglese. Per ognuno: [scatenamento, abilità, presentazione]; poi timbro, tono, velocità.
-export const VO={
+export const VO={...VO_R,
 lei:['The wind knows the road. I only follow it.','With me!','I don’t remember where I come from. But the wind keeps calling me by name.',3,1,1],
 lui:['If the wind stops, I’ll push it myself.','Move!','No memory, no map. Still, my feet seem to know the way.',16,1,1],
 neve:['As long as one light still turns, no one is lost.','Stand in the light.','I keep the lighthouses nobody looks at anymore. Eirwen. Come in from the cold.',21,.98,.92],
@@ -52,6 +53,7 @@ funi:['The net? I gave it away.','Up we go!','Sora! Rule one: never look down. R
 cura:['Breathe in. Good. Now stop.','This may sting.','Doctor Silas, night shift. You’re not dying. Not on my watch.',24,1,.98],
 te:['Sit. The water is ready, and so am I.','Mind the steam.','Suyin. I keep a tea house that only opens at midnight. You look like someone who’s been walking a long time.',21,1,0.95],
 origami:['One sheet. A thousand wings.','Fold, and fly!','Orie. I fold paper cranes. The others laugh, right up until they take off.',10,1,1],
+lente:['Hold still. This won’t take a moment. You will.','Pocket-sized!','Quilla. I keep the garden. You can put me down if I get too excited, but you’ll have to catch me first.',2,1,1],
 carillon:['Wind me one last time.','Watch me turn!','Odette. I danced inside a music box for a very long time. The spring broke. I didn’t.',3,1,1],
 binario:['Eleven fifty-nine. Stand clear of the tracks.','Right on time.','Alden, last conductor on the night line. Tickets, please. Oh, I’m joking. Get on.',12,1,1],
 fungo:['Careful where you step. They’re waking up.','Up you go!','Tove! I study mushrooms. This one’s safe, this one’s safe, and that one, please put that down.',4,1,1],

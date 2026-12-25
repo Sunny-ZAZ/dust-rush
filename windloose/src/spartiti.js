@@ -1,4 +1,5 @@
 // Lo spartito di ciascuno: piede | braccia | gesti | come si siede. La chiave di lettura è in mosse.js
+import {SPARTITI_R} from './regine.js';
 import {MOSSE_} from './gente4.js';
 export const SPARTITI=Object.fromEntries(`malice l1.2 S1.7 o3 w1 p1.6 g4 S1.9 o2|naso|unghie no ride|1.6 .5 w1 B2 i1 B1 w2
 viper p1.4 r3 g2 l.8 p1.7 r2 o3 S1.8|gonna|zitto civetta ride|1.7 .3 w3 c1 B1 w2 B1
@@ -152,13 +153,15 @@ pattini a4 u.7|bilico|onda inchino stira|1.0 .8 d2 w1 c1
 razzo S1.1 b1 S1.1|alte|evviva pugno tamburo|.8 1.5 b1 B1 d1
 mulino S1.15 g2 w.5|tasche|asciuga orecchio collo|1.2 1.2 i1 b1 d1
 gatto u.7 l.5 u.7 g1|nuca|stira capelli unghie|1.3 .4 w3 i1
+lente h1.4 S1.5 g3 h1 S1.6|alte|evviva applaude dito|.85 1.3 B1 b3 d1
 carillon t.7 o1 t.7 o1|danza|inchino onda|1.25 .4 d1 i1 d1
 filo S.9 r1 t.7|dito|cornice spalle trema|1.05 .9 c1 b2 d1
 ancora S1.2 r1 w.6|fianchi|lontano muscoli|1.15 1.4 d1 i1 B1
 muro S1.3 w.9 t.8|conserte|polvere nocche|1.25 1.6 w1 B1
 cura p.85 w1|mento|orecchio mento|1.35 .5 i1 c1 b1
 bro S.9 t.9|fianchi|ride piega dito|1.05 1.0 w1 b2
-${MOSSE_}`.split('\n').map(r=>{const i=r.indexOf(' ');return[r.slice(0,i),r.slice(i+1).replace('onda_','aperte').split('|')]}));
+${MOSSE_}
+${SPARTITI_R}`.split('\n').map(r=>{const i=r.indexOf(' ');return[r.slice(0,i),r.slice(i+1).replace('onda_','aperte').split('|')]}));
 
 /* la chiusa di ciascuno: un'apertura, un colpo e un congedo. Cinquecentododici combinazioni, nessuna usata due volte */
 const APRE=['z1','f2','y2','d1','q1','A1','T2','x1'],COLPO=['S1.5','g2','j1','T1','b3','k4','i1.5','c3'],CONGEDO=['z1','w1','A1.2','h2','q.9','d1','o2','p1.2'],TUTTI=Object.keys(SPARTITI);

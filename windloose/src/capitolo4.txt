@@ -1,0 +1,364 @@
+# La tazza e il gigante | Teacup Country | la Misura | 10
+-- parla ; npc=cenere ; at=-2,12 ; o=Maeve ha perso qualcosa di molto difficile da perdere
+> cenere rabbia: Traveller! Somebody’s stolen my soup pot. The big one. The one that two men can’t lift!
+== pentola41 ; cast=cenere,bro ; at=-2,12
+* largo
+io dubbio: Nobody steals a pot that size, Maeve.
+cenere rabbia: Well, somebody has! I turned round for the pepper, and where there was a pot, there was this.
+* tace bro curioso
+bro meraviglia: It’s a pot. It’s your pot. It’s the size of a walnut.
+io choc: It’s still boiling.
+cenere serio: A hundred and ten people for supper, and I can feed one ladybird.
+bro serio: I know what does that. I know exactly one thing that does that.
+io colpa: It wasn’t me! I only ever do it to myself!
+bro ironico: I know. I’m usually standing on the evidence.
+cenere dubbio: There was a smell, too. Tea. And cut grass.
+-- cerca ; p=14,20/26,34/14,60/10,96 ; o=Cerca altre cose diventate minuscole
+> io curioso: A bench. A whole bench, no longer than my thumb.
+> bro choc: That’s a cart. With a very small, very angry carter in it.
+> io meraviglia: They’re in a line. Somebody dropped them, like crumbs.
+> bro serio: Or picked them up in a hurry. The line goes south.
+-- segui ; npc=bro ; path=10,130/6,170/2,214/16,262 ; o=Segui {bro} oltre il vecchio orlo
+> bro meraviglia: This used to be the edge. You could sit here and dangle your feet over nothing.
+> io dolce: The land grew back.
+> bro dubbio: Land doesn’t grow back. Somebody pulled it.
+> io curioso: Is that a mushroom, or a house?
+-- lotta ; at=22,296 ; w=guscio,guscio,sentinella/razza,razza,guscio ; o=Gli Immoti brucano fiori alti come torri
+> bro grido: Everything’s enormous here! Even the grass is looking down on me!
+> io ironico: Welcome to my life!
+-- parla ; npc=lente ; at=2,372 ; o=Qualcuno, laggiù, misura una margherita con un nastro
+== quilla41 ; cast=lente,bro ; at=2,372
+* largo
+lente gioia: Eleven feet, two inches! Oh, well done, you! Well done!
+io dubbio: Are you talking to the daisy?
+lente entusiasta: Somebody has to. It’s been trying ever so hard.
+* tace lente meraviglia
+lente meraviglia: Oh. Oh, it’s you. You’re the one who goes small.
+bro sospetto: How do you know that?
+lente gioia: Everybody knows! The Traveller, who folds up like a letter! I’ve got drawings. I’ve got a whole drawer of drawings!
+io paura: A whole drawer.
+lente entusiasta: I’m Quilla. I keep the garden. Would you do it now? Please? Just once? I’ve got a teacup ready.
+io dubbio: A teacup.
+lente sorriso: It’s been washed.
+bro serio: Did you take a soup pot, Quilla?
+lente dolce: I didn’t take it. I looked after it. It was so big, and so heavy, and it was going to be dropped one day. Now it can’t ever be.
+-- minuscolo ; at=-6,384 ; o=Diventa minuscolo e guarda dove finiscono le cose
+> io deciso: I’ll have a look round. Keep her talking.
+> bro ironico: I don’t think that’s going to be the hard part.
+== bottone41 ; cast=lente,bro ; mini=lunga ; at=-6,384 ; giro=1 ; apre=h1 S1.6 w.7|evviva|i|entusiasta ; chiude=c3 S1.8 g4|@victory|a|risata
+* prima
+io meraviglia: They’re all here. Benches, carts, a whole hen house. All in a row, with labels.
+lente gioia: He’s done it! He’s done it! Where is he? Nobody move! I’ll find him!
+io paura: She’s jumping up and down. She’s jumping up and down, and she’s looking the wrong way!
+* colpi
+lente entusiasta: Is he here? No! Is he here? No! Oh, this is the best day!
+io sforzo: He is there! He is very much there!
+lente risata: I felt something squish! It’s lucky, that! It’s always lucky!
+lente gioia: Again! For luck! And once for the daisy!
+bro serio: Quilla. Your left foot.
+lente entusiasta: It’s a good foot, isn’t it? It’s ever so quick! Watch!
+lente gioia: And twist, and twist, and twist! That’s how you plant a bulb!
+io sforzo: I’m not a bulb!
+lente risata: It talks! The ground talks to me when I’m happy!
+* via
+lente sorriso: Oh, I must have scared him off. I’m told I’m a lot.
+* fine
+io sforzo: She’s a lot.
+io serio: Forty labels. And there’s one with nothing next to it. It says, “Traveller”.
+== etichetta41 ; cast=bro,lente ; at=-6,384
+bro sospetto: She’s made you a label.
+io pensa: In very nice handwriting.
+bro serio: That’s not the nice part.
+narra: And from the round window of a teapot, a lamp came on, no bigger than a grain of rice.
+
+# Il cassetto delle persone | A Drawer of People | il Cassetto | 16
+-- parla ; npc=bro ; at=14,398 ; o=Decidi come entrare nella Teiera
+== piano42 ; cast=bro ; at=14,398
+bro serio: Rule one. You don’t go small unless I’m looking.
+io ironico: You’re usually looking somewhere else.
+bro ironico: Rule two. If I’m looking somewhere else, that’s your fault.
+* tace bro serio
+bro dolce: I mean it. She isn’t like the Cinder girls. They want to squash you. She wants to keep you.
+io pensa: Which is worse?
+bro serio: Squashed people come home for supper.
+-- cerca ; p=22,414/-4,418/-10,398/20,392 ; o=Ispeziona la Teiera da fuori
+> io curioso: A saucer of water by the door. For something with very small paws.
+> bro meraviglia: Look at the spout. There’s a rope ladder. It’s made of one hair.
+> io dubbio: The curtains are postage stamps.
+> bro serio: She drinks out of a thimble. She wants to be small as well.
+-- minuscolo ; at=6,418 ; o=Passa sotto la porta della Teiera
+> io deciso: There’s a gap under the door. Give me two minutes.
+> bro serio: One.
+== cassetto42 ; cast=fornaia,fabbro ; at=6,420
+* buio
+narra: It was warm inside the teapot. There were drawers from the floor to the lid, and every one had a little brass handle, and every one was breathing.
+io meraviglia: Hello? Is somebody in there?
+fornaia paura: Shh! She’ll want to tuck us in again!
+io choc: Hazel? That’s where the baker went?
+fornaia serio: Three days! In a matchbox! With a biscuit the size of a mattress! It was nice for the first day.
+fabbro serio: She dusts us. Every evening. With a paintbrush.
+io dolce: Has she hurt anybody?
+fornaia dubbio: Not on purpose. She’s ever so sorry afterwards. She’s ever so sorry a lot.
+-- minuscolo ; at=0,420 ; o=Torna fuori prima che rientri
+> io paura: That’s the kettle. She’s coming back for the kettle!
+== zerbino42 ; cast=lente ; mini=lunga ; at=0,420 ; giro=2 ; apre=w1.2 S1.5 g3|capelli|i|sorriso ; chiude=S1.7 g5 w1.2|@singing|b|gioia
+* prima
+io sforzo: Nearly there. Mat. Step. Grass. Just the mat.
+lente sorriso: Home again, home again. Wipe your feet, Quilla. You’ll wake the drawers.
+io paura: Not the mat. Please, not the mat.
+* colpi
+lente gioia: Left foot! Heel and toe! There’s mud on that one!
+lente dolce: Right foot! Oh, you’re worse. Look at you. Scrub, scrub, scrub.
+io sforzo: I’m wearing your garden!
+lente pensa: It’s lumpy today. I’ll have to beat it later. With a stick.
+io grido: Don’t beat it later! It’s fine! It’s a lovely mat!
+lente sorriso: Mother always said, you can tell a good house by its mat. This one squeaks.
+lente gioia: Squeak! Oh, it does! Again! Squeak, squeak, squeak!
+lente risata: That’s the cleanest my boots have ever been!
+lente dolce: Thank you, mat. You’re my favourite mat.
+* via
+lente sorriso: Now, then. Who wants a story?
+* fine
+io sforzo: Favourite. I’m her favourite.
+io serio: There are thirty-one people in there. And she reads to them.
+== conta42 ; cast=bro ; at=14,398
+bro rabbia: That was four minutes.
+io colpa: I was the mat.
+* tace bro risata
+bro risata: You were the mat!
+io ironico: I’m glad one of us is having a nice time.
+bro serio: Thirty-one people. We can’t break the drawers. If she’s frightened, she’ll sit down. And that’s thirty-one people and a chair.
+io deciso: Then we don’t frighten her. We ask her for tea.
+
+# Tè per due, e uno | Tea for Two, and One | la Zolletta | 17
+-- parla ; npc=te ; at=34,428 ; o=Serve qualcuno che sappia di tè
+== suyin43 ; cast=te,bro ; at=34,428
+te serio: You want me to distract a woman with tea.
+io serio: For an hour.
+te dubbio: Tea isn’t a distraction. Tea is what’s left when you take the distractions away.
+bro ironico: Can it be a bit of a distraction?
+te sorriso: For an hour, I could make it a flood.
+-- cerca ; p=40,440/54,462/36,470/12,476 ; o=Raccogli foglie grandi come lenzuola
+> te serio: That one. No, the one behind it. That one’s sulking.
+> io sforzo: It’s bigger than my bed!
+> te dolce: Then it’ll be a strong cup. Good.
+-- lotta ; at=46,484 ; w=mantide,guscio/razza,razza,sentinella/mantide,mantide ; o=Le mantidi vogliono le foglie: fermale
+> te serio: Mind the leaves, please. You may be as rough as you like with the rest.
+== invito43 ; cast=lente,te,bro ; at=-34,466
+* largo
+lente meraviglia: For me? You’ve come to have tea with me? In my cup?
+te serio: Beside it, I think. It’s eleven feet across.
+lente gioia: Nobody’s ever come on purpose! People only come when they’ve lost something!
+* tace lente triste
+lente triste: They always want it back.
+io dolce: Who did you lose, Quilla?
+lente dubbio: Me? Nobody. I’ve never lost anything. That’s the whole point of me.
+-- minuscolo ; at=-34,472 ; o=Mentre bevono, arriva alle chiavi che porta in tasca
+> io serio: The keys are in her apron. If I can get up on the cloth, I can reach.
+> te serio: I’ll keep her sitting down. Sitting down is safest.
+> io dubbio: Is it?
+== seduta43 ; cast=lente,te ; mini=lunga ; at=-34,472 ; giro=2 ; apre=w1 l1.6 S1.4|onda|i|gioia ; chiude=S1.6 g4 h1|@cheer_two_arms|a|entusiasta
+* prima
+io sforzo: Over the teaspoon. Round the sugar. There’s the apron. There are the keys.
+lente entusiasta: And then I said to the snail, “That’s not a house, that’s a hat!” Wait, I’ll show you! I’ll do the snail!
+io paura: She’s getting up. Suyin, she’s getting up! Sit her down!
+* colpi
+lente gioia: He goes like this! Slowly, slowly, and then, stamp!
+te serio: Snails don’t stamp.
+lente risata: This one did! Stamp! And he had a wife! Stamp! And she had a temper!
+io sforzo: I hate this story!
+te dubbio: Quilla. There’s something on the cloth.
+lente gioia: It’s jam! There’s always jam! You have to press it in, or it stains!
+lente entusiasta: Round and round, like stirring! Do you take sugar?
+te serio: I don’t think that was sugar.
+io sforzo: Tell her it wasn’t sugar!
+lente sorriso: One lump! Look, it’s gone completely flat! That’s how you know it’s fresh!
+* via
+lente gioia: And that’s the snail! Shall I do the frog?
+te serio: No, thank you.
+* fine
+io sforzo: One lump. But I’ve got the keys.
+io meraviglia: There’s a locket on the ring. There’s a picture inside. It’s an ordinary garden. It’s ordinary-sized.
+== medaglione43 ; cast=te,bro ; at=-20,482
+te serio: She poured for five. There were four of us, counting you.
+io pensa: She does that every time?
+te dolce: She put a napkin on the empty chair. And she cut the cake small.
+bro serio: So she did lose somebody.
+io triste: Somebody big.
+
+# Scacco al re | Check | la Casella | 18
+-- parla ; npc=scacco ; at=-44,424 ; o=Gwyn studia la scacchiera abbandonata
+== gwyn44 ; cast=scacco,bro ; at=-44,424
+scacco serio: Black to move, and black never moved. This game stopped in the middle of somebody’s turn.
+io curioso: How long ago?
+scacco pensa: There’s moss on the knights. Nine years. Ten.
+bro dubbio: Who was winning?
+scacco sorriso: White. By a mile. Quilla’s very good.
+scacco triste: And whoever was playing black got up, and didn’t come back to lose.
+-- luci ; p=-50,402/-66,404/-68,420 ; o=Accendi i lumi attorno alla scacchiera
+> scacco serio: They used to play at night. Look how low the lamps are. It’s for somebody sitting on the ground.
+> io dolce: Two people, on the ground, with a board as big as a field.
+-- lotta ; at=-56,428 ; w=alfiere,sentinella/alfiere,alfiere/custode ; o=I pezzi neri si muovono da soli
+> scacco grido: Ha! At last! Somebody’s playing black!
+> bro grido: They’re bishops! They only go sideways!
+> scacco ironico: You’d think that would help, wouldn’t you?
+-- minuscolo ; at=-58,434 ; o=C’è una lettera sotto la regina: infilati sotto la base
+> scacco serio: Go on. I’ll watch the board. Nobody moves while it’s my turn.
+> io dubbio: Whose turn is it?
+> scacco dubbio: That’s an excellent question.
+== pedone44 ; cast=lente,scacco ; mini=lunga ; at=-58,434 ; giro=3 ; apre=w1.4 l1.8 S1.6|mento|b|serio ; chiude=S2 g6 w1.4|dito|v|triste
+* prima
+io curioso: “Dear Quill. Don’t be cross. The world’s too big not to look at it.” There’s more. It’s folded.
+lente serio: That’s my board.
+io paura: She isn’t bouncing. She isn’t even smiling.
+* colpi
+lente rabbia: Nobody touches the board! Nobody moves until she’s back!
+io sforzo: I’m a pawn! I’m only a pawn!
+scacco serio: Quilla. He’s under your heel.
+lente triste: Pawns go first. That’s what they’re for. They go off, and off, and they don’t turn round!
+io sforzo: I’d love to turn round!
+lente rabbia: She said a year! She said, “Water the daisies”!
+lente triste: So I watered them! I watered them, and watered them, and look at them!
+scacco serio: That’s enough. You’ve won. Look at the board. You won ten years ago.
+lente pianto: I don’t want to win. I want it to be her turn.
+* via
+lente colpa: Oh. Oh, I didn’t. I never do that. Not on purpose. Where is he?
+* fine
+io sforzo: Here. All over. I’m all right.
+io triste: She’s got a sister, Gwyn. The daisies are for her sister.
+== lettera44 ; cast=lente,scacco,bro ; at=-44,430
+* largo
+lente colpa: I’m so sorry. I’ve never been cross with anything that small before.
+io dolce: What was her name?
+lente triste: Wren. She was the tall one. I used to have to run to keep up.
+bro dolce: Mine walks too fast as well.
+lente dubbio: Everything big goes away. Have you noticed? Ships do. Sisters do. But I’ve never lost a single thing that fits in my hand.
+* tace io serio
+io serio: There are thirty-one people in your drawers, and every one of them is somebody’s Wren.
+lente paura: Don’t say that. I’ve got it all so tidy. Don’t say that.
+* scossa
+scacco choc: She’s run for the teapot. And the ground’s getting further away. Is anybody else’s ground getting further away?
+bro grido: She’s doing it to the whole garden!
+
+# Più piccoli di così | Smaller Still | il Centimetro | 20
+-- difendi ; at=6,436 ; t=80 ; w=guscio,guscio,razza/mantide,mantide,sentinella/alfiere,sentinella,razza ; o=Difendi {bro} mentre il Giardino cresce
+> bro choc: I’m shrinking! Is this what it’s like? This is horrible! Why do you do this?
+> io grido: You get used to it!
+> bro grido: I’ve stepped on you for months, and you never said it was this undignified!
+> io ironico: I did mention it!
+-- minuscolo ; at=16,426 ; o=Raggiungi {bro}: adesso siete piccoli in due
+> bro paura: It’s so loud down here. Has it always been so loud?
+> io dolce: Give me your hand. Walk where I walk. And when it goes dark, lie flat.
+== insieme45 ; cast=lente ; mini=lunga ; at=16,426 ; giro=3 ; apre=S1.7 w.6 S1.7|@idle_shakeoff|i|paura ; chiude=S1.9 S1.9 g5|bocca|v|colpa
+* prima
+io serio: She’s pacing. Up and down, up and down. She hasn’t the faintest idea where we are.
+lente paura: Nobody’s leaving. If you’re all small enough, there’s nowhere to go. That’s kind. That’s a kind thing to do.
+io grido: Down! Get down! Lie flat!
+* colpi
+lente paura: Fourteen steps to the door. Fourteen steps back. Count, Quilla. Count, and it stops.
+io sforzo: One! That was one! Are you there?
+bro sforzo: I’m flat! I’m completely flat! Is this Tuesday for you?
+lente triste: Fifteen. That’s wrong. There’s an extra one. I’ll have to start again.
+io sforzo: Please don’t start again!
+bro sforzo: I’m sorry! I’m sorry about the bench! I’m sorry about the slipper!
+lente rabbia: Why won’t the floor lie down? Lie down! Lie flat! Stay!
+lente paura: Press it. Press it, and press it, and then nothing can get up and go.
+bro pianto: And I’m sorry I counted clouds!
+io sforzo: I know! Save your breath! She’s coming back!
+* via
+lente triste: There. Quiet. Everyone’s quiet. That’s what I wanted, isn’t it?
+* fine
+bro sforzo: I’m never going to do that to you again.
+io ironico: You will.
+bro ironico: I will. But I’ll feel bad about it first.
+-- cerca ; p=22,430/26,414/18,398/6,392 ; o=Trova una strada fra gli steli
+> bro meraviglia: It’s beautiful, though. Nobody told me it was beautiful.
+> io dolce: That’s the bit I never manage to explain.
+> bro curioso: There’s dew on everything. It’s like walking through lamps.
+> io serio: Look up. She’s left the lid off.
+-- vai ; at=8,416 ; o=Raggiungi la Teiera
+> bro deciso: So what do we do? We can’t fight her. We’re the height of a biscuit.
+> io deciso: We do what nobody’s done in ten years. We finish the game.
+== porta45 ; cast=lente ; at=6,418
+* buio
+lente paura: Who’s there? Who’s on the mat?
+io dolce: It’s your turn, Quilla. White’s moved. Somebody has to play black.
+* tace lente dubbio
+lente dubbio: You’d play? You’d stay and play?
+io serio: One game. And then I’m going to leave. And then I’m going to come back. That’s the bit you’ve never seen. You have to let somebody do the first part.
+* tace lente pianto
+lente pianto: What if you don’t?
+bro dolce: Then I’ll drag him. I know where he sleeps.
+* scossa
+lente choc: That isn’t me. I’m not doing that. That’s the garden. I’ve told it to grow for ten years, and it doesn’t know how to stop!
+
+# Il mondo a grandezza naturale | Actual Size | il Ritorno | 7
+-- parla ; npc=lente ; at=8,426 ; o=Quilla ha paura del suo stesso giardino
+== lente46 ; cast=lente,bro ; at=8,426
+lente paura: If I turn the glass round, it all comes back. All of it, at once. The pots, and the carts, and the people.
+io serio: Good.
+lente paura: And then they’ll go home.
+io dolce: Most of them. Leave the door open. You’d be amazed who walks in.
+lente deciso: It’s got to be held from both sides. One big hand, and one very small one.
+bro ironico: I wonder who that’s going to be.
+-- lotta ; at=0,452 ; w=razza,razza,mantide/alfiere,mantide,mantide/ariete,alfiere,sentinella ; o=Tieni lontani gli Immoti dalla lente
+> lente grido: Not the daisies! Anything but the daisies! Oh, all right, that daisy!
+> bro grido: Left! Quilla, your left! Your other left!
+-- minuscolo ; at=-8,444 ; o=Reggi la lente dal lato piccolo
+> lente serio: It’ll kick. When it turns, I’ll have to hold it down. With everything I’ve got.
+> io dubbio: Hold it down with what?
+> lente colpa: I’m so sorry.
+== perno46 ; cast=lente,bro ; mini=lunga ; at=-8,444 ; giro=3 ; apre=w1 l1.8 S2|muscoli|i|deciso ; chiude=S2.1 g6 S2.1|@cheer_one_arm|a|gioia
+* prima
+io deciso: I’ve got the rim! It’s hot, it’s spinning, and I’ve got it!
+lente deciso: Hold on, Traveller! I’m going to stop it with my foot!
+io paura: I’m on the bit that you’re going to stop!
+* colpi
+lente sforzo: Stay! No, that’s wrong. Go! Go on! You’re allowed to go!
+io sforzo: It’s slipping! Harder!
+lente choc: Harder? Are you sure?
+io grido: I’ve been stepped on by professionals! Harder!
+lente sforzo: That’s for the pot! And that’s for the hen house!
+bro grido: It’s turning! The drawers are opening!
+lente gioia: Go home, baker! Go home, blacksmith! Go home, all of you!
+io sforzo: Once more! For Wren!
+lente pianto: Go on, then. Go and look at it. It’s too big not to.
+lente deciso: And come back when you’re ready. I’ll keep the board out.
+* via
+lente meraviglia: It’s stopped. It’s so quiet. I can hear people arguing about whose hat it is.
+* fine
+io sforzo: Tell them it’s mine. I’m wearing it. I’m the flat bit.
+-- boss ; at=-30,436 ; foe=custode ; o=Ferma il Re Nero, l’ultimo pezzo cresciuto troppo
+== mossa46 ; at=-30,436 ; foe=custode
+* cielo mattino
+* largo
+io grido: It’s your move! You’ve had ten years! Take it!
+narra: And the tall black king looked at the board, and at the woman with the magnifying glass, and it did what kings do when a game is truly over.
+io dolce: It’s lying down.
+narra: It was only a chess piece, after all. Somebody had been lonely at it.
+* luce
+narra: And all over the garden, very quietly, the daisies stopped trying so hard.
+-- parla ; npc=lente ; at=-40,440 ; o=Quilla ha apparecchiato per tutti
+== fine46 ; cast=lente,cenere,bro ; at=-40,440
+* cielo giorno
+* largo
+cenere rabbia: You! You’re the one who shrank my pot!
+lente colpa: I washed it. And I put a ribbon on it.
+* tace cenere serio
+cenere serio: You washed it.
+lente paura: Twice.
+cenere sorriso: Well. It’s the first time anybody’s ever given it back clean. What are you like at peeling potatoes?
+lente entusiasta: I can do them ever so small!
+cenere serio: Leave them the size they are.
+* tace bro risata
+bro dolce: Eight people stayed for tea. On purpose.
+lente gioia: I counted nine!
+io sorriso: The ninth’s me. I said I’d come back.
+lente meraviglia: You were only gone for ten minutes.
+io dolce: That’s how it starts.
+* tace lente sorriso
+lente curioso: Would you do it now? Just once more? I won’t keep you. I promise I’ll look where I’m going.
+bro ironico: She won’t.
+io risata: I know.
+narra: Big things go. That’s how you know they were big. You keep the lamp low, and the board out, and you learn to love the sound of a gate.
+* titolo Fine del Capitolo Quattro | Il giardino ha lasciato il cancello aperto
