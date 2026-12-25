@@ -5,6 +5,7 @@ const Z=[0,0,0];export const REST={ra:[.06,0,-1.3],la:[.06,0,1.3],rf:[0,.28,0],l
 const S=Math.sin,Co=Math.cos;
 /* la calma di una persona vera: ognuno ha la sua (POSES.v) */const CALME=['calma1','calma2','calma1','calma3'];
 const SCIOLTO=['passeggio','corsa','scatto'],PASSI_F=['walk_female','walk_formal','walk_happy','walk_relaxed','passeggio'],PASSI_M=['m2walk','walk_relaxed','passeggio','m2walk'];
+const OSC=1.15,braccio=(o,n,a)=>{const s=S(a/2),c=Co(a/2),[x,y,z,w]=o[n];o[n]=[c*x+s*w,c*y-s*z,c*z+s*y,c*w-s*x]};
 export const andatura=(o,n)=>{if(!GE.ha('walk_female'))return SCIOLTO;let h=5;for(const c of o?.id||'')h=(h*33+c.charCodeAt(0))%997;const L=o?.f||o?.f==null?PASSI_F:PASSI_M;return[n&&GE.ha(n)?n:L[h%L.length],'corsa','scatto']};
 /** i colpi, ripresi da chi le armi le usa davvero: [ripresa, da, colpo, fino] */
 export const MOSSE={spada:[['sword_regular_combo',.02,.23,.50],['sword_regular_combo',.50,.73,1.08],['sword_regular_c',.12,.67,1.2],['sword_attack',.10,.50,1.2]],
@@ -17,7 +18,7 @@ magia:[null,['overhandthrow',.05,.37,.9],null,null]};
 export const POSES={v:0,
 idle:t=>GE.ok?GE.posa(CALME[POSES.v],t,1):({...REST,h:[0,.10,.025],s:[-.01+.012*S(t*1.7),0,-.03],c:[.02*S(t*1.7),-.06,0],u:[.012*S(t*1.7+.3),0,0],n:[0,.03,.01],e:[.01*S(t*.9),.07*S(t*.43),.02],rs:[0,0,.02*S(t*1.7)],ls:[0,0,-.02*S(t*1.7)],rt:[.02,-.10,.02],lt:[-.03,.16,-.08],lk:[-.08,0,0],lp:[.06,.08,0],rk:[-.03,0,0],ra:[.03+.02*S(t*1.7),0,-1.31],la:[.03-.02*S(t*1.7),0,1.31]}),
 /** ognuno cammina, trotta e scatta a modo suo */stile:null,run:(p,k,ln)=>{// p fase, k 0 camminata..1 corsa..1.6 scatto
-if(GE.ok){const q=n=>GE.posa(n,p/TAU*GE.dura(n),2);const [A,B,C]=POSES.stile||SCIOLTO;return k<.75?GE.fondi(q(A),q(B),ss(.42,.75,k)):GE.fondi(q(B),q(C),ss(.8,1.3,k))}
+if(GE.ok){const q=n=>GE.posa(n,p/TAU*GE.dura(n),2);const [A,B,C]=POSES.stile||SCIOLTO;const o=k<.75?GE.fondi(q(A),q(B),ss(.42,.75,k)):GE.fondi(q(B),q(C),ss(.8,1.3,k));/* le braccia spingono: ognuna contro la gamba della sua parte */const w=ss(.55,.95,k);if(w>0){const d=o.rt[0]/(Math.abs(o.rt[3])||1)-o.lt[0]/(Math.abs(o.lt[3])||1);braccio(o,'ra',(-d*OSC-.34)*w);braccio(o,'la',(d*OSC-.34)*w);for(const n of['rf','lf']){const q=o[n],m=1-.22*w,g=1/Math.hypot(q[0]*m,q[1]*m,q[2]*m,q[3]);o[n]=[q[0]*m*g,q[1]*m*g,q[2]*m*g,q[3]*g]}}return o}
 const s=S(p),c=Co(p),A=lerp(.40,.66,cl(k))+Math.max(0,k-1)*.12,/* ginocchio: si chiude mentre la gamba torna avanti, si distende poco prima dell'appoggio, cede appena sotto il peso */kn=q=>-(.08+lerp(.92,1.60,cl(k))*Math.pow(.5+.5*Co(q+1.2),2.2)+lerp(.08,.14,cl(k))*Math.max(0,S(q-.25)));const L=lerp(.05,.20,cl(k))+Math.max(0,k-1)*.16,arm=lerp(.42,.75,cl(k)),bend=lerp(.45,1.45,cl(k));
 return{h:[-L*.55,-s*.13*(.6+k*.4),c*.045],s:[-L*.4,s*.10,-c*.03],c:[-L*.3,s*.16,-c*.02],u:[0,s*.08,0],n:[L*.45,-s*.09,0],e:[L*.6,-s*.12,0],rt:[c*A+L*.55+.10*cl(k),-.02,.02],lt:[-c*A+L*.55+.10*cl(k),.02,-.02],rk:[kn(p),0,0],lk:[kn(p+Math.PI),0,0],rp:[.22*Math.max(0,Co(p-.5))-.52*Math.max(0,Co(p+2.6)),0,0],lp:[.22*Math.max(0,-Co(p-.5))-.52*Math.max(0,-Co(p+2.6)),0,0],ra:[-c*arm+.05,.0,-1.24],la:[c*arm+.05,0,1.24],rf:[0,bend+.2*-c,0],lf:[0,-bend-.2*c,0],rs:[0,-c*.08,0],ls:[0,-c*.08,0]}},
 jump:{h:[-.05,0,0],s:[-.05,0,0],c:[.05,0,0],e:[.05,0,0],ra:[-.35,0,-1.0],la:[.9,0,1.15],rf:[0,.7,0],lf:[0,-.9,0],rt:[1.05,0,0],rk:[-1.45,0,0],lt:[-.25,0,0],lk:[-.35,0,0],rp:[-.4,0,0],lp:[-.6,0,0]},
