@@ -2,7 +2,7 @@
 // in verticale, viene ruotata: così funziona anche dove il browser non permette di bloccare la rotazione.
 (function(){
 var dentro=/[?&]dentro/.test(location.search),tocco=matchMedia('(pointer:coarse)').matches&&navigator.maxTouchPoints>0;
-function avvia(){var s=document.createElement('script');s.src='gioco.js';document.body.appendChild(s)}
+function avvia(){var s=document.createElement('script');s.src='gioco.js'+(window.WLF?'?v='+WLF.v:'');document.body.appendChild(s)}
 if(dentro||!tocco)return avvia();
 var orig=document.body.innerHTML,css=document.createElement('style');
 css.textContent='html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;background:#08161f}#cor{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#08161f}#mis{position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}';
