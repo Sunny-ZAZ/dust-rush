@@ -1,6 +1,6 @@
 // Nuotare: dove l'acqua è più alta delle spalle si galleggia. Rana piano, stile libero col tasto dello scatto; si entra camminando, tuffandosi o cadendo dall'alto
 import {V,cl,damp,ss,PHONE} from './kit.js';import {collide,hAt,PLACE,LAKE} from './world.js';import {GE} from './gesti.js';
-const S=Math.sin,C=Math.cos,FONDO=1.18,giro=a=>Math.atan2(S(a),C(a)),nel=(x,z)=>Math.hypot(x-PLACE.lago[0],z-PLACE.lago[1])<63,q=V();
+const S=Math.sin,C=Math.cos,FONDO=1.18,giro=a=>Math.atan2(S(a),C(a)),nel=(x,z)=>Math.hypot(x-PLACE.lago[0],z-PLACE.lago[1])<63||Math.hypot(x+440,z-14)<150,q=V();
 export const fonda=(x,z)=>nel(x,z)?LAKE-hAt(x,z):0;
 export const nuoto=g=>{const onda=(p,r,d,a=1)=>g.FX.ring(q.set(p.x,LAKE+.02,p.z),a<1?'#6fa3b4':'#9cc8d4',r,d,.10),
 spruzzi=(p,n,v,l=.3)=>{for(let i=0;i<(PHONE?n*.55:n);i++){const a=Math.random()*6.28,k=v*(.4+Math.random()*.7);g.FX.p(p.x+S(a)*l*Math.random(),LAKE+.03,p.z+C(a)*l*Math.random(),S(a)*k*.45,k,C(a)*k*.45,'#e9f8ff',.035+Math.random()*.03,.45+v*.09,1,9)}};

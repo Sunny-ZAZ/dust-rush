@@ -1,0 +1,8 @@
+// Le pietre del vento: si aprono passandoci vicino, poi dalla mappa ci si arriva in un soffio
+import {T,damp} from './kit.js';import {hAt,collide} from './world.js';import {inLava,LAVA,VIE} from './isole.js';import {audio} from './audio.js';
+export const porte=g=>{let t=0;const spin=q=>{q.q.rotation.y+=.012;q.q.position.y=q.p.y+3.05+Math.sin(g.T*1.4+q.p.x)*.07};const P=()=>g.W.porte||[],ap=()=>g.S.porte??=['prati','borgo'];
+g.strade=VIE;g.collide_=p=>collide(p,.32,1.6);g.portaAperta=k=>ap().includes(k);
+/** arriva in un posto libero, coi piedi per terra */g.arriva=(x,z)=>{const p=g.find(x,z);p.y=Math.max(g.pavimento(p.x,p.z,p.y+.4),hAt(p.x,p.z))+.05;g.hp0=p.clone();const m=g.me();m.vy=0;m.glide=0;m.v.set(0,0,0);m.p.copy(p)};
+return dt=>{const m=g.me();if(!m)return;for(const q of P()){if(!q.q.visible)continue;spin(q);q.m.emissiveIntensity=damp(q.m.emissiveIntensity,g.portaAperta(q.k)?1.5:.22,2,dt)}/* la lava scotta: si rimbalza via con un po' di vita in meno */if(m.p.y<LAVA+.12&&!g.cine&&inLava(m.p.x,m.p.z)&&hAt(m.p.x,m.p.z)<LAVA-.1){m.p.y=LAVA+.15;m.vy=9.5;m.air=1;m.gr=0;m.hp=Math.max(1,m.hp-g.hpM(m.id)*.07);audio.s('male');g.FX.motes(m.p.clone(),.5,2.4,'#ff7a30',14,1)}
+if((t-=dt)>0)return;t=.4;if(g.cine||g.mini||g.casa)return;for(const q of P())if(!g.portaAperta(q.k)&&Math.hypot(q.p.x-m.p.x,q.p.z-m.p.z)<7&&Math.abs(q.p.y-m.p.y)<6){ap().push(q.k);audio.s('tesoro');g.FX.ring?.(q.p.clone().setY(q.p.y+.3),'#8ff0e0',3.2,1.1,.05);g.FX.motes(q.p.clone().setY(q.p.y+2.6),1.2,2,'#aef5e8',PHONE_()?14:30,4);g.ui.toast(q.n,'Pietra del vento aperta: dalla mappa ci torni quando vuoi','lv');g.save?.()}}};
+const PHONE_=()=>window.innerWidth<1000;
