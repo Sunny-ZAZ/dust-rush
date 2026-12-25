@@ -19,8 +19,8 @@ h.tema(k);h.on();giro()};
 /* ---- a casa nostra: il castello dei gemelli. Ci porta la sorella, e si esce dalla finestra quando si vuole */
 const castello=fine=>{if(g.casa||!g.mini)return fine?.();const m=g.me(),h=sala(g),p0=m.p.clone(),y0=m.yaw;let n=0,giri=g.S.castello||0;g.steso=0;g.casa='bro';
 const qui=()=>{const [x,z]=h.q(1.75,-.3);m.p.set(x,h.trono.y+.93,z);m.v.set(0,0,0)},fuori=()=>{h.off();g.casa=null;g.steso=0;m.p.copy(p0);m.yaw=y0;m.v.set(0,0,0);m.h.root.rotation.set(0,y0,0);g.camQui?.();g.misura(0,1);g.audio.s('ali');g.S.castello=giri;g.save?.();tk=130+Math.random()*60;fine?fine():g.ui.toast('Fuori dal castello','Di nuovo all’aria aperta, della tua misura','lv')},
-gira=(F,x,z,f)=>setTimeout(()=>{qui();g.misura(1,1);g.RG.gira(F,{base:h.q(x,z),yaw:0,stanza:1},()=>{h.trono.flex(0);g.steso=0;f(F)})},0),
-giro=()=>gira(bivio(n),0,0,F=>{const v=F.esito.vai;if(!v||v=='fuga')return fuori();n++;const i=giri++;if(v=='piede')gira(sulTappeto(i),-1.55,.6,giro);else if(v=='zerbino')gira(zerbino(i),-1.55,3.55,giro);else if(v=='dolce')gira(dolce(i),0,0,giro);
+gira=(F,x,z,f,yaw=0)=>setTimeout(()=>{qui();g.misura(1,1);g.RG.gira(F,{base:h.q(x,z),yaw,stanza:1},()=>{h.trono.flex(0);g.steso=0;f(F)})},0),
+giro=()=>gira(bivio(n),0,0,F=>{const v=F.esito.vai;if(!v||v=='fuga')return fuori();n++;const i=giri++;if(v=='piede')gira(sulTappeto(i),-1.55,.6,giro);else if(v=='zerbino')gira(zerbino(i),-1.55,3.35,giro,Math.PI);else if(v=='dolce')gira(dolce(i),0,0,giro);
 else{const G=panchina({...h.trono},'bro',{steso:1,di:null});G.shots[G.I.insieme].scelta=[['Basta così','alzata']];G.shots[G.I.alzata].act.bro.walk=[.6,1.8];G.stanza=1;gira(G,h.trono.x-h.q(0,0)[0],h.trono.z-h.q(0,0)[1],giro)}});
 h.on();T.npc('bro').then(()=>g.P.comp(h.G,g.cam,g.W.scena)).then(giro,giro)};
 g.castello=castello;

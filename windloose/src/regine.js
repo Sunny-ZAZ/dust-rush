@@ -14,7 +14,7 @@ export const WN_R=Object.fromEntries(W_R.map(w=>[w.w,w.n]));
 export const CIELO_R={rosalind:{h:12.4,c:.15,a:2,z:.074},ottilie:{h:7.8,c:.4,a:2,z:.060,w:1.4,f:.004},nerissa:{h:21.2,c:1,d:.6,r:.8,l:1.8,w:2.4},sylvaine:{h:23.6,c:.2,a:1,z:.086,t:['#1c1040',.5]},zahra:{h:17.9,c:.2,a:2,z:.090,w:3,f:.008},hesper:{h:22.6,c:.55,s:1,a:1,z:.066,w:2.2,f:.006},vesna:{h:19.4,c:1,d:.55,l:.8,a:4,z:.070,t:['#4a1008',.5]}};
 export const TEMA_R={rosalind:['girandole','petali','raggi','#ffd24a',0],ottilie:['rose','petali','disco','#ff9ac0',1],nerissa:['coralli','bolle','tempesta','#7af0e0',0],sylvaine:['ghiaccio','stelle','cerchi','#b88aff',1],zahra:['rocce','scintille','disco','#ffb04a',0],hesper:['ghiaccio','neve','stelle','#9adcff',1],vesna:['candele','scintille','fuoco','#ff6a2a',1]};
 export const SCARPE_R={rosalind:'tacco',ottilie:'ballerina',nerissa:'sandalo',sylvaine:'tacco',zahra:'sandalo',hesper:'tacco',vesna:'anfibio'};
-export const POSE_R={rosalind:['offerta',1],ottilie:['sospesa',1],nerissa:['volo',1],sylvaine:['quiete',1],zahra:['giro',1],hesper:['offerta',0],vesna:['affondo',1]};
+export const POSE_R={rosalind:['offerta',1],ottilie:['sospesa',1],nerissa:['volo',1],sylvaine:['quiete',1],zahra:['offerta',1],hesper:['offerta',0],vesna:['affondo',1]};
 export const FAM_R={spiga:'asta',corolla:'fioretto',tridente:'asta',scheggia:'spada',scimitarre:'due',nevaio:'magia',maglio:'spada'};
 export const SEQ_R={spiga:'M O K L P',corolla:'H J O K G',tridente:'K N K O P',scheggia:'A D I B G F',scimitarre:'b a c O d',nevaio:'mc nb mb na 3',maglio:'P M Q j Q'};
 export const VO_R={
