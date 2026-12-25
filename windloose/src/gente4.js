@@ -1,5 +1,6 @@
 // Altre dieci spietate, tutte adulte e tutte diverse, e le frasi nuove: chi ti vede rimpicciolire, chi assiste, chi ti porta a casa
 /* stessa scrittura di gente2.js */
+import {CASA_F} from './felini.js';
 export const RIGHE=`nyx Nyx Guardiana_della_mezzanotte vivi long hime 0|#1a1440 #b48aff #14102a #3a2c66 #c8a8ff #0c0a18|8 bell portafoglio 1.02
 sloane Sloane Avvocata_senza_scrupoli shibu bob - 0|#d8b060 #3aa0a0 #20242c #e8e4dc #b8944c #141418|4 slim hakama 1.03
 belladonna Belladonna Giardiniera_di_veleni rubin twin hime 0|#5a1a5a #ff5a9a #241428 #6a2e5c #8ad04a #120a14|2 puff balze .99
@@ -104,7 +105,7 @@ briar|No windows. Windows are how it gets in.|Pick. Quickly. I don’t like you 
 merrin|Trophy room. You’ll like the empty hook.|Choose your mount.|Stretching the hide. Hold still.|I’ve caught fireflies, frogs, and one hero.
 maul|That’s the anvil. That’s the bucket. That’s you.|Four tools. I like them all.|Rolled steel. Well. Rolled something.|Quenching jar. In you go. Hiss.
 jolie|This is my house! That’s the jumping bed! Everything’s a jumping bed!|Pick one! Pick them all! I’ve got all day!|Roly poly! Roly poly! You’re getting longer!|Shaky shaky! You’re a snow globe with no snow!
-dottie|Welcome to the arcade! I’m the arcade!|Four games! I always win! Ready?|Level two! It’s flatter!|Shake it and guess what’s inside! It’s you! I win!`);
+dottie|Welcome to the arcade! I’m the arcade!|Four games! I always win! Ready?|Level two! It’s flatter!|Shake it and guess what’s inside! It’s you! I win!`+'\n'+CASA_F);
 /* chi ti rimpicciolisce senza chiedere */
 export const RAPISCE=['You there! You’d look better smaller.','Hold still. This won’t hurt. Me.','I’ve got an empty shelf at home. It’s your size.','Don’t run! It’s only a little shrinking!','Finally. Somebody to take home.','Come here. I’ve something to show you. My ceiling.'],PRESO=['Got you! Into the pocket!','Pop! And now you’re luggage.','Look at that. Hand luggage.','Shh. We’re going home.'],SCAPPATO=['Fine! I’ll find another one!','Run, then! You’ll get tired. I won’t.'],
 /* mentre ti guarda da vicino */
