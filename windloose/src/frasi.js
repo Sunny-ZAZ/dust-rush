@@ -254,3 +254,27 @@ const CH='wl_dette';let sentite=[];try{sentite=JSON.parse(localStorage.getItem(C
 export const sentita=t=>{sentite=sentite.filter(q=>q!=t);sentite.push(t);if(sentite.length>160)sentite.splice(0,sentite.length-160);try{localStorage.setItem(CH,JSON.stringify(sentite))}catch{}};
 /** la meno sentita di una lista, a caso fra le più fresche */
 export const fresca=L=>{L=L.filter(Boolean);if(L.length<2)return L[0];const q=L.map(t=>[sentite.lastIndexOf(t),Math.random(),t]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const n=q.filter(r=>r[0]<0).length;return q[Math.random()*Math.max(1,Math.min(n||2,q.length))|0][2]};
+
+/* seduta, ogni movimento ha la sua frase: prima quella di chi è cattivo o ci gioca, poi quella di chi non sa che ci sei */
+const MANIERA={
+metronomo:[['Tick, tock. Lean left, lean right. You’re the clock now.'],['Side to side. It’s good for the back.']],
+rimbalzi:[['Bounce, bounce! You’ve got more spring than the bench.'],['Ooh, these planks give a little! Up, and down!']],
+tonfo:[['Wait for it. Up. And down.','I’ll sit down again. The first one was only practice.'],['Oof. I didn’t mean to sit down that hard.']],
+accavalla:[['Legs crossed. Now all my weight’s on one side. Yours.'],['There. Legs crossed, like a lady.']],
+allungata:[['I’ll just stretch my legs out. Don’t get up.'],['My feet have earned this. Stretch out, you two.']],
+altalena:[['Swinging my feet. Can you feel each swing?'],['My feet still swing like when I was six.']],
+remi:[['Row, row. We’re not going anywhere, you and I.'],['Forward, and back. My grandfather rowed like this.']],
+gomiti:[['Elbows on my knees. I can think better like this. Can you?'],['Let me lean on my knees for a moment.']],
+batteria:[['A little drumming on my knees. You keep the beat down there.'],['Now that tune’s stuck in my fingers.']],
+schienale:[['Leaning back. That’s the comfortable part. For one of us.'],['Ah. A proper backrest. Whoever built this knew people.']],
+sghemba:[['I’ll turn round a bit. I like the view from this side.'],['If I sit sideways, I can see the path.']],
+scivola:[['Shuffle left. Shuffle right. Now, where were you hiding?'],['I’ll slide along. The sun’s moved.']],
+sbadiglio:[['A big stretch. And down again. Did I wake you?'],['Oh, excuse me. What a yawn.']],
+conta:[['One. Two. Three. I’m counting how often you squeak.'],['One, two, three. Three planks creak. The fourth one doesn’t.']],
+tacchi:[['Hear my heels? They’re tapping for you next.'],['Tap, tap. There’s still mud on these.']],
+regina:[['Every queen needs a throne. Say thank you.'],['Good evening, good evening! I feel like a queen up here.']],
+ascolta:[['Shh. I thought I heard an opinion. No. Nothing.'],['Did something just squeak? I’ll have a look. No? How odd.']],
+giostra:[['Round and round. Let me know when you’re dizzy.'],['Round we go. It loosens the hips.']],
+galoppo:[['Giddy up! You’re a terrible horse, but you’re trying.'],['Clip, clop, clip, clop! Look at me, at my age!']],
+gambesu:[['Feet off the ground. So all of me is on the bench. All of it.'],['Up with the feet! There’s an ant.']]};
+export const diManiera=(k,n)=>{const q=MANIERA[n],c=natura(k);return q?q[c=='g'?1:c=='a'?(k.length+n.length)%2:0]:[]};
