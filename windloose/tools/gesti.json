@@ -1,696 +1,740 @@
 {
-"passeggio": {
-"ciclo": [
-"016_58",
-38,
-36
-]
-},
-"corsa": {
-"ciclo": [
-"035_20",
-2,
-24
-]
-},
-"scatto": {
-"ciclo": [
-"016_46",
-10,
-22
-]
-},
-"calma1": {
-"da": [
-"077_02",
-0.5,
-15
-]
-},
-"calma2": {
-"da": [
-"015_05",
-0.3,
-8
-]
-},
-"calma3": {
-"da": [
-"076_10",
-4.6,
-10.5
-]
-},
-"fianco": {
-"da": [
-"040_10",
-21.5,
-25
-]
-},
-"parla1": {
-"da": [
-"040_12",
-18,
-23.5
-]
-},
-"parla2": {
-"da": [
-"041_10",
-6.5,
-12
-]
-},
-"parla3": {
-"da": [
-"041_10",
-17.5,
-23
-]
-},
-"parla4": {
-"da": [
-"041_11",
-4,
-9.5
-]
-},
-"parla5": {
-"da": [
-"026_02",
-12,
-18
-]
-},
-"parla6": {
-"da": [
-"026_03",
-0.6,
-6.4
-]
-},
-"parla7": {
-"da": [
-"029_07",
-4.5,
-11
-]
-},
-"parla8": {
-"da": [
-"031_01",
-3,
-9
-]
-},
-"parla9": {
-"da": [
-"031_08",
-43,
-49
-]
-},
-"parla10": {
-"da": [
-"029_10",
-0,
-5
-]
-},
-"parla11": {
-"da": [
-"026_07",
-37.5,
-43
-]
-},
-"parla12": {
-"da": [
-"015_04",
-88.5,
-95
-]
-},
-"apre": {
-"da": [
-"026_06",
-12.5,
-18
-]
-},
-"petto": {
-"da": [
-"027_02",
-11.8,
-16
-]
-},
-"braccia": {
-"da": [
-"029_07",
-1.6,
-5.8
-]
-},
-"rialzaP": {
-"da": [
-"140_01",
-0.6,
-5.6
-],
-"fine": 1
-},
-"guarda": {
-"da": [
-"077_04",
-5,
-8
-]
-},
-"walk_female": {
-"glb": "walk-female",
-"ciclo": 1,
-"passo": 1.55
-},
-"walk_formal": {
-"glb": "walk-formal",
-"ciclo": 1,
-"passo": 1.33
-},
-"walk_happy": {
-"glb": "walk-happy",
-"ciclo": 1,
-"passo": 1.52
-},
-"walk_cautious": {
-"glb": "walk-cautious",
-"ciclo": 1,
-"passo": 0.95
-},
-"walk_relaxed": {
-"glb": "walk-relaxed",
-"ciclo": 1,
-"passo": 1.37
-},
-"walk_stealth": {
-"glb": "walk-stealth",
-"ciclo": 1
-},
-"walk_large": {
-"glb": "walk-large",
-"ciclo": 1,
-"passo": 1.1
-},
-"texting_walk": {
-"glb": "texting-walk",
-"ciclo": 1,
-"passo": 1.0
-},
-"walk_carry": {
-"glb": "walk-carry",
-"ciclo": 1,
-"passo": 1.35
-},
-"drunk_walk": {
-"glb": "drunk-walk",
-"ciclo": 1,
-"passo": 1.2
-},
-"m2walk": {
-"glb": "walk",
-"ciclo": 1,
-"passo": 1.34
-},
-"jog": {
-"glb": "jog",
-"ciclo": 1
-},
-"run_female": {
-"glb": "run-female",
-"ciclo": 1
-},
-"run_anime": {
-"glb": "run-anime",
-"ciclo": 1
-},
-"run_stealth": {
-"glb": "run-stealth",
-"ciclo": 1
-},
-"sprint": {
-"glb": "sprint",
-"ciclo": 1
-},
-"walk_backwards": {
-"glb": "walk-backwards",
-"ciclo": 1
-},
-"walk_injured": {
-"glb": "walk-injured",
-"ciclo": 1,
-"passo": 1.05
-},
-"idle_foldarms": {
-"glb": "idle-foldarms",
-"fps": 20
-},
-"idle_listening": {
-"glb": "idle-listening",
-"fps": 20
-},
-"idle_rail": {
-"glb": "idle-rail",
-"fps": 20
-},
-"idle_subtle": {
-"glb": "idle-subtle",
-"fps": 20
-},
-"idle_talking": {
-"glb": "idle-talking",
-"fps": 20
-},
-"idle_talkingphone": {
-"glb": "idle-talkingphone",
-"fps": 20
-},
-"idle_shakeoff": {
-"glb": "idle-shakeoff",
-"fps": 20
-},
-"idle_a": {
-"glb": "idle-a",
-"fps": 20
-},
-"idle_sword": {
-"glb": "idle-sword",
-"fps": 20
-},
-"fighting_idle": {
-"glb": "fighting-idle",
-"fps": 20
-},
-"tired_hunched": {
-"glb": "tired-hunched",
-"fps": 20
-},
-"greeting": {
-"glb": "greeting",
-"fps": 20
-},
-"clapping": {
-"glb": "clapping",
-"fps": 20
-},
-"dance_body_roll": {
-"glb": "dance-body-roll",
-"fps": 20
-},
-"dance_charleston": {
-"glb": "dance-charleston",
-"fps": 20
-},
-"dance_reach_hip": {
-"glb": "dance-reach-hip",
-"fps": 20
-},
-"dance_simple": {
-"glb": "dance-simple",
-"fps": 20
-},
-"dance_arm_pump": {
-"glb": "dance-arm-pump",
-"fps": 20
-},
-"cheer_one_arms": {
-"glb": "cheer-one-arms",
-"fps": 20
-},
-"cheer_two_arms": {
-"glb": "cheer-two-arms",
-"fps": 20
-},
-"salute": {
-"glb": "salute",
-"fps": 20
-},
-"victory": {
-"glb": "victory",
-"fps": 20
-},
-"victory_fist_pump": {
-"glb": "victory-fist-pump",
-"fps": 20
-},
-"insult": {
-"glb": "insult",
-"fps": 20
-},
-"yes": {
-"glb": "yes",
-"fps": 20
-},
-"reject": {
-"glb": "reject",
-"fps": 20
-},
-"confused": {
-"glb": "confused",
-"fps": 20
-},
-"singing": {
-"glb": "singing",
-"fps": 20
-},
-"dab": {
-"glb": "dab",
-"fps": 20
-},
-"angry": {
-"glb": "angry",
-"fps": 20
-},
-"head_nod": {
-"glb": "head-nod",
-"fps": 20
-},
-"pushup": {
-"glb": "pushup",
-"fps": 24,
-"alto": 1
-},
-"jumping_jacks": {
-"glb": "jumping-jacks",
-"fps": 24,
-"alto": 1
-},
-"sit_ground_idle": {
-"glb": "sit-ground-idle",
-"fps": 24,
-"alto": 1
-},
-"sit_ground_crying": {
-"glb": "sit-ground-crying",
-"fps": 24,
-"alto": 1
-},
-"meditate": {
-"glb": "meditate",
-"fps": 24,
-"alto": 1
-},
-"guitar_playing": {
-"glb": "guitar-playing",
-"fps": 24,
-"alto": 1
-},
-"drumming": {
-"glb": "drumming",
-"fps": 24,
-"alto": 1
-},
-"backflip": {
-"glb": "backflip",
-"fps": 24,
-"alto": 1
-},
-"chop_wood": {
-"glb": "chop-wood",
-"fps": 20
-},
-"farm_harvest": {
-"glb": "farm-harvest",
-"fps": 20
-},
-"farm_plantseed": {
-"glb": "farm-plantseed",
-"fps": 20
-},
-"farm_watering": {
-"glb": "farm-watering",
-"fps": 20
-},
-"hammering": {
-"glb": "hammering",
-"fps": 20
-},
-"fishing_cast": {
-"glb": "fishing-cast",
-"fps": 20
-},
-"fishing_reel": {
-"glb": "fishing-reel",
-"fps": 20
-},
-"shovel_dig": {
-"glb": "shovel-dig",
-"fps": 20
-},
-"fixing_kneeling": {
-"glb": "fixing-kneeling",
-"fps": 20
-},
-"mining": {
-"glb": "mining",
-"fps": 20
-},
-"hit_chest": {
-"glb": "hit-chest",
-"fps": 30
-},
-"hit_head": {
-"glb": "hit-head",
-"fps": 30
-},
-"turn_left_90": {
-"glb": "turn-left-90",
-"fps": 30
-},
-"turn_right_90": {
-"glb": "turn-right-90",
-"fps": 30
-},
-"turn_left_180": {
-"glb": "turn-left-180",
-"fps": 30
-},
-"turn_right_180": {
-"glb": "turn-right-180",
-"fps": 30
-},
-"hit_knockback": {
-"glb": "hit-knockback",
-"fps": 30,
-"alto": 1
-},
-"death_a": {
-"glb": "death-a",
-"fps": 30,
-"alto": 1
-},
-"death_b": {
-"glb": "death-b",
-"fps": 30,
-"alto": 1
-},
-"death_c": {
-"glb": "death-c",
-"fps": 30,
-"alto": 1
-},
-"death_d": {
-"glb": "death-d",
-"fps": 30,
-"alto": 1
-},
-"jump_start": {
-"glb": "jump-start",
-"fps": 30,
-"alto": 1
-},
-"jump_air": {
-"glb": "jump-air",
-"fps": 30,
-"alto": 1
-},
-"jump_land": {
-"glb": "jump-land",
-"fps": 30,
-"alto": 1
-},
-"jump_running": {
-"glb": "jump-running",
-"fps": 30,
-"alto": 1
-},
-"dodge_back": {
-"glb": "dodge-back",
-"fps": 30,
-"alto": 1
-},
-"dodge_left": {
-"glb": "dodge-left",
-"fps": 30,
-"alto": 1
-},
-"dodge_right": {
-"glb": "dodge-right",
-"fps": 30,
-"alto": 1
-},
-"roll": {
-"glb": "roll",
-"fps": 30,
-"alto": 1
-},
-"land_three_point": {
-"glb": "land-three-point",
-"fps": 30,
-"alto": 1
-},
-"flying_forward": {
-"glb": "flying-forward",
-"fps": 30,
-"alto": 1
-},
-"freefall": {
-"glb": "freefall",
-"fps": 30,
-"alto": 1
-},
-"glide": {
-"glb": "glide",
-"fps": 30,
-"alto": 1
-},
-"laytoidle": {
-"glb": "laytoidle",
-"fps": 30,
-"alto": 1
-},
-"sword_regular_a": {
-"glb": "sword-regular-a",
-"fps": 30
-},
-"sword_regular_b": {
-"glb": "sword-regular-b",
-"fps": 30
-},
-"sword_regular_c": {
-"glb": "sword-regular-c",
-"fps": 30
-},
-"sword_regular_combo": {
-"glb": "sword-regular-combo",
-"fps": 30
-},
-"sword_attack": {
-"glb": "sword-attack",
-"fps": 30
-},
-"two_handed_horizontal_swing": {
-"glb": "two-handed-horizontal-swing",
-"fps": 30
-},
-"two_handed_overhead_slam": {
-"glb": "two-handed-overhead-slam",
-"fps": 30
-},
-"one_hand_slash_combo": {
-"glb": "one-hand-slash-combo",
-"fps": 30
-},
-"spear_thrust": {
-"glb": "spear-thrust",
-"fps": 30
-},
-"staff_combo": {
-"glb": "staff-combo",
-"fps": 30
-},
-"staff_spin": {
-"glb": "staff-spin",
-"fps": 30
-},
-"melee_hook": {
-"glb": "melee-hook",
-"fps": 30
-},
-"punch_cross": {
-"glb": "punch-cross",
-"fps": 30
-},
-"punch_jab": {
-"glb": "punch-jab",
-"fps": 30
-},
-"kick_front": {
-"glb": "kick-front",
-"fps": 30
-},
-"kick_roundhouse": {
-"glb": "kick-roundhouse",
-"fps": 30
-},
-"kick_side": {
-"glb": "kick-side",
-"fps": 30
-},
-"kick_spin": {
-"glb": "kick-spin",
-"fps": 30
-},
-"kick_breach": {
-"glb": "kick-breach",
-"fps": 30
-},
-"dual_wield_combo": {
-"glb": "dual-wield-combo",
-"fps": 30
-},
-"dual_wield_cross_slash": {
-"glb": "dual-wield-cross-slash",
-"fps": 30
-},
-"dagger_stab": {
-"glb": "dagger-stab",
-"fps": 30
-},
-"spell_simple_shoot": {
-"glb": "spell-simple-shoot",
-"fps": 30
-},
-"two_hand_blast": {
-"glb": "two-hand-blast",
-"fps": 30
-},
-"power_burst": {
-"glb": "power-burst",
-"fps": 30
-},
-"power_up": {
-"glb": "power-up",
-"fps": 30
-},
-"attack_ground_pound": {
-"glb": "attack-ground-pound",
-"fps": 30
-},
-"bow_pull": {
-"glb": "bow-pull",
-"fps": 30
-},
-"bow_release": {
-"glb": "bow-release",
-"fps": 30
-},
-"overhandthrow": {
-"glb": "overhandthrow",
-"fps": 30
-},
-"jump_attack": {
-"glb": "jump-attack",
-"fps": 30
-}
+ "passeggio": {
+  "ciclo": [
+   "016_58",
+   38,
+   36
+  ]
+ },
+ "corsa": {
+  "ciclo": [
+   "035_20",
+   2,
+   24
+  ]
+ },
+ "scatto": {
+  "ciclo": [
+   "016_46",
+   10,
+   22
+  ]
+ },
+ "calma1": {
+  "da": [
+   "077_02",
+   0.5,
+   15
+  ]
+ },
+ "calma2": {
+  "da": [
+   "015_05",
+   0.3,
+   8
+  ]
+ },
+ "calma3": {
+  "da": [
+   "076_10",
+   4.6,
+   10.5
+  ]
+ },
+ "fianco": {
+  "da": [
+   "040_10",
+   21.5,
+   25
+  ]
+ },
+ "parla1": {
+  "da": [
+   "040_12",
+   18,
+   23.5
+  ]
+ },
+ "parla2": {
+  "da": [
+   "041_10",
+   6.5,
+   12
+  ]
+ },
+ "parla3": {
+  "da": [
+   "041_10",
+   17.5,
+   23
+  ]
+ },
+ "parla4": {
+  "da": [
+   "041_11",
+   4,
+   9.5
+  ]
+ },
+ "parla5": {
+  "da": [
+   "026_02",
+   12,
+   18
+  ]
+ },
+ "parla6": {
+  "da": [
+   "026_03",
+   0.6,
+   6.4
+  ]
+ },
+ "parla7": {
+  "da": [
+   "029_07",
+   4.5,
+   11
+  ]
+ },
+ "parla8": {
+  "da": [
+   "031_01",
+   3,
+   9
+  ]
+ },
+ "parla9": {
+  "da": [
+   "031_08",
+   43,
+   49
+  ]
+ },
+ "parla10": {
+  "da": [
+   "029_10",
+   0,
+   5
+  ]
+ },
+ "parla11": {
+  "da": [
+   "026_07",
+   37.5,
+   43
+  ]
+ },
+ "parla12": {
+  "da": [
+   "015_04",
+   88.5,
+   95
+  ]
+ },
+ "apre": {
+  "da": [
+   "026_06",
+   12.5,
+   18
+  ]
+ },
+ "petto": {
+  "da": [
+   "027_02",
+   11.8,
+   16
+  ]
+ },
+ "braccia": {
+  "da": [
+   "029_07",
+   1.6,
+   5.8
+  ]
+ },
+ "rialzaP": {
+  "da": [
+   "140_01",
+   0.6,
+   5.6
+  ],
+  "fine": 1
+ },
+ "guarda": {
+  "da": [
+   "077_04",
+   5,
+   8
+  ]
+ },
+ "walk_female": {
+  "glb": "walk-female",
+  "ciclo": 1,
+  "passo": 1.55
+ },
+ "walk_formal": {
+  "glb": "walk-formal",
+  "ciclo": 1,
+  "passo": 1.33
+ },
+ "walk_happy": {
+  "glb": "walk-happy",
+  "ciclo": 1,
+  "passo": 1.52
+ },
+ "walk_cautious": {
+  "glb": "walk-cautious",
+  "ciclo": 1,
+  "passo": 0.95
+ },
+ "walk_relaxed": {
+  "glb": "walk-relaxed",
+  "ciclo": 1,
+  "passo": 1.37
+ },
+ "walk_stealth": {
+  "glb": "walk-stealth",
+  "ciclo": 1
+ },
+ "walk_large": {
+  "glb": "walk-large",
+  "ciclo": 1,
+  "passo": 1.1
+ },
+ "texting_walk": {
+  "glb": "texting-walk",
+  "ciclo": 1,
+  "passo": 1.0
+ },
+ "walk_carry": {
+  "glb": "walk-carry",
+  "ciclo": 1,
+  "passo": 1.35
+ },
+ "drunk_walk": {
+  "glb": "drunk-walk",
+  "ciclo": 1,
+  "passo": 1.2
+ },
+ "m2walk": {
+  "glb": "walk",
+  "ciclo": 1,
+  "passo": 1.34
+ },
+ "jog": {
+  "glb": "jog",
+  "ciclo": 1
+ },
+ "run_female": {
+  "glb": "run-female",
+  "ciclo": 1
+ },
+ "run_anime": {
+  "glb": "run-anime",
+  "ciclo": 1
+ },
+ "run_stealth": {
+  "glb": "run-stealth",
+  "ciclo": 1
+ },
+ "sprint": {
+  "glb": "sprint",
+  "ciclo": 1
+ },
+ "walk_backwards": {
+  "glb": "walk-backwards",
+  "ciclo": 1
+ },
+ "walk_injured": {
+  "glb": "walk-injured",
+  "ciclo": 1,
+  "passo": 1.05
+ },
+ "idle_foldarms": {
+  "glb": "idle-foldarms",
+  "fps": 20
+ },
+ "idle_listening": {
+  "glb": "idle-listening",
+  "fps": 20
+ },
+ "idle_rail": {
+  "glb": "idle-rail",
+  "fps": 20
+ },
+ "idle_subtle": {
+  "glb": "idle-subtle",
+  "fps": 20
+ },
+ "idle_talking": {
+  "glb": "idle-talking",
+  "fps": 20
+ },
+ "idle_talkingphone": {
+  "glb": "idle-talkingphone",
+  "fps": 20
+ },
+ "idle_shakeoff": {
+  "glb": "idle-shakeoff",
+  "fps": 20
+ },
+ "idle_a": {
+  "glb": "idle-a",
+  "fps": 20
+ },
+ "idle_sword": {
+  "glb": "idle-sword",
+  "fps": 20
+ },
+ "fighting_idle": {
+  "glb": "fighting-idle",
+  "fps": 20
+ },
+ "tired_hunched": {
+  "glb": "tired-hunched",
+  "fps": 20
+ },
+ "greeting": {
+  "glb": "greeting",
+  "fps": 20
+ },
+ "clapping": {
+  "glb": "clapping",
+  "fps": 20
+ },
+ "dance_body_roll": {
+  "glb": "dance-body-roll",
+  "fps": 20
+ },
+ "dance_charleston": {
+  "glb": "dance-charleston",
+  "fps": 20
+ },
+ "dance_reach_hip": {
+  "glb": "dance-reach-hip",
+  "fps": 20
+ },
+ "dance_simple": {
+  "glb": "dance-simple",
+  "fps": 20
+ },
+ "dance_arm_pump": {
+  "glb": "dance-arm-pump",
+  "fps": 20
+ },
+ "cheer_one_arms": {
+  "glb": "cheer-one-arms",
+  "fps": 20
+ },
+ "cheer_two_arms": {
+  "glb": "cheer-two-arms",
+  "fps": 20
+ },
+ "salute": {
+  "glb": "salute",
+  "fps": 20
+ },
+ "victory": {
+  "glb": "victory",
+  "fps": 20
+ },
+ "victory_fist_pump": {
+  "glb": "victory-fist-pump",
+  "fps": 20
+ },
+ "insult": {
+  "glb": "insult",
+  "fps": 20
+ },
+ "yes": {
+  "glb": "yes",
+  "fps": 20
+ },
+ "reject": {
+  "glb": "reject",
+  "fps": 20
+ },
+ "confused": {
+  "glb": "confused",
+  "fps": 20
+ },
+ "singing": {
+  "glb": "singing",
+  "fps": 20
+ },
+ "dab": {
+  "glb": "dab",
+  "fps": 20
+ },
+ "angry": {
+  "glb": "angry",
+  "fps": 20
+ },
+ "head_nod": {
+  "glb": "head-nod",
+  "fps": 20
+ },
+ "pushup": {
+  "glb": "pushup",
+  "fps": 24,
+  "alto": 1
+ },
+ "jumping_jacks": {
+  "glb": "jumping-jacks",
+  "fps": 24,
+  "alto": 1
+ },
+ "sit_ground_idle": {
+  "glb": "sit-ground-idle",
+  "fps": 24,
+  "alto": 1
+ },
+ "sit_ground_crying": {
+  "glb": "sit-ground-crying",
+  "fps": 24,
+  "alto": 1
+ },
+ "meditate": {
+  "glb": "meditate",
+  "fps": 24,
+  "alto": 1
+ },
+ "guitar_playing": {
+  "glb": "guitar-playing",
+  "fps": 24,
+  "alto": 1
+ },
+ "drumming": {
+  "glb": "drumming",
+  "fps": 24,
+  "alto": 1
+ },
+ "backflip": {
+  "glb": "backflip",
+  "fps": 24,
+  "alto": 1
+ },
+ "chop_wood": {
+  "glb": "chop-wood",
+  "fps": 20
+ },
+ "farm_harvest": {
+  "glb": "farm-harvest",
+  "fps": 20
+ },
+ "farm_plantseed": {
+  "glb": "farm-plantseed",
+  "fps": 20
+ },
+ "farm_watering": {
+  "glb": "farm-watering",
+  "fps": 20
+ },
+ "hammering": {
+  "glb": "hammering",
+  "fps": 20
+ },
+ "fishing_cast": {
+  "glb": "fishing-cast",
+  "fps": 20
+ },
+ "fishing_reel": {
+  "glb": "fishing-reel",
+  "fps": 20
+ },
+ "shovel_dig": {
+  "glb": "shovel-dig",
+  "fps": 20
+ },
+ "fixing_kneeling": {
+  "glb": "fixing-kneeling",
+  "fps": 20
+ },
+ "mining": {
+  "glb": "mining",
+  "fps": 20
+ },
+ "hit_chest": {
+  "glb": "hit-chest",
+  "fps": 30
+ },
+ "hit_head": {
+  "glb": "hit-head",
+  "fps": 30
+ },
+ "turn_left_90": {
+  "glb": "turn-left-90",
+  "fps": 30
+ },
+ "turn_right_90": {
+  "glb": "turn-right-90",
+  "fps": 30
+ },
+ "turn_left_180": {
+  "glb": "turn-left-180",
+  "fps": 30
+ },
+ "turn_right_180": {
+  "glb": "turn-right-180",
+  "fps": 30
+ },
+ "hit_knockback": {
+  "glb": "hit-knockback",
+  "fps": 30,
+  "alto": 1
+ },
+ "death_a": {
+  "glb": "death-a",
+  "fps": 30,
+  "alto": 1
+ },
+ "death_b": {
+  "glb": "death-b",
+  "fps": 30,
+  "alto": 1
+ },
+ "death_c": {
+  "glb": "death-c",
+  "fps": 30,
+  "alto": 1
+ },
+ "death_d": {
+  "glb": "death-d",
+  "fps": 30,
+  "alto": 1
+ },
+ "jump_start": {
+  "glb": "jump-start",
+  "fps": 30,
+  "alto": 1
+ },
+ "jump_air": {
+  "glb": "jump-air",
+  "fps": 30,
+  "alto": 1
+ },
+ "jump_land": {
+  "glb": "jump-land",
+  "fps": 30,
+  "alto": 1
+ },
+ "jump_running": {
+  "glb": "jump-running",
+  "fps": 30,
+  "alto": 1
+ },
+ "dodge_back": {
+  "glb": "dodge-back",
+  "fps": 30,
+  "alto": 1
+ },
+ "dodge_left": {
+  "glb": "dodge-left",
+  "fps": 30,
+  "alto": 1
+ },
+ "dodge_right": {
+  "glb": "dodge-right",
+  "fps": 30,
+  "alto": 1
+ },
+ "roll": {
+  "glb": "roll",
+  "fps": 30,
+  "alto": 1
+ },
+ "land_three_point": {
+  "glb": "land-three-point",
+  "fps": 30,
+  "alto": 1
+ },
+ "flying_forward": {
+  "glb": "flying-forward",
+  "fps": 30,
+  "alto": 1
+ },
+ "freefall": {
+  "glb": "freefall",
+  "fps": 30,
+  "alto": 1
+ },
+ "glide": {
+  "glb": "glide",
+  "fps": 30,
+  "alto": 1
+ },
+ "laytoidle": {
+  "glb": "laytoidle",
+  "fps": 30,
+  "alto": 1
+ },
+ "sword_regular_a": {
+  "glb": "sword-regular-a",
+  "fps": 30
+ },
+ "sword_regular_b": {
+  "glb": "sword-regular-b",
+  "fps": 30
+ },
+ "sword_regular_c": {
+  "glb": "sword-regular-c",
+  "fps": 30
+ },
+ "sword_regular_combo": {
+  "glb": "sword-regular-combo",
+  "fps": 30
+ },
+ "sword_attack": {
+  "glb": "sword-attack",
+  "fps": 30
+ },
+ "two_handed_horizontal_swing": {
+  "glb": "two-handed-horizontal-swing",
+  "fps": 30
+ },
+ "two_handed_overhead_slam": {
+  "glb": "two-handed-overhead-slam",
+  "fps": 30
+ },
+ "one_hand_slash_combo": {
+  "glb": "one-hand-slash-combo",
+  "fps": 30
+ },
+ "spear_thrust": {
+  "glb": "spear-thrust",
+  "fps": 30
+ },
+ "staff_combo": {
+  "glb": "staff-combo",
+  "fps": 30
+ },
+ "staff_spin": {
+  "glb": "staff-spin",
+  "fps": 30
+ },
+ "melee_hook": {
+  "glb": "melee-hook",
+  "fps": 30
+ },
+ "punch_cross": {
+  "glb": "punch-cross",
+  "fps": 30
+ },
+ "punch_jab": {
+  "glb": "punch-jab",
+  "fps": 30
+ },
+ "kick_front": {
+  "glb": "kick-front",
+  "fps": 30
+ },
+ "kick_roundhouse": {
+  "glb": "kick-roundhouse",
+  "fps": 30
+ },
+ "kick_side": {
+  "glb": "kick-side",
+  "fps": 30
+ },
+ "kick_spin": {
+  "glb": "kick-spin",
+  "fps": 30
+ },
+ "kick_breach": {
+  "glb": "kick-breach",
+  "fps": 30
+ },
+ "dual_wield_combo": {
+  "glb": "dual-wield-combo",
+  "fps": 30
+ },
+ "dual_wield_cross_slash": {
+  "glb": "dual-wield-cross-slash",
+  "fps": 30
+ },
+ "dagger_stab": {
+  "glb": "dagger-stab",
+  "fps": 30
+ },
+ "spell_simple_shoot": {
+  "glb": "spell-simple-shoot",
+  "fps": 30
+ },
+ "two_hand_blast": {
+  "glb": "two-hand-blast",
+  "fps": 30
+ },
+ "power_burst": {
+  "glb": "power-burst",
+  "fps": 30
+ },
+ "power_up": {
+  "glb": "power-up",
+  "fps": 30
+ },
+ "attack_ground_pound": {
+  "glb": "attack-ground-pound",
+  "fps": 30
+ },
+ "bow_pull": {
+  "glb": "bow-pull",
+  "fps": 30
+ },
+ "bow_release": {
+  "glb": "bow-release",
+  "fps": 30
+ },
+ "overhandthrow": {
+  "glb": "overhandthrow",
+  "fps": 30
+ },
+ "jump_attack": {
+  "glb": "jump-attack",
+  "fps": 30
+ },
+ "swim_fwd": {
+  "glb": "swim-fwd",
+  "alto": 1,
+  "ciclo": 1,
+  "passo": 1.5
+ },
+ "swim_2": {
+  "glb": "swim-2",
+  "alto": 1,
+  "ciclo": 1,
+  "passo": 1.5
+ },
+ "swim_idle": {
+  "glb": "swim-idle",
+  "alto": 1,
+  "ciclo": 1,
+  "passo": 1.5
+ },
+ "climb_wall": {
+  "glb": "climb-wall",
+  "alto": 1,
+  "ciclo": 1,
+  "passo": 1.5
+ },
+ "wall_run": {
+  "glb": "wall-run",
+  "alto": 1,
+  "ciclo": 1,
+  "passo": 1.5
+ },
+ "ledge_hang": {
+  "glb": "ledge-hang",
+  "alto": 1,
+  "ciclo": 1,
+  "passo": 1.5
+ },
+ "ledge_climb_up": {
+  "glb": "ledge-climb-up",
+  "alto": 1
+ },
+ "climbup_1m": {
+  "glb": "climbup-1m-rm",
+  "alto": 1
+ }
 }
