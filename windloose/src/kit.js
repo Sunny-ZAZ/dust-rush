@@ -54,7 +54,7 @@ const PIEGA0=`uniform vec3 uSe,uHL,uHR,uNL,uNR,uAL,uAR,uGr;uniform float uHi,uFl
 `,PIEGA1=`
 #ifdef USE_SKINNING
 if(uSe.x+uSe.y+uSe.z>.002&&abs(float(skinIndex.x)-uHi)<.5){float sd=smoothstep(-.06,.06,position.x),fr=smoothstep(.04,-.04,position.z);vec3 h=mix(uHL,uHR,sd),kn=mix(uNL,uNR,sd),an=mix(uAL,uAR,sd);float s=h.y+.05-position.y,w=max(uSe.x,mix(uSe.y,uSe.z,sd)*fr)*smoothstep(0.,.05,s);if(w>.001){
-vec3 d1=kn-h,d2=an-kn;float l1=length(d1);d1/=l1;d2=normalize(mix(normalize(d2),uGr,.40)+vec3(0.,0.,-1e-3));float u=max(s,0.),a=smoothstep(0.,.13,u),t=u-l1+.03,m=.5*(t+sqrt(t*t+.0036)),b=smoothstep(-.09,.08,t),R=mix(.090,.066,clamp(u/l1,0.,1.));
+vec3 d1=kn-h,d2=an-kn;float l1=length(d1);d1/=l1;d2=normalize(mix(normalize(d2),uGr,.40)+vec3(0.,0.,-1e-3));float u=max(s,0.),a=smoothstep(0.,.13,u),t=u-l1+.03,m=.5*(t+sqrt(t*t+.0036)),b=smoothstep(-.09,.08,t),R=mix(.082,.062,clamp(u/l1,0.,1.));
 vec3 o=vec3(position.x-h.x,0.,position.z-h.z);float az=abs(o.z),ax=abs(o.x),oriz=(1.-abs(dot(d1,uGr)))*a*(1.-b);if(az>R)o.z*=(R+(az-R)*mix(.16,.45,b))/az;float ex=max(0.,ax-R);if(ax>R)o.x*=(R+ex*mix(1.,.38,oriz))/ax;
 vec3 d=normalize(mix(vec3(0.,-1.,0.),d1,a));d=normalize(mix(d,d2,b));vec3 q=h+vec3(0.,.05,0.)*(1.-a)+d1*(u-m)+d2*m+gir_(d,o);q+=uGr*ex*.80*oriz;float gi=dot(q,uGr)-uFl;if(gi>0.)q-=uGr*gi*.97;transformed=mix(transformed,q,w);
 vNormal=normalize(normalMatrix*(skinMatrix*vec4(mix(normal,gir_(d,normal),w),0.)).xyz);}}
