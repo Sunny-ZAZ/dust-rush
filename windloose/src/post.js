@@ -42,12 +42,12 @@ const RI=quad(`uniform sampler2D st;uniform highp sampler2D d;uniform vec2 os,sp
 vec3 g(ivec2 p){return texelFetch(t,clamp(p,ivec2(0),ivec2(sz)-1),0).rgb;}float q(ivec2 p){return texelFetch(d,clamp(p,ivec2(0),ivec2(sz)-1),0).r;}
 vec3 Y(vec3 c){float a=c.r+c.b;return vec3(a*.25+c.g*.5,(c.r-c.b)*.5,c.g*.5-a*.25);}vec3 Z(vec3 y){float a=y.x-y.z;return vec3(a+y.y,y.x+y.z,a-y.y);}
 /* lettura morbida ma non sfocata del passato (Catmull-Rom in cinque letture) */vec3 S(vec2 b){vec2 P=b*os,c=floor(P-.5)+.5,f=P-c,f2=f*f,a=f*(-.5+f-.5*f2),e=f2*(.5*f-.5),m=1.-a-e,h=(f*.5+2.*f2-1.5*f2*f)/m;vec2 A=(c-1.)/os,M=(c+h)/os,E=(c+2.)/os;vec4 s=vec4(texture(st,M).rgb,1.)*m.x*m.y+vec4(texture(st,vec2(M.x,A.y)).rgb,1.)*m.x*a.y+vec4(texture(st,vec2(A.x,M.y)).rgb,1.)*a.x*m.y+vec4(texture(st,vec2(E.x,M.y)).rgb,1.)*e.x*m.y+vec4(texture(st,vec2(M.x,E.y)).rgb,1.)*m.x*e.y;return max(s.rgb/s.a,0.);}
-void main(){vec2 p=u*sz-sp;ivec2 i=ivec2(floor(p));vec2 f=p-vec2(i)-.5;vec3 a=vec3(0.),b=a,s=a;float W=0.,cn=0.,D=1.;ivec2 iu=ivec2(u*sz);
-for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec3 c=Y(g(i+ivec2(x,y)));vec2 e=vec2(x,y)-f;float w=exp(-2.1*dot(e,e));s+=c*w;W+=w;cn=max(cn,w);a+=c;b+=c*c;if(x*y==0)D=min(D,q(iu+ivec2(x,y)));}
+void main(){vec2 p=u*sz-sp;ivec2 i=ivec2(floor(p));vec2 f=p-vec2(i)-.5;vec3 a=vec3(0.),b=a,s=a,mi=vec3(9.),ma=-mi;float W=0.,cn=0.,D=1.;ivec2 iu=ivec2(u*sz);
+for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec3 c=Y(g(i+ivec2(x,y)));vec2 e=vec2(x,y)-f;float w=exp(-2.1*dot(e,e));s+=c*w;W+=w;cn=max(cn,w);a+=c;b+=c*c;mi=min(mi,c);ma=max(ma,c);if(x*y==0)D=min(D,q(iu+ivec2(x,y)));}
 s/=W;a/=9.;b=sqrt(max(b/9.-a*a,0.));col=vec4(clamp(Z(s),0.,1.),1.);if(nuovo>.5)return;
 vec4 v=ip*vec4(u*2.-1.,D*2.-1.,1.),h=pp*vec4(v.xyz/v.w,1.);vec2 r=h.xy/h.w*.5+.5;bool ok=h.w>0.&&all(greaterThan(r,vec2(0.)))&&all(lessThan(r,vec2(1.)));
 vec3 H=ok?Y(S(r)):s;float di=ok?length((H-a)/(b+.02)):9.,ve=length((r-u)*os);if(mos>0.&&ve>.35){vec3 F=Y(texture(st,u).rgb);float df=length((F-a)/(b+.02))*1.1+.15;if(df<di){H=F;di=df;ok=true;}}
-if(!ok)return;vec3 lar=b*mix(1.35,.85,smoothstep(.3,6.,ve))+.005,o=H-a,R=abs(o/lar);float mx=max(R.x,max(R.y,R.z));if(mx>1.)H=a+o/mx;
+if(!ok)return;vec3 lar=b*mix(1.35,.85,smoothstep(.3,6.,ve))+.005,o=H-a,R=abs(o/lar);float mx=max(R.x,max(R.y,R.z));if(mx>1.)H=a+o/mx;/* niente colori che attorno non ci sono: i bordi netti resterebbero orlati */H=clamp(H,mi,ma);
 float al=mix(.055,.13,smoothstep(.0,8.,ve))*mix(.55,1.35,cn)+.16*smoothstep(1.,4.,mx)+vic;col=vec4(clamp(Z(mix(H,s,min(al,1.))),0.,1.),1.);}`);
 Object.assign(RI.material.uniforms,{st:{value:null},d:{value:null},os:{value:new T.Vector2()},sp:{value:new T.Vector2()},ip:{value:new T.Matrix4()},pp:{value:new T.Matrix4()},nuovo:{value:1},mos:{value:0},vic:{value:0}});
 const pas=[],mv=new T.Matrix4(),mp=new T.Matrix4(),p0=new T.Matrix4(),i0=new T.Matrix4(),cp0=new T.Vector3(),cd0=new T.Vector3(),cd1=new T.Vector3();let giro=0,quale=0,camP=null;

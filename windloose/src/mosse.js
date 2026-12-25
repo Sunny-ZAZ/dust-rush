@@ -72,7 +72,7 @@ export const piede=(str,{v=1,f=1,da=.55,su=0,io=null}={})=>{const A=io||{alt:1,r
 const W0=str.split(' ');if(r0>0&&/[garbowkcvmjizTf]/.test(W0[0][0]))W0.unshift('t.8');/* prima si appoggia, poi il resto */for(const w of W0){const k=w[0],n=+w.slice(1)||1;
 if(k=='S'){posa(.42+.16*Math.min(2,n),.26+.20*n,n);metti(.16,u=>({r:0,av:.3+.1*u}))}
 else if(k=='t'){posa(.30,.13,.45*n);metti(.07,()=>({r:0,av:.35}))}
-else if(k=='p'){const a=r0||.0,H=Math.max(a,.42),d=1.1;seg.push([T,T+d,u=>({r:u<.3?a+(H-a)*ss(0,.3,u):H*(1-ss(.3,1,u)),z:-.08*(1-u),roll:0,av:.3*u})]);T+=d;c.push([T,.5*n*f]);r0=0;metti(.35,u=>({r:0,av:.3+.25*u}))}
+else if(k=='p'){/* pressione lenta: il piede scende e tocca subito, prima il tallone; è il peso che arriva piano, non la suola */const a=r0||.0,H=Math.max(a,.36),d=.56;seg.push([T,T+d,u=>({r:u<.46?a+(H-a)*ss(0,.46,u):H*(1-Math.pow((u-.46)/.54,1.9)),z:-.06*(1-u),roll:.16*ss(.4,.9,u),av:.06})]);T+=d;c.push([T,.5*n*f]);r0=0;metti(.95,u=>({r:0,roll:.16*(1-ss(0,.22,u)),av:.10+.82*ss(.05,.9,u)}))}
 else if(k=='h'){const m=Math.round(n);for(let i=0;i<m;i++){const a=r0;seg.push([T,T+.46,u=>({r:a*(1-u*u)+(a?.12:.30)*4*u*(1-u),roll:-.12*S(u*PI),av:.35})]);T+=.46;c.push([T,.95*f]);r0=0}metti(.08,()=>({r:0,av:.35}))}
 else if(k=='e'){posa(.55,.34+.08*n,.7*n,.42);metti(.42,u=>({r:0,roll:.42*(1-u*u*u),av:.12+.3*u}));c.push([T,.75*n*f])}
 else if(k=='u'){posa(.60,.34+.08*n,.45*n,-.36);metti(.50,u=>({r:0,roll:-.36*(1-u*u),av:.55}));c.push([T,.55*n*f])}
@@ -92,13 +92,13 @@ else if(k=='i'){const d=1.0*n;gr.push([T+.15,T+d-.15]);metti(d,u=>{const e=Math.
 else if(k=='z'){const d=1.7*n;gr.push([T+.1,T+d-.15]);metti(d,u=>({r:0,av:.62,tw:PI*2*Math.round(n)*ss(0,1,u)}))}
 else if(k=='T'){const d=.62*n;gr.push([T+.08,T+d-.08]);metti(d,u=>{const e=Math.min(1,6*u,6*(1-u));return{r:0,roll:.24*e,tw:.44*S(u*2*PI*n)*e,av:.34}})}
 else if(k=='f'){const m=Math.round(n);for(let i=0;i<m;i++){const a=r0;seg.push([T,T+.26,u=>({r:a+(.05-a)*ss(0,.4,u)*(1-ss(.7,1,u))-(a)*ss(.7,1,u),z:.10*ss(0,1,u),roll:.14*S(u*PI),av:.15})]);T+=.26;r0=0;gr.push([T,T+.34]);metti(.34,u=>({r:0,z:.10-.24*ss(0,1,u),roll:-.12*u,av:.42}));metti(.22,u=>({r:.06*S(u*PI),z:-.14*(1-ss(0,1,u)),roll:-.12*(1-u),av:.15}))}}
-else if(k=='y'){const m=n,a=r0,d=.86*m;metti(d,u=>{const e=Math.min(1,5*u);return{r:a+(.15-a)*e+.05*S(u*2*PI*m)**2,z:.17*S(u*2*PI*m)*e*Math.min(1,5*(1-u)),roll:-.26*S(u*2*PI*m)*e,av:.1,sospeso:1}});r0=.15}
-else if(k=='x'){const a=r0,d=1.25*n;metti(d,u=>{const e=Math.min(1,5*u,5*(1-u));return{r:a+(.30-a)*ss(0,.2,u),x:.16*S(u*2*PI*n)*e,z:.13*(1-Math.cos(u*2*PI*n))*.5*e,roll:.12*S(u*2*PI*n+1)*e,av:.08,sospeso:1}});r0=.30}
+else if(k=='y'){const m=n,a=r0;/* tallone piantato, punta che va e viene */if(a>0)posa(.34,Math.max(.24,a),.5,.2);metti(.86*m,u=>{const e=Math.min(1,5*u,5*(1-u));return{r:0,roll:.20*e+.10*S(u*4*PI*m)*e,tw:.36*S(u*2*PI*m)*e,av:.28}});metti(.12,u=>({r:0,av:.35}))}
+else if(k=='x'){const a=r0,d=.95*n;metti(d,u=>{const e=Math.min(1,5*u,5*(1-u));return{r:a+(.50-a)*ss(0,.25,u),x:.18*S(u*2*PI*n)*e,z:.16*(1-Math.cos(u*2*PI*n))*.5*e,roll:.14*S(u*2*PI*n+1)*e,av:.06,sospeso:1}});r0=.50}
 else if(k=='d'){const m=Math.round(7*n);for(let i=0;i<m;i++){const w=.30-.17*i/m,a=r0,H=.13-.05*i/m;seg.push([T,T+w,u=>({r:u<.4?a+(H-a)*ss(0,.4,u):H*(1-Math.pow((u-.4)/.6,2.2)),av:.25,roll:.05})]);T+=w;c.push([T,(.35+.35*i/m)*f]);r0=0}metti(.10,()=>({r:0,av:.45}))}
-else if(k=='q'){const a=r0,d=1.9*n;metti(d,u=>({r:Math.max(0,a+(.26-a)*ss(0,.22,u))*(1-ss(.25,1,u))+.004*S(u*d*34)*(1-u),roll:.05*S(u*d*3),tw:.03*S(u*d*27)*(1-u*.5),av:.15+.3*u}));r0=0;c.push([T,.8*f]);metti(.7,u=>({r:0,av:.45+.30*ss(0,.5,u),tw:.025*S(u*20)}))}
+else if(k=='q'){const a=r0,d=1.9*n,g=Math.min(.5,.62/d);/* cala deciso, poi preme tremando: la forza cresce, la suola è già a terra */seg.push([T,T+d*g,u=>({r:u<.45?a+(Math.max(a,.28)-a)*ss(0,.45,u):Math.max(a,.28)*(1-Math.pow((u-.45)/.55,2)),roll:.10*S(u*PI),av:.12})]);T+=d*g;c.push([T,.8*f]);r0=0;metti(d*(1-g)+.5,u=>({r:0,av:.30+.62*ss(0,.8,u),tw:.030*S(u*d*24)*Math.min(1,5*u,5*(1-u)),roll:.02*S(u*d*17)}))}
 else if(k=='A'){const a=r0,d=1.05;metti(d,u=>({r:a+(1.02-a)*ss(0,.62,u)+.015*S(u*22)*ss(.6,.8,u),z:.05*ss(0,.6,u),roll:.12*ss(.2,.7,u),av:.03}));metti(.23,u=>({r:1.02*(1-Math.pow(u,2.6)),z:.05*(1-u),roll:.12*(1-u),av:.1}));c.push([T,(1.3+.5*n)*f]);r0=0;metti(.30,u=>({r:0,av:.5+.12*u}))}
 else if(k=='w')metti(n,u=>({r:0,roll:0,av:.45+.10*S(u*n*2.2),tw:.05*S(u*n*1.6)}));
-else if(k=='l'){const a=r0;metti(n+.35,u=>{const q=u*(n+.35);return{r:a+(.24-a)*ss(0,.35,q)+.018*S(q*5)*ss(.3,.6,q),roll:.10*S(q*3)*ss(.3,.6,q),av:.12,sospeso:1}});r0=.24}}
+else if(k=='l'){const a=r0,D=.55+.45*n;/* gamba ben alzata, in equilibrio: si vede che aspetta */metti(D,u=>{const q=u*D;return{r:a+(.54-a)*ss(0,.34,q)+.03*S(q*5)*ss(.3,.6,q),roll:.16*S(q*3)*ss(.3,.6,q),av:.05,sospeso:1}});r0=.54}}
 if(r0>0){posa(.4,.3,1);metti(.16,u=>({r:0,av:.3+.1*u}))}
 const R=t=>{t*=v;for(const [a,b,fn] of seg)if(t<b){const q=fn(cl((t-a)/(b-a)));const o={r:0,z:0,roll:0,av:.4,...q};if(o.r>.02)o.roll+=A.pianta*Math.min(1,o.r*6);else{o.av+=A.dondola*S(t*A.passo);o.tw=(o.tw||0)+A.dondola*.8*S(t*A.passo*.7)*Math.min(1,t)}return o}return{r:0,z:0,roll:0,av:.4}};
 return{fine:T/v,c:c.map(([t,k])=>[t/v,k]).sort((a,b)=>a[0]-b[0]),gr:gr.map(q=>q.map(t=>t/v)),r:R,su}};
