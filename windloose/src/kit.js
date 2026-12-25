@@ -14,7 +14,7 @@ const NC=32,NP=1024;export const nT=(()=>{const L=new Float32Array(NC*NC),r=rng(
 export const NOT='uniform sampler2D nT;float fb(vec2 p){return texture2D(nT,p*.03125).r;}float ns(vec2 p){return texture2D(nT,p*.03125).g;}float fb0(vec2 p){return textureLod(nT,p*.03125,0.).r;}float ns0(vec2 p){return textureLod(nT,p*.03125,0.).g;}\n';
 const DM=`float damasco(vec2 p){float w=max(fwidth(p.x),fwidth(p.y)),k=1.-smoothstep(.10,.34,w);if(k<.01)return 0.;float r0=floor(p.y);p.x+=.5*mod(r0,2.);p=fract(p)-.5;float r=length(p),a=atan(p.y,p.x),s=max(w,.012);float f=smoothstep(s,-s,r-.27*(.52+.48*cos(a*4.)))-smoothstep(s,-s,r-.055);float g=smoothstep(s+.012,.004,abs(r-.36-.035*cos(a*8.)));float d=smoothstep(s,-s,abs(abs(p.x)+abs(p.y)-.5)-.012);return clamp(f+g*.8+d*.6,0.,1.)*k;}\n`;
 export const col=x=>{const c=C(x);return `vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})`};
-export const G={t:{value:0},nt:{value:0},wind:{value:1},wet:{value:0},snow:{value:0},rim:{value:C('#ffbd73')},co:{value:C('#000')},cd:{value:V(0,0,1)}};
+export const G={t:{value:0},nt:{value:0},cz:{value:0},wind:{value:1},wet:{value:0},snow:{value:0},rim:{value:C('#ffbd73')},co:{value:C('#000')},cd:{value:V(0,0,1)}};
 const R0=rng(5);
 export const weave=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),d=x.createImageData(64,64);for(let i=0;i<4096;i++){const a=i%64,b=i>>6,v=128+70*Math.sin((a+b)*TAU/8)+40*Math.sin((a-b)*TAU/16)+R0()*30-15;d.data.set([v,v,v,255],i*4)}x.putImageData(d,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t})();
 export const blank=(()=>{const t=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);t.needsUpdate=true;return t})();
@@ -87,3 +87,6 @@ export const piano=(A,{env=1,tr=0,side=0}={})=>{const m=new T.MeshStandardMateri
 export const SCH={w:innerWidth,h:innerHeight};addEventListener('resize',()=>{SCH.w=innerWidth;SCH.h=innerHeight});
 /** fonde i figli diretti di un gruppo che hanno lo stesso materiale */
 export const unisci=(g,fondi)=>{const L=new Map();for(const q of [...g.children])if(q.isMesh&&!q.children.length)(L.get(q.material)||L.set(q.material,[]).get(q.material)).push(q);for(const [m,M] of L){if(M.length<2)continue;const G=M.map(q=>{q.updateMatrix();let h=q.geometry.clone();if(h.index)h=h.toNonIndexed();for(const a in h.attributes)if(!/^(position|normal|uv)$/.test(a))h.deleteAttribute(a);return h.applyMatrix4(q.matrix)});const u=new T.Mesh(fondi(G),m);u.castShadow=M[0].castShadow;u.receiveShadow=M[0].receiveShadow;for(const q of M)q.removeFromParent();g.add(u)}return g};
+
+/** chiome e tronchi fra la camera e chi gioca: un varco pulito attorno a lei (e a chi combatte), non una nube di puntini. cz: quanto è lontano ciò che si guarda, 0 fuori dal gioco */
+export const VARCO='uniform float cz;bool velo_(vec3 v,float a,float b){float k=smoothstep(a,b,length(v));if(cz>0.&&v.z<cz){float r=length(v.xy*vec2(.72,1.))/max(v.z,.1)*cz;k=min(k,max(smoothstep(1.55,2.15,r),smoothstep(cz-.8,cz,v.z)));}return k<fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));}\n';
