@@ -1,7 +1,7 @@
 import {unisci,T,C,V,TAU,cl,ss,lerp,damp,rng,n2,n3,fbm,NO,NOT,nT,G,blade,PHONE,mat} from './kit.js';import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 export const SIZE=640,N=512,CELL=SIZE/N,HALF=SIZE/2;
 // ---- altezza: isola sospesa, con prati, bosco, canyon, lago e il pianoro del Nodo
-import {arreda} from './arredi.js';import {BORGO,CASE,PORTE_,PANCHE_,costruisci,lastra,dentro} from './borgo.js';
+import {arreda} from './arredi.js';import {meraviglie} from './meraviglie.js';import {BORGO,CASE,PORTE_,PANCHE_,costruisci,lastra,dentro} from './borgo.js';
 export const PLACE={via:[0,0],faro1:[78,34],faro2:[-120,-52],faro3:[138,-92],nodo:[4,-222],bosco:[-140,-80],canyon:[150,-80],lago:[-60,92],banco:[-8,10]};
 const flat=(x,z,p,r0,r1)=>1-ss(r0,r1,Math.hypot(x-p[0],z-p[1]));
 const raw=(x,z)=>{let h=(fbm(x*.011+5,z*.011+9,5)-.48)*34+(fbm(x*.04,z*.04,3)-.45)*3;
@@ -168,4 +168,4 @@ W.update=(dt,p,cam,t)=>{W.colpi(dt);W.hour=(W.hour+dt*W.rate*(W.freeze?0:1))%24;
 uni.pl.value.copy(p);sassi(p);{const D=PHONE?34:54,e=cam.matrixWorld.elements,fx=-e[8],fz=-e[10],l=Math.hypot(fx,fz)||1;uni.gc.value.set(cam.position.x+fx/l*D*.33,0,cam.position.z+fz/l*D*.33)}dome.position.copy(cam.position);W.sea.position.x=cam.position.x;W.sea.position.z=cam.position.z;const st=sr*2/sm*2,sx=Math.round(p.x/st)*st,sz=Math.round(p.z/st)*st;sun.target.position.set(sx,p.y,sz);sun.position.copy(sun.target.position).addScaledVector(W.sd,60);
 for(const c of chunks){const e=CN*CELL*.25,d=Math.hypot(Math.max(0,Math.abs(c.cx-cam.position.x)-e),Math.max(0,Math.abs(c.cz-cam.position.z)-e)),l=d<48?0:d<100?1:d<190?2:3;const q=Math.min(3,l+(PHONE?(d>34?1:0):0));if(c.m.geometry!==c.gs[q])c.m.geometry=c.gs[q]}for(const q of W.lod){const u=q[0].userData.c,g=Math.hypot(u[0]-cam.position.x,u[1]-cam.position.z)<q[3]+PASSO*.35?q[1]:q[2];if(q[0].geometry!==g){const bs=q[0].boundingSphere;q[0].geometry=g;q[0].boundingSphere=bs}}for(const [q,D] of W.far)q.visible=Math.hypot(q.userData.c[0]-cam.position.x,q.userData.c[1]-cam.position.z)<D+PASSO*.6;
 for(const f of W.fari){f.k=damp(f.k,f.on,.9,dt);f.wh.rotation.z-=dt*(.05+f.k*1.9);f.gm.emissiveIntensity=.05+f.k*(1.6+.3*Math.sin(t*3));f.gm.color.lerpColors(ca.set('#4a6a70'),cb.set('#7fe6da'),f.k);f.rs.forEach((q,i)=>q.rotation.z+=dt*(i?-.5:.35)*(.1+f.k))}W.nodo.rotation.y+=dt*.09;W.nodo.position.y=hAt(...PLACE.nodo)+17+Math.sin(t*.5)*.6};
-W.scena=s;W.MT={tri,wood,brass,stoneIn,clothA,clothB,mat};W.set(17.2,'sereno');await arreda({s,hAt,solid,panche:W.panche,far:W.far}).catch(e=>console.warn('arredi',e));return W}
+W.scena=s;W.MT={tri,wood,brass,stoneIn,clothA,clothB,mat};W.set(17.2,'sereno');W.vetro=meraviglie({s,hAt,nAt,region,grassAt,solid,far:W.far,inst,tri,PLACE,solids});await arreda({s,hAt,solid,panche:W.panche,far:W.far}).catch(e=>console.warn('arredi',e));return W}
