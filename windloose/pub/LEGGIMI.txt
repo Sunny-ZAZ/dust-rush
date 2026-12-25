@@ -3,8 +3,8 @@ WindLoose - gioco di ruolo d'azione 3D per browser
 1. COME PUBBLICARLO
 È un sito statico già pronto: non c'è niente da compilare o installare.
 Carica TUTTO il contenuto di questa cartella così com'è, tenendo le sottocartelle
-(art, f, fonts, m, t, v). La pagina da aprire è index.html.
-La cartella "v" contiene oltre 1500 voci: caricala tutta, altrimenti i personaggi restano muti.
+(a, art, e, f, fonts, t, v). La pagina da aprire è index.html.
+La cartella "v" contiene oltre 13000 voci: caricala tutta, altrimenti i personaggi restano muti.
 Va bene qualsiasi servizio per siti statici, purché in https. I percorsi sono relativi.
 - Non basta un doppio clic su index.html: il browser blocca i modelli 3D aperti dal disco.
   Per provarlo sul computer: "python3 -m http.server" nella cartella, poi http://localhost:8000
@@ -39,5 +39,5 @@ salvataggi.sql non serve al sito: puoi non pubblicarlo.
 Voci sintetiche: modello Kokoro (licenza Apache 2.0). Basi dei modelli: esempi VRoid in CC0.
 Motore grafico: three.js (MIT). Caratteri: Forum e Alegreya Sans (SIL OFL).
 Texture del mondo e delle case: ricavate da fotografie di Poly Haven e ambientCG, pubblico dominio (CC0).
-Mobili e soprammobili delle case: Poly Haven (CC0), di James Ray Cock, Kuutti Siitonen, Rico Cilliers,
+Mobili, soprammobili delle case, piante e tavolini del villaggio: Poly Haven (CC0), di James Ray Cock, Kuutti Siitonen, Rico Cilliers,
 John Malcolm, Kirill Sannikov e altri autori. Movimenti registrati: archivio della Carnegie Mellon University (mocap.cs.cmu.edu).
