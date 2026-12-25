@@ -6,7 +6,7 @@ import {reazioni} from './reazioni.js';
 export const KM=.06;
 export const mi=(a,b,la,lb,o={})=>({k:'mi',a,b:b||a,la,lb:lb||la,fov:46,...o}),PI=Math.PI;
 /** un passo pesante: la terra trema, la polvere salta */
-export const tonfo=(x,p,f=1)=>{x.shake(.55*f);x.snd(f>1?'schianto':'tonfo');const q=x.L(p[0],0,p[1]);for(let i=0;i<(PHONE?14:30);i++){const a=i*2.4,v=(.12+Math.random()*.5)*f;x.fx.p(q.x+Math.sin(a)*.05,q.y+.012,q.z+Math.cos(a)*.05,Math.sin(a)*v,.10+Math.random()*.4*f,Math.cos(a)*v,i%3?'#8a7a5c':'#5c6a3a',.010+Math.random()*.016,.5+Math.random()*.6,.9,2.2)}};
+export const tonfo=(x,p,f=1)=>{x.shake(.55*f);x.snd(f>1?'schianto':'tonfo');x.batte?.(f);const q=x.L(p[0],0,p[1]);for(let i=0;i<(PHONE?14:30);i++){const a=i*2.4,v=(.12+Math.random()*.5)*f;x.fx.p(q.x+Math.sin(a)*.05,q.y+.012,q.z+Math.cos(a)*.05,Math.sin(a)*v,.10+Math.random()*.4*f,Math.cos(a)*v,i%3?'#8a7a5c':'#5c6a3a',.010+Math.random()*.016,.5+Math.random()*.6,.9,2.2)}};
 /** Un passo intero: il piede arriva in avanti, tacca col tacco, si posa, porta il peso e riparte di punta. T0: quando tocca terra */
 export const PASSO=(T0=.55,h0=.62,via=1)=>t=>{if(t<T0){const k=t/T0;return{r:h0*(1-k*k*(1.6-.6*k)),z:-.24*(1-k)*(1-k*.3),roll:.34*ss(.25,.7,k),av:0}}t-=T0;if(t<.13)return{r:0,z:0,roll:.34*(1-ss(0,.13,t)),av:.10*t/.13};if(!via)return{r:0,z:0,roll:0,av:.10+.45*ss(.13,1,t)-.006*Math.sin(t*2)};if(t<.95)return{r:0,z:0,roll:0,av:.10+.75*ss(.13,.95,t)};if(t<1.35){const k=ss(.95,1.35,t);return{r:0,z:.02*k,roll:-.62*k,av:.85+.1*k}}const k=cl((t-1.35)/.55);return{r:.62*Math.sin(k*1.5),z:.02+.62*k*k*(1.5-.5*k),roll:-.62*(1-k),av:.95*(1-k)}};
 /** steli piegati, briciole di terra e un anello di polvere quando la suola si posa */

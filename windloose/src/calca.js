@@ -3,7 +3,7 @@
 import {T,V,cl,ss,lerp,damp} from './kit.js';import {suolo} from './world.js';
 const S=Math.sin,C=Math.cos,Q=()=>new T.Quaternion(),X1=V(1,0,0),Y1=V(0,1,0),Z1=V(0,0,1),wp=V(),wq=Q();
 /* l'intersuola: quanto cede (metri), quanto è rigida, quanto frena. Gomma alveolata nelle sneaker, cuoio e sughero negli stivali, legno negli zoccoli */
-const SUOLE={sneaker:[.0085,520,20],ciabatta:[.0065,420,24],pantofola:[.0070,300,26],infradito:[.0050,480,22],plateau:[.0045,620,26],anfibio:[.0045,700,30],stivale:[.0035,820,32],stivaletto:[.0035,820,32],mocassino:[.0030,820,32],stringata:[.0028,900,34],ballerina:[.0028,760,30],cinturino:[.0026,860,32],sandalo:[.0040,700,28],tacco:[.0018,1100,36],zoccolo:[.0010,1500,40],zampa:[.0100,340,22],zampina:[.0100,340,22]};
+const SUOLE={galoscia:[.0055,560,22],alta:[.0060,600,22],pista:[.0115,430,17],forata:[.0095,380,20],pelosa:[.0060,480,26],geta:[.0006,1700,42],espadrilla:[.0035,640,30],fibbia:[.0032,860,32],sneaker:[.0085,520,20],ciabatta:[.0065,420,24],pantofola:[.0070,300,26],infradito:[.0050,480,22],plateau:[.0045,620,26],anfibio:[.0045,700,30],stivale:[.0035,820,32],stivaletto:[.0035,820,32],mocassino:[.0030,820,32],stringata:[.0028,900,34],ballerina:[.0028,760,30],cinturino:[.0026,860,32],sandalo:[.0040,700,28],tacco:[.0018,1100,36],zoccolo:[.0010,1500,40],zampa:[.0100,340,22],zampina:[.0100,340,22]};
 const NUDO=[[-.08],[-.03],[.05],[.13]].map(([z])=>V(0,0,z));
 /** pendenza sotto un piede lungo ventitré centimetri */
 export const pend=(x,z,f,l)=>{const u=suolo(x+f.x*.10,z+f.z*.10)-suolo(x-f.x*.10,z-f.z*.10),w=suolo(x+l.x*.045,z+l.z*.045)-suolo(x-l.x*.045,z-l.z*.045);return V(0,1,0).addScaledVector(f,-u/.20).addScaledVector(l,-w/.09).normalize()};
