@@ -16,7 +16,8 @@ const a=Math.atan2(z,x),R=262+26*Math.sin(a*3+1)+18*Math.sin(a*7)+22*(n2(Math.co
 /** una stanza al chiuso, lontana da tutto: quando è accesa, lì dentro il suolo è il suo pavimento */
 export const STANZA={x:250,z:250,y:150,on:0},inStanza=(x,z)=>STANZA.on&&Math.abs(x-STANZA.x)<6&&Math.abs(z-STANZA.z)<6;
 /** quanta erba c'è in un punto: 0 = niente */const ERBA=new Float32Array((N+1)*(N+1));export const erbaIn=(x,z)=>ERBA[cl(Math.round((z+HALF)/CELL),0,N)*(N+1)+cl(Math.round((x+HALF)/CELL),0,N)];
-export const hAt=(x,z)=>{if(inStanza(x,z))return STANZA.y;const u=cl((x+HALF)/CELL,0,N-.001),v=cl((z+HALF)/CELL,0,N-.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*(N+1)+i;return lerp(lerp(H[k],H[k+1],a),lerp(H[k+N+1],H[k+N+2],a),b)};
+/* mentre il mondo si costruisce l'altezza è morbida; a mondo finito diventa quella dei triangoli disegnati, così nessuno galleggia o affonda di qualche centimetro */
+export let hAt=(x,z)=>{if(inStanza(x,z))return STANZA.y;const u=cl((x+HALF)/CELL,0,N-.001),v=cl((z+HALF)/CELL,0,N-.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*(N+1)+i;return lerp(lerp(H[k],H[k+1],a),lerp(H[k+N+1],H[k+N+2],a),b)};
 /** la terra com'è disegnata davvero, triangolo per triangolo: da minuscoli i centimetri contano */
 export const suolo=(x,z)=>{if(inStanza(x,z))return STANZA.y;const u=cl((x+HALF)/CELL,0,N-.001),v=cl((z+HALF)/CELL,0,N-.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*(N+1)+i;return a+b<1?H[k]+(H[k+1]-H[k])*a+(H[k+N+1]-H[k])*b:H[k+N+2]+(H[k+N+1]-H[k+N+2])*(1-a)+(H[k+1]-H[k+N+2])*(1-b)};
 export const nAt=(x,z,o=V())=>o.set(hAt(x-.7,z)-hAt(x+.7,z),1.4,hAt(x,z-.7)-hAt(x,z+.7)).normalize();
@@ -28,12 +29,14 @@ export const RN={prati:'Prati di Alisea',bosco:'Bosco di Vetro',canyon:'Gole di 
 const MG=1.6,CG=new Map(),ck=(x,z)=>(Math.floor(x/12)+500)*1000+Math.floor(z/12)+500;export const solids=[];
 export const solid=(x,z,r,y0,y1,o={})=>{const c={x,z,r,y0,y1,...o};solids.push(c);/* un corpo largo fino a MG deve accorgersi del solido anche se il suo centro sta nel riquadro accanto */const q=r+MG;for(let i=Math.floor((x-q)/12);i<=Math.floor((x+q)/12);i++)for(let j=Math.floor((z-q)/12);j<=Math.floor((z+q)/12);j++){const k=(i+500)*1000+j+500;(CG.get(k)||CG.set(k,[]).get(k)).push(c)}return c};
 const near=(x,z)=>CG.get(ck(x,z))||[];
+/** su che cosa si posa un piede: la terra, oppure il gradino, la piazza o la roccia che ha sotto (y: dove sta adesso) */
+export const pavimento=(x,z,y)=>{let f=suolo(x,z);for(const c of near(x,z)){if(c.off||c.top===0||c.y1<=f)continue;if(c.H){const t=cimaH(c,x,z);if(t>f&&t<=y+.4)f=t}else if(c.y1<=y+.4&&(x-c.x)**2+(z-c.z)**2<c.r*c.r)f=c.y1}return f};export const finito=()=>{hAt=suolo};
 /** Spinge un corpo (raggio r, altezza h) fuori dai solidi; ritorna il piano d'appoggio */
 /* le rocce non sono cilindri: ognuna ha la sua mappa delle altezze (NH×NH, da -LH a LH in unità della roccia), girata e scalata con lei */
 const NH=40,LH=1.45;const mappaH=g=>{const H=new Float32Array(NH*NH).fill(-9),p=g.attributes.position,I=g.index.array,u=v=>(v/LH*.5+.5)*(NH-1);for(let t=0;t<I.length;t+=3){const [a,b,c]=[I[t],I[t+1],I[t+2]],ax=u(p.getX(a)),az=u(p.getZ(a)),bx=u(p.getX(b)),bz=u(p.getZ(b)),cx=u(p.getX(c)),cz=u(p.getZ(c)),D=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz);if(Math.abs(D)<1e-6)continue;for(let i=Math.max(0,Math.ceil(Math.min(ax,bx,cx)));i<=Math.min(NH-1,Math.max(ax,bx,cx));i++)for(let j=Math.max(0,Math.ceil(Math.min(az,bz,cz)));j<=Math.min(NH-1,Math.max(az,bz,cz));j++){const e=((bz-cz)*(i-cx)+(cx-bx)*(j-cz))/D,f=((cz-az)*(i-cx)+(ax-cx)*(j-cz))/D,q=1-e-f;if(e<-1e-3||f<-1e-3||q<-1e-3)continue;const y=e*p.getY(a)+f*p.getY(b)+q*p.getY(c),k=j*NH+i;if(y>H[k])H[k]=y}}return H};
 /** altezza della roccia c nel punto (x,z), oppure -1e9 se il punto è fuori */
 const cimaH=(c,x,z)=>{const dx=(x-c.x)/c.k,dz=(z-c.z)/c.k,a=dx*c.co-dz*c.si,b=dx*c.si+dz*c.co,u=(a/LH*.5+.5)*(NH-1),v=(b/LH*.5+.5)*(NH-1);if(u<0||v<0||u>=NH-1||v>=NH-1)return -1e9;const i=u|0,j=v|0,f=u-i,g=v-j,o=j*NH+i,H=c.H,A=H[o],B=H[o+1],C2=H[o+NH],D=H[o+NH+1],n=H[(g>.5?o+NH:o)+(f>.5?1:0)];if(n<-5)return -1e9;const l=q=>q<-5?n:q;return c.yc+c.ky*((l(A)*(1-f)+l(B)*f)*(1-g)+(l(C2)*(1-f)+l(D)*f)*g)};
-export const collide=(p,r=.32,h=1.6)=>{let floor=hAt(p.x,p.z);for(let it=0;it<2;it++)for(const c of near(p.x,p.z)){if(c.off)continue;const dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz),R=c.r+r;if(d>=R)continue;
+export const collide=(p,r=.32,h=1.6)=>{let floor=suolo(p.x,p.z);for(let it=0;it<2;it++)for(const c of near(p.x,p.z)){if(c.off)continue;const dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz),R=c.r+r;if(d>=R)continue;
 if(c.H){if(p.y>c.y1)continue;const ux=d>1e-4?dx/d:1,uz=d>1e-4?dz/d:0,q=p.y+.45,s=Math.max(.04,c.k*.03);let e=0;while(e<R&&cimaH(c,p.x+ux*(e-Math.min(r,d+e)),p.z+uz*(e-Math.min(r,d+e)))>q)e+=s;if(e){p.x+=ux*e;p.z+=uz*e}const t=cimaH(c,p.x,p.z);if(t<=q&&t>floor)floor=t;continue}
 if(p.y>=c.y1-.45){if(d<c.r+.05&&c.top!==0)floor=Math.max(floor,c.y1);if(p.y>=c.y1-.07||c.top!==0&&d<c.r+.05)continue}if(p.y+h<c.y0)continue;const k=(R-d);if(d>1e-4){p.x+=dx/d*k;p.z+=dz/d*k}else p.x+=R}return floor};
 export const rayClear=(a,b,pad=.25)=>{// frazione libera da a verso b
