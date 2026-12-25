@@ -5,7 +5,7 @@ export const GHIACCIO=[-104,-204];
 /** quanta neve c'è per terra in un punto, da 0 a 1 */
 export const neveV=(x,z)=>ss(0,1,(-z-122)/32)*ss(0,1,(-x-42)/26);
 /** la stessa cosa per la scheda video, con il bordo mosso dal vento */
-export const NEVEV='float neveV(vec2 p){vec2 q=p+(vec2(ns(p*.07),ns(p*.07+9.))-.5)*22.+(fb(p*.5)-.5)*9.;return smoothstep(0.,1.,(-q.y-122.)/32.)*smoothstep(0.,1.,(-q.x-42.)/26.);}\n';
+export const NEVEV='float neveV(vec2 p){if(p.y>-104.||p.x>-24.)return 0.;/* il resto dell isola non paga niente */vec2 q=p+(vec2(ns0(p*.07),ns0(p*.07+9.))-.5)*22.+(fb0(p*.5)-.5)*9.;return smoothstep(0.,1.,(-q.y-122.)/32.)*smoothstep(0.,1.,(-q.x-42.)/26.);}\n';
 const col=(g,f)=>{const p=g.attributes.position,k=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const c=f(p.getX(i),p.getY(i),p.getZ(i));k.set([c.r,c.g,c.b],i*3)}g.setAttribute('color',new T.BufferAttribute(k,3));return g};
 /* un ramo di pino dipinto: rosso = aghi, verde = quanta neve ci sta sopra */
 const ramoT=()=>{const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d'),q=rng(911);x.lineCap='round';const ago=(X,Y,a,l,b)=>{x.strokeStyle=`rgb(${b},0,0)`;x.lineWidth=1.8+q()*1.3;x.beginPath();x.moveTo(X,Y);x.lineTo(X+K(a)*l,Y+S(a)*l);x.stroke()};

@@ -46,10 +46,10 @@ io dolce: Then let’s go and wave back.
 > bro meraviglia: There was a road here. A real one. With lamps.
 > io curioso: Nobody puts lamps on a road that nobody uses.
 > bro triste: No. They don’t.
--- minuscolo ; at=-58,-134 ; o=Un’orma minuscola finisce sotto un sasso: seguila
+-- minuscolo ; at=-70,-150 ; o=Un’orma minuscola finisce sotto un sasso: seguila
 > io curioso: The prints go under here. I’ll have a look.
 > bro dolce: I’ll stand guard. Really stand, this time.
-== eirwen31 ; cast=neve ; mini=lunga ; at=-58,-134 ; giro=1 ; apre=w1 S1.8 w.8|@idle_foldarms|i|serio ; chiude=S1.6 g5 w1|mento|v|dubbio
+== eirwen31 ; cast=neve ; mini=lunga ; at=-70,-150 ; giro=1 ; apre=w1 S1.8 w.8|@idle_foldarms|i|serio ; chiude=S1.6 g5 w1|mento|v|dubbio
 * prima
 io meraviglia: It’s a doorstep. Somebody’s swept it. Who sweeps the snow in the middle of nowhere?
 io paura: Those are guard’s boots. She’s on patrol. She never looks down on patrol.
@@ -68,7 +68,7 @@ neve sollievo: Ground secure. I’ll put it in the log.
 * fine
 io sforzo: She logged me. I’m weather.
 io deciso: Still. I saw it. There’s a door under that stone, Eirwen. With a number on it.
-== numero31 ; cast=neve,bro ; at=-58,-134
+== numero31 ; cast=neve,bro ; at=-70,-150
 * largo
 neve choc: I stood on you?
 io ironico: You sealed my edges.
