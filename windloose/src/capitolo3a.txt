@@ -1,0 +1,234 @@
+# Neve nella zuppa | Snow in the Soup | la Prima Neve | 9
+-- parla ; npc=cenere ; at=-2,12 ; o=Maeve ti chiama: c’è qualcosa nella zuppa
+> cenere choc: Traveller! Come and look at this, and tell me I’m not going daft!
+== zuppa31 ; cast=cenere,bro ; at=-2,12
+* largo
+cenere serio: I ladle the soup. I turn round for the salt. I turn back. Snow.
+io dubbio: Snow? In your soup?
+cenere rabbia: On my soup! A proper little drift! With the sun out!
+* tace bro curioso
+bro curioso: It’s not melting.
+io pensa: The broth’s boiling, and it’s not melting.
+cenere serio: I don’t mind weather. Weather’s got to go somewhere. But it can knock first.
+bro meraviglia: There’s something in it. Look. Right on top.
+io choc: Those are footprints.
+bro serio: They’re the size of a comma.
+-- cerca ; p=10,18/-10,20/-18,2/6,-16/22,2 ; o=Cerca altra neve attorno alla piazza
+> io curioso: Another one. On the windowsill. It’s cold as a key.
+> bro pensa: The prints go round and round. Like somebody waiting for a door.
+> io dubbio: Two people here. One of them was running.
+> bro serio: And they all point the same way. North.
+> io meraviglia: There’s a mitten. It’s made of one thread.
+-- parla ; npc=neve ; at=-16,-10 ; o=Eirwen guarda le montagne e non parla
+== torre31 ; cast=neve,bro ; at=-16,-10
+io serio: Is this yours, Eirwen? The snow?
+neve serio: People always ask me that. No. Mine does what I tell it.
+bro curioso: And this?
+neve pensa: This was told something a long time ago, by somebody else. And it’s still doing it.
+* tace neve triste
+io dolce: You’ve seen it before.
+neve triste: From the lighthouse. Every winter, there’s a light on the White Peaks. Very small. I log it as a star.
+bro dubbio: But it isn’t a star.
+neve colpa: Stars don’t wave.
+* tace io choc
+io serio: How long?
+neve colpa: Eleven winters. I told myself it was the ice.
+io dolce: Then let’s go and wave back.
+-- segui ; npc=bro ; path=-6,-20/-10,-44/-22,-72/-30,-96 ; o=Segui {bro} verso nord
+> bro serio: Nobody lives up there. That’s the first thing you learn. “Mind the well, and nobody lives up there.”
+> io pensa: Who told you that?
+> bro dubbio: Everybody. I don’t think I ever asked why.
+> io deciso: I’m starting to think this whole island runs on questions nobody asked.
+-- lotta ; at=-32,-100 ; w=sentinella,guscio,guscio/ariete,ariete/razza,sentinella ; o=Gli Immoti hanno la brina addosso: fermali
+> io dubbio: They’re frozen! They’re frozen, and they’re still walking!
+> bro grido: Then hit them until they crack!
+-- luci ; p=-40,-112/-46,-122/-54,-130 ; o=Accendi i lumi della vecchia strada
+> bro meraviglia: There was a road here. A real one. With lamps.
+> io curioso: Nobody puts lamps on a road that nobody uses.
+> bro triste: No. They don’t.
+-- minuscolo ; at=-58,-134 ; o=Un’orma minuscola finisce sotto un sasso: seguila
+> io curioso: The prints go under here. I’ll have a look.
+> bro dolce: I’ll stand guard. Really stand, this time.
+== eirwen31 ; cast=neve ; mini=lunga ; at=-58,-134 ; giro=1 ; apre=w1 S1.8 w.8|@idle_foldarms|i|serio ; chiude=S1.6 g5 w1|mento|v|dubbio
+* prima
+io meraviglia: It’s a doorstep. Somebody’s swept it. Who sweeps the snow in the middle of nowhere?
+io paura: Those are guard’s boots. She’s on patrol. She never looks down on patrol.
+neve serio: Halt. Snow pack, uneven. That’s how an avalanche starts.
+* colpi
+neve serio: One must always test the ground. Heel first. Then the whole weight.
+neve pensa: Soft. Too soft. There’s an air pocket.
+io sforzo: I’m the air pocket!
+neve serio: Regulation says, press until it stops moving. It’s still moving.
+neve dubbio: Stubborn snow. I respect that. Again.
+neve deciso: Twist, to seal the edge. Left. Right. Left. As if putting out a very small fire.
+neve triste: I used to do this every night on the balcony. It’s easier than looking at the light.
+neve serio: There. Firm. Nobody will slip here now.
+* via
+neve sollievo: Ground secure. I’ll put it in the log.
+* fine
+io sforzo: She logged me. I’m weather.
+io deciso: Still. I saw it. There’s a door under that stone, Eirwen. With a number on it.
+== numero31 ; cast=neve,bro ; at=-58,-134
+* largo
+neve choc: I stood on you?
+io ironico: You sealed my edges.
+* tace neve colpa
+neve colpa: I am so very sorry. I’ll amend the log.
+bro curioso: What was the number?
+io serio: Seven. “Seven, Halden Row.”
+* tace bro choc
+bro choc: Halden. Astrid’s Halden? The island that fell?
+io pensa: The island that everyone let go of.
+neve serio: Then it didn’t fall. Not all of it.
+io deciso: Somebody caught it. And put it in the snow.
+
+# Passi leggeri | Light Footsteps | l’Orma | 10
+-- parla ; npc=bilancia ; at=6,-12 ; o=Qualcuno deve dirlo ad Astrid
+== astrid32 ; cast=bilancia,bro ; at=6,-12
+bilancia serio: I’ve finished counting the spoons. There are two hundred and six. One is Raze’s pocket.
+io dolce: Astrid. Sit down a minute.
+bilancia paura: That’s what people say before a number goes down.
+io dolce: This one might go up.
+* tace bilancia dubbio
+bro dolce: We found a door on the White Peaks. It was about so big. It said, “Seven, Halden Row”.
+* tace bilancia choc
+bilancia pianto: Seven had a green door. There was a boot scraper, shaped like a hedgehog.
+io meraviglia: There was a hedgehog.
+bilancia paura: Don’t. Please don’t. If I hope, and it’s wrong, I don’t know what I weigh.
+io dolce: Then don’t hope yet. Just walk with us. Count your steps.
+bilancia deciso: One.
+-- vai ; at=-46,-122 ; o=Torna alla vecchia strada del nord
+> bilancia serio: Four thousand and twelve. Four thousand and thirteen.
+> bro sorriso: You could just look at the view.
+> bilancia dolce: I am looking. There are thirty-one trees.
+-- parla ; npc=pattini ; at=-70,-156 ; o=Una ragazza sfreccia sulla neve
+== freya32 ; cast=pattini,bilancia,bro ; at=-70,-156
+* largo
+pattini gioia: Ha! Company! Did you bring food? I’ve been up here for three days!
+bro choc: On purpose?
+pattini entusiasta: There’s ice! Real ice! There’s a whole lake up there as flat as a drum! And it’s haunted, but only a bit!
+bilancia serio: Haunted by how many?
+pattini dubbio: What sort of question is that?
+bilancia deciso: The only sort.
+* tace pattini pensa
+pattini curioso: Well. I skate, and underneath I hear singing. When I stop, it stops. When I skate loudly, somebody bangs on a ceiling.
+io choc: Freya. How big is the ceiling?
+pattini dubbio: I never thought of it as a ceiling. I thought of it as my rink.
+-- cerca ; p=-66,-148/-74,-162/-82,-170/-90,-176 ; o=Segui le orme minuscole nella neve
+> io curioso: A whole family. You can see where the little one was carried.
+> bilancia triste: The father drags his left foot. That’s Mr Penrose. He fell off a cart.
+> bro serio: These are fresh. They go out every night. And they come back.
+> bilancia pianto: They’ve been looking for us. All this time, they’ve been the ones looking.
+-- lotta ; at=-84,-172 ; w=sentinella,sentinella/razza,razza,guscio/mantide,ariete ; o=Difendi le orme dagli Immoti di brina
+> io grido: Mind where you put your feet! Everyone! Mind the prints!
+> pattini gioia: I don’t have feet! I have wheels!
+-- minuscolo ; at=-88,-184 ; o=Scendi alla loro altezza, sulla riva del lago
+> bilancia paura: I can’t come with you. I’d break something. I always do.
+> io dolce: Stay near. Keep counting. It helps.
+== freyamini32 ; cast=pattini ; mini=lunga ; at=-88,-184 ; giro=2 ; apre=j2 S1.7 w.6|evviva|i|gioia ; chiude=c4 S1.9 g4|@victory|a|risata
+* prima
+io meraviglia: From down here, the lake’s an ocean. And it’s glowing.
+pattini entusiasta: One more lap! One more, and then I’ll look for ghosts!
+io paura: Freya’s taken her skates off. She’s putting her boots on. She’s jumping to get warm.
+* colpi
+pattini gioia: Brr! Toes! Wake up, toes! Stamp, stamp, stamp!
+pattini risata: Left foot’s asleep! Come on, you lazy thing!
+io grido: It’s awake! I promise you, it’s awake!
+pattini entusiasta: My gran used to say, dance on it until the snow gives up!
+pattini curioso: Ooh. This patch squeaks. Do it again! Squeak!
+pattini risata: It’s got a beat! Heel, toe, spin! Heel, toe, spin!
+pattini gioia: And a big finish! And hold it. And hold it. And bow!
+pattini sollievo: Lovely. Warm as toast. Best bit of snow on the mountain.
+* via
+pattini sorriso: I should come and stand here every day.
+* fine
+io sforzo: I’m a dance floor. I’m a very cold dance floor.
+io choc: But they saw me. There were faces under the ice. They were all looking up.
+== sotto32 ; cast=bilancia,pattini,bro ; at=-88,-184
+* cielo sera
+pattini choc: That was you? You’re the squeak?
+io ironico: You’ve got excellent rhythm.
+pattini colpa: Oh, I’m going to be sick.
+bilancia serio: How many faces?
+* tace io dolce
+io dolce: I lost count. You’ll have to do it.
+* tace bilancia pianto
+bilancia pianto: I was eight. I counted them all as gone. I wrote it down. I was so sure.
+bro dolce: You were a child with a pencil.
+bilancia deciso: Then I want it back. The pencil. I’ve got a correction to make.
+
+# Il lago che ascolta | The Listening Lake | la Voce | 18
+-- vai ; at=-104,-192 ; o=Raggiungi il centro del lago ghiacciato
+> io meraviglia: There are houses down there. There’s a street. There’s washing on a line.
+> bro meraviglia: It’s all Halden. The whole island. It’s about the size of a tablecloth.
+> bilancia triste: The bakery’s light is on.
+-- eco ; at=-104,-198 ; n=5 ; o=Rispondi alla canzone che sale dal ghiaccio
+> bilancia dolce: “One for the harbour, two for the hill.” They’re singing it. They’re singing my rhyme.
+> io dolce: Then sing it back.
+> bilancia pianto: They stopped. They heard me. They know that somebody’s here.
+== voce33 ; cast=bilancia,bro ; at=-104,-198
+* cielo notte
+narra: And from under the ice, very faint, like a kettle in another house, somebody answered.
+* tace bilancia choc
+bilancia choc: That’s my mother.
+bro pianto: Are you sure?
+bilancia pianto: She’s flat on the third line. She’s always flat on the third line.
+io deciso: How do we get them out?
+bilancia paura: We don’t. Not until we know what’s keeping them small. If they grow under the ice, all at once, it’ll crush them.
+io serio: Somebody made this. Somebody knows how it opens.
+-- parla ; npc=specchio ; at=-122,-190 ; o=C’è una donna immobile tra i pini
+== yukine33 ; cast=specchio,bro ; at=-122,-190
+specchio serio: You’re very noisy. The snow had only just got comfortable.
+io dubbio: Are you the one who did this?
+specchio pensa: No. I only polish. Somebody has to keep the ice clear, or they wouldn’t see the sky.
+* tace io curioso
+io curioso: You’ve been looking after them.
+specchio dolce: For eleven winters. They hold up drawings. I hold up a mirror. It’s not much of a conversation.
+bro serio: Who put them there?
+specchio serio: The Collector. She came out of the storm, with the island in her hands, and she was crying. She said, “Nobody wanted it. So it’s mine.”
+io choc: She saved them.
+specchio triste: She saved them. And then she kept them. It’s surprising how close together those two things are.
+-- specchi ; at=-128,-206 ; n=4 ; o=Usa gli specchi di Yukine per scaldare la porta di ghiaccio
+> specchio serio: Light doesn’t break ice. It persuades it.
+> io deciso: A little to the left.
+> specchio sorriso: There. Did you see? It blushed.
+-- minuscolo ; at=-118,-196 ; o=La fessura si è aperta: entra nel ghiaccio
+> specchio serio: It won’t stay open for long. Be small, be polite, and wipe your feet.
+> io paura: Is there anybody else up here I should know about?
+> specchio pensa: Only the ones who followed you.
+== raze33 ; cast=zanna,jinx ; mini=lunga ; at=-118,-196 ; giro=3 ; apre=l3 S2 w.8|@insult|i|risata ; chiude=S1.7 S2.1 g6|nocche|b|ironico
+* prima
+io deciso: Straight down the crack. Ten steps. Nobody’s about.
+zanna ironico: Well, well. Look what’s wandered off without its big brother or sister.
+jinx entusiasta: Is it the doormat? It’s the doormat! Can I hold its coat?
+io paura: Raze! We’re friends now! You did the washing-up!
+zanna risata: I did. For a year. My hands have gone all soft. But my boots, hero, my boots have missed you.
+* colpi
+zanna gioia: Oh, that’s the stuff. That’s better than a bath.
+jinx risata: Do the slow one! The slow one’s the best!
+zanna ironico: Patience, Jinx. You don’t gulp a thing like this.
+io sforzo: You said you’d changed!
+zanna risata: I have! Now I ask how your day was first! How was your day?
+jinx entusiasta: It says “flat”! Ha! It says its day was flat!
+zanna deciso: Heel. That’s for the soup ladles. Toe. That’s for the big pot.
+zanna rabbia: And this one’s for walking up a mountain without telling us!
+jinx serio: We were worried, you know. That’s why she’s doing it so hard.
+zanna colpa: Shut up, Jinx.
+* via
+zanna dolce: Right. That’s off my chest. Now, what are we rescuing?
+* fine
+io sforzo: Some people send a letter.
+io ironico: She was worried. I’ve got her worry printed all down my back.
+== squadra33 ; cast=zanna,jinx,bro ; at=-118,-196
+zanna serio: You went up there on your own. After last time.
+bro ironico: I’m standing right here, Raze.
+zanna ironico: As I said. On your own.
+* tace bro rabbia
+jinx choc: There are people in the ice. Raze. There are little people in the ice!
+zanna choc: Whose?
+io serio: Astrid’s.
+* tace zanna serio
+zanna serio: Right. Nobody treads on this lake. Nobody. If I see one boot on it, that boot’s mine.
+jinx dubbio: But you just.
+zanna rabbia: That was different! That was family!
+

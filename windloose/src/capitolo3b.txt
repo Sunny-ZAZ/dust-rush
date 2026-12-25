@@ -1,0 +1,261 @@
+# La collezionista | The Collector | la Promessa | 21
+-- luci ; p=-126,-212/-134,-206/-142,-198/-148,-190 ; o=Accendi i lumi verso la casa della Collezionista
+> bro serio: Fresh candles. She’s expecting us.
+> zanna dubbio: I don’t like polite villains. They always turn out to have a point.
+> io pensa: She’s left the path swept.
+> jinx paura: There’s a bird watching us. It’s got a notebook.
+-- lotta ; at=-146,-192 ; w=mantide,mantide,guscio/razza,razza,sentinella/colosso,ariete ; o=I guardiani di ghiaccio non lasciano passare
+> zanna gioia: Finally! Somebody my own size!
+> io grido: Watch the big one! It’s going to stamp!
+-- parla ; npc=corvo ; at=-152,-186 ; o=La Collezionista ti aspetta
+== corvo34 ; cast=corvo,bro,zanna ; at=-152,-186
+* cielo notte
+corvo dolce: Come in, come in. Mind the shelf. Everything on it was once the end of the world.
+io dubbio: You’re the Collector.
+corvo serio: Morrigan. I pick up what people put down. Buttons. Letters. Islands.
+bro rabbia: There are people in that ice!
+corvo serio: There were people in that storm. I counted eleven villages watching from their windows. I didn’t see one of them open a door.
+* tace bro colpa
+io serio: So you caught Halden.
+corvo nostalgia: In my coat. It was falling past me like a dropped plate. I made it small, because small things don’t shatter. And I made it cold, because cold things last.
+io dolce: That was kind.
+corvo dolce: Yes. It was.
+io serio: And then you didn’t tell anybody.
+* tace corvo rabbia
+corvo rabbia: Tell whom? The ones who let go?
+io deciso: The ones who’ve been looking.
+corvo ironico: I’ve heard that before. People look for a week. Then there’s soup.
+* tace io triste
+corvo serio: I’ll make you a bargain, small hero. Spend one night as something in my collection. If anybody comes for you before dawn, I’ll open the ice.
+bro choc: Absolutely not!
+io deciso: Done.
+-- minuscolo ; at=-150,-184 ; o=Accetta la prova: mettiti nella collezione
+> bro paura: I’ll be right outside. All night. I’ll be so loud.
+> io dolce: That’s the idea.
+== collezione34 ; cast=corvo ; mini=lunga ; at=-150,-184 ; giro=3 ; apre=w1.6 l3 w1|mento|b|serio ; chiude=i3 S1.8 g6 w1.4|@idle_listening|v|triste
+* prima
+io deciso: One night. I’ve slept in worse places. I’ve slept on worse shoes.
+corvo dolce: Every new piece has to be pressed. Like a flower. Otherwise, it curls.
+io paura: Pressed? Nobody said anything about pressed!
+* colpi
+corvo serio: Slowly. One never hurries with something that’s going to last for ever.
+corvo dolce: A violet takes three days. A love letter takes a week. You, I think, about a minute.
+io sforzo: I’m not curling! I promise I’m not curling!
+corvo ironico: They all say that. Then you turn round, and they’ve gone home.
+corvo pensa: A little more on the edges. There. You’re coming up beautifully.
+corvo rabbia: Do you know how many people came for Halden? In eleven years? Do you?
+corvo triste: I kept a chair out. I kept a chair out, and a lamp.
+io dolce: One. Eirwen saw the lamp.
+corvo choc: What did you say?
+corvo serio: No. Hold still. You’ll smudge.
+* via
+corvo dolce: Item four hundred and nine. Traveller. Condition, flat. Origin, somebody’s sibling.
+* fine
+io sforzo: I’ve got a label. She’s given me a label.
+io pensa: And right next to me on the shelf, there’s a chair. A tiny one. Nobody’s ever sat in it.
+== notte34 ; cast=corvo ; at=-152,-186
+* cielo notte
+corvo pensa: It’s nearly dawn. It’s very quiet out there.
+io dolce: Listen harder.
+* tace corvo dubbio
+narra: First, there was a drum. Then a ladle, on a pan. Then somebody singing, dreadfully, about a doormat.
+corvo choc: What is that awful noise?
+io risata: That’s everybody.
+-- difendi ; at=-138,-198 ; t=75 ; w=guscio,guscio,guscio/sentinella,sentinella,razza/mantide,ariete,ariete ; o=Tieni aperto il sentiero: il villaggio sta salendo
+> bro grido: This way! Follow the lamps! Mind the ice!
+> cenere sforzo: Forty years I’ve lived here, and nobody told me there were stairs!
+> zanna grido: If you can hold a spoon, you can hold a line!
+== arrivo34 ; cast=corvo,cenere,bilancia ; at=-138,-198
+* cielo alba
+* largo
+cenere rabbia: Which one of you has got my Traveller?
+corvo paura: How many of you are there?
+bilancia serio: Sixty-three. The Hendersons stayed with the hens.
+* tace corvo choc
+corvo pianto: They came up a mountain. In the dark. For one.
+cenere serio: Of course we did. It’s supper at seven.
+bilancia dolce: You’re Morrigan. You caught my mother.
+* tace corvo choc
+corvo choc: You’re the child. There was a gap, in the street. There was a coat on a hook, very small. I looked for you everywhere.
+bilancia pianto: I was let go first.
+corvo pianto: I had one piece missing. For eleven years. I thought I’d dropped it.
+io dolce: You didn’t drop her. She walked.
+corvo deciso: Bring them. Bring all of them. I’ll show you how it opens.
+
+# Il disgelo | The Thaw | il Disgelo | 11
+-- parla ; npc=corvo ; at=-112,-190 ; o=Morrigan spiega come si apre il lago
+== chiave35 ; cast=corvo,bilancia,bro ; at=-112,-190
+corvo serio: The ice isn’t locked. It’s listening. It melts when it hears its own street.
+bro dubbio: And what does a street sound like?
+corvo nostalgia: Doors. Kettles. A row about a bicycle. I could never do it on my own. One person can’t make a street.
+bilancia deciso: What about sixty-three?
+corvo paura: They have to come up slowly, one at a time. And while they’re still small, anything could hurt them. A bird. A boot.
+io ironico: I know a bit about boots.
+corvo serio: Yes. You’ll be their guide.
+-- cerca ; p=-92,-196/-100,-188/-116,-194/-114,-214/-98,-218 ; o=Porta i suoni di casa attorno al lago
+> cenere dolce: That’s my kettle. It sings in the key of trouble.
+> zanna sorriso: That’s the creak from our front step. I had to unscrew it.
+> bilancia dolce: That’s a pencil on a slate. My mother used to say it set her teeth on edge.
+> bro risata: That’s us, arguing. I recorded it at breakfast.
+> io meraviglia: Listen. The ice is humming back.
+-- anelli ; p=-88,10,-190/-96,16,-180/-110,22,-178/-124,26,-188/-126,28,-206/-114,24,-220/-98,18,-218 ; t=65 ; o=Porta il vento caldo in cerchio sopra il lago
+> io sforzo: Round and round! Like stirring soup!
+> corvo grido: It’s going! The middle’s going! Don’t stop now!
+> io gioia: I can see chimneys!
+-- minuscolo ; at=-90,-190 ; o=Guida la prima famiglia fino alla riva
+> io deciso: Everybody hold hands. Walk in my footsteps. If I say “flat”, you lie flat.
+> bilancia dolce: Mr Penrose, left foot first. That’s it. That’s it!
+== guida35 ; cast=sarta,bro,fornaia ; mini=corsa ; at=-90,-190
+* prima
+io deciso: Eight of you, and one of me. Nobody runs until I run.
+fornaia gioia: I’ve brought blankets! Where does everybody want the blankets?
+io choc: Hazel! Not there! Stay on the path!
+* passa
+io sforzo: That’s one boot! Stay close to me!
+io sforzo: And that’s two! Mind the baby!
+io grido: Now! To the big mitten! Run!
+* via
+fornaia pensa: I could’ve sworn that the snow just said “mind the baby”.
+* fine
+io pianto: They made it. They’re in the mitten. All eight.
+fornaia choc: There were people there? I was dancing about with blankets!
+bro dolce: You brought blankets. That’s what they’ll remember.
+* suola
+sarta dubbio: There’s ice stuck to my boot. It’s waving.
+sarta paura: Traveller! Oh, my dear! Hold on, I’ll walk on one leg!
+* sceso
+io risata: She hopped the whole way. I’ve never been so seasick.
+-- lotta ; at=-92,-208 ; w=sentinella,sentinella,sentinella/colosso,razza/mantide,mantide,alfiere ; o=Gli Immoti sentono il disgelo: tienili lontani
+> zanna grido: Nobody steps on this lake! I made a rule!
+> io deciso: You heard her!
+-- minuscolo ; at=-94,-186 ; o=Riposati un momento, grande come un’unghia
+> io sforzo: Forty trips. I’ll just sit down for a second. Just one.
+> bro sorriso: You’ve earned it. I’ll keep watch. Trust me.
+== famiglia35 ; cast=bro,zanna ; mini=lunga ; at=-94,-186 ; giro=3 ; apre=w1 l2 S1.7|@idle_foldarms|i|ironico ; chiude=S1.9 g5 w1|sbadiglio|a|sorriso
+* prima
+io sollievo: Quiet. Finally. Nobody needs me for a whole minute.
+bro ironico: Do you know what today is?
+io dubbio: Thursday?
+bro sorriso: It’s one year since you fell on your face in the square. I’ve been saving this.
+* prima2
+io sollievo: Quiet. Finally. Nobody needs me for a whole minute.
+zanna ironico: Do you know what today is, doormat?
+io dubbio: Thursday?
+zanna gioia: It’s one year since I first trod on you. I’ve been saving this.
+* colpi
+bro risata: Happy anniversary!
+bro ironico: Traditional gift for the first year’s paper. So I thought I’d make some.
+io sforzo: I’ve been rescuing people all day!
+bro dolce: I know. I’m very proud of you. Lift your chin, you’re creasing.
+bro gioia: I could do this in my sleep. I think I once did.
+bro ironico: Do you remember the bench? I miss the bench.
+bro pensa: You used to squeak more. You’re getting good at this. It’s taking the fun out of it.
+bro risata: No, wait. There it is! There’s the squeak!
+bro sorriso: One more for luck. And one, because you ate my dumpling in spring.
+* colpi2
+zanna risata: Happy anniversary, doormat!
+zanna ironico: First year’s paper, isn’t it? Hold still. I’m making paper.
+io sforzo: I’ve been rescuing people all day!
+zanna dolce: I know. I saw. You were all right. Don’t tell Jinx that I said so.
+zanna gioia: I’ve trodden on princes, hero. None of them had your spring.
+zanna deciso: Left a bit. There’s a stone under you. We can’t have you uncomfortable.
+zanna pensa: You used to squeak more. Have you been practising?
+zanna risata: Ha! There it is! There’s the squeak!
+* via
+bro dolce: Come on. Up you get. Forty-one’s waiting.
+* via2
+zanna dolce: Up you get, then. Forty-one’s waiting.
+* fine
+io sforzo: Forty-one can have a minute.
+io ironico: Next year, I’m asking for flowers.
+== madre35 ; cast=bilancia,corvo ; at=-94,-186
+* cielo sera
+bilancia serio: That’s a hundred and ten. That’s everyone from the Row, and the harbour, and the mill.
+io dolce: Who’s left?
+bilancia paura: The green door. She won’t come out. She’s standing on the step. She says she’s waiting for her daughter to come home from school.
+* tace io pianto
+corvo dolce: She’s said that every evening. I used to tell her, “Soon.”
+bilancia pianto: I’m so big. She won’t know me. I’ve got big, and I’ve got stern, and I weigh things.
+io dolce: Give me your hand.
+bilancia dubbio: Why?
+io sorriso: Because I know how to make people the right size for a front door.
+* luce
+narra: And the judge of Velaria, who had never in her life been late, ran the last eleven steps.
+
+# Un posto accanto al fuoco | Room by the Fire | il Fuoco | 15
+-- parla ; npc=neve ; at=-104,-184 ; o=Eirwen ha visto muoversi la montagna
+== valanga36 ; cast=neve,corvo,bro ; at=-104,-184
+* cielo buio
+* scossa
+neve serio: The top of the mountain has just stood up.
+bro choc: Stood up?
+corvo paura: The cold. I asked it to keep them. I never told it that it could stop.
+io serio: So it thinks we’re stealing them.
+corvo colpa: It’s only doing what I said. It’s been so loyal. It’s been the only one who stayed.
+* tace neve deciso
+neve deciso: I’ve watched that mountain for eleven years and done nothing. Today, I’d like to be in the log.
+-- difendi ; at=-94,-190 ; t=90 ; w=sentinella,sentinella,razza/mantide,mantide,ariete/colosso,sentinella/alfiere,razza,razza ; o=Difendi la gente di Halden mentre scende
+> neve grido: Down the old road! Follow the lamps! Don’t run!
+> jinx grido: Oi! Icicles! Pick on someone with nails in her boots!
+> bilancia deciso: A hundred and nine! A hundred and ten! Mother, keep hold of the rope!
+> zanna sforzo: This is the last time I do anything nice!
+-- minuscolo ; at=-98,-214 ; o=Il cuore del freddo è minuscolo: raggiungilo da sotto
+> corvo serio: There’s a thread of ice at its heel. That’s my promise. Cut it, and it’s free to listen.
+> io deciso: Its heel. Of course it’s the heel.
+== tallone36 ; cast=corvo,neve ; mini=lunga ; at=-98,-214 ; giro=2 ; apre=S1.8 w.8 l2|nocche|i|deciso ; chiude=S2 i2 g4|mento|v|pianto
+* prima
+io deciso: There it is. A single thread, tied in a bow. It’s frozen solid.
+corvo serio: It won’t break for you. I tied it. It only knows my step.
+io paura: Your step? Morrigan, I’m still holding it!
+corvo dolce: I know. Hold it tight. And I’m sorry, for once.
+* colpi
+corvo sforzo: I promised I’d keep them. That’s one!
+io sforzo: I’ve got it! Again!
+corvo pianto: I promised I’d never let anybody drop them. That’s two!
+neve serio: It’s cracking. Your left heel, Morrigan. All your weight.
+io sforzo: Yes! All her weight! Lovely! Thank you, Eirwen!
+corvo rabbia: I promised, and I promised, and I never once asked if they wanted to go home!
+corvo sforzo: Break! Break, you stubborn, faithful, stupid thing!
+neve grido: One more! It’s going!
+corvo pianto: You can stop now. You did so well. You can stop.
+* via
+corvo sollievo: It’s broken. I’ve broken it. I’ve never broken anything before.
+* fine
+io sforzo: The thread. And two ribs. And possibly my hat.
+io deciso: Now let’s go and talk to a mountain.
+-- boss ; at=-104,-200 ; foe=gelido ; o=Ferma il Guardiano dell’Inverno
+== pace36 ; at=-104,-200 ; foe=gelido
+* cielo sera
+* largo
+io grido: You can put them down! They’ve got somebody to hold them now!
+narra: And the winter looked down the mountain. It saw the lamps, and the blankets, and a woman with a ladle, shouting at a hundred people to wipe their feet.
+io dolce: Look. Every one of them. They’re holding hands.
+narra: It had been told to stay until somebody came. And somebody had.
+io dolce: Thank you. You can go and be snow now.
+* luce
+narra: So it lay down along the mountain, and it was only weather, and it was beautiful.
+-- parla ; npc=cenere ; at=-2,12 ; o=Torna in piazza: la pentola è di nuovo troppo piccola
+== fuoco36 ; cast=cenere,corvo,bilancia,bro ; at=-2,12
+* cielo notte
+* largo
+cenere rabbia: A hundred and ten! For supper! And nobody thinks to send a note!
+bro risata: You’re smiling, Maeve.
+cenere gioia: I’m not smiling! This is how I look when I need a bigger pot!
+* tace corvo triste
+corvo triste: I should go. My shelves are empty. I ought to dust them.
+bilancia serio: Sit down, please.
+corvo dubbio: I kept your mother in a lake.
+bilancia dolce: You kept my mother.
+* tace corvo pianto
+bilancia serio: There’s a chair. I counted. I’ve checked it nine times. There’s one more chair than there are people. So somebody’s missing, and it’s you.
+corvo pianto: I don’t know how to be collected.
+io sorriso: It’s easy. You sit there, and somebody hands you a bowl.
+cenere serio: And you eat it while it’s hot. That’s the only rule.
+* tace corvo sorriso
+bilancia meraviglia: She was flat again. On the third line. Did you hear?
+io dolce: I heard.
+bilancia gioia: It was perfect.
+bro curioso: Is it snowing?
+io sorriso: Only a bit. It’s knocking first.
+narra: Nothing that’s loved is ever only put away. It’s waiting, that’s all. Go and open the door.
+* titolo Fine del Capitolo Tre | Cento e dieci cucchiai, e una sedia in più
