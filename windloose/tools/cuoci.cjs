@@ -5,4 +5,4 @@ const chiedi=async(g,f,...a)=>g.evaluate(async([f,a])=>{const r=await window[f](
 // le basi nascono da tutti i personaggi: una pagina sola le raccoglie, altre due la aiutano con i file
 const uno=async(g,id)=>{const r=await chiedi(g,'cuoci',id);r.forme.forEach(f=>forme.add(f));const b=Buffer.from(r.b,'base64');mb+=b.length;fs.writeFileSync(R+'/e/'+id+'.bin',zlib.gzipSync(b,{level:9}));console.log(r.info,(b.length/1048576).toFixed(2)+' MB')};
 for(const id of lista)await uno(g,id);if(!process.argv[2]){const r=await chiedi(g,'cuociBasi'),b=Buffer.from(r.b,'base64');fs.writeFileSync(R+'/e/basi.bin',zlib.gzipSync(b,{level:9}));console.log('basi',r.info,(b.length/1048576).toFixed(2)+' MB')}
-console.log('forme diverse',forme.size,'totale',(mb/1048576).toFixed(0)+' MB');await br.close();sv.close()});
+console.log('forme diverse',forme.size,'totale',(mb/1048576).toFixed(0)+' MB');await br.close();sv.close();execFileSync('node',[p.join(__dirname,'piega.mjs')],{stdio:'inherit'})});
