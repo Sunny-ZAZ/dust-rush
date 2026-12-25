@@ -8,7 +8,7 @@ export const REGNI=[
 ['bosco','Castello di Vetro',-316,-106,17,[-374,-134],'sylvaine','La regina che non dorme mai'],
 ['gole','Castello di Sabbia',270,-235,20,[342,-248],'zahra','La regina del vento secco'],
 ['vette','Castello d’Inverno',-238,-272,18,[-262,-326],'hesper','La regina della prima neve']
-].map(([id,n,x,z,R,v,q,d])=>{const l=H(v[0]-x,v[1]-z),gx=(v[0]-x)/l,gz=(v[1]-z)/l,ro=Math.atan2(gz,-gx),c=C(ro),s=S(ro);/* nel progetto il portone guarda verso −u */const L=(u,w)=>[x+u*c+w*s,z-u*s+w*c];return{id:'c_'+id,terra:id,n,x,z,R,ro,q,d,L,cancello:L(-R-3,0),fuori:v,corte:L(-R*.34,0),porta:L(R*.02,0)}});
+].map(([id,n,x,z,R,v,q,d])=>{const l=H(v[0]-x,v[1]-z),gx=(v[0]-x)/l,gz=(v[1]-z)/l,ro=Math.atan2(gz,-gx),c=C(ro),s=S(ro);/* nel progetto il portone guarda verso −u */const L=(u,w)=>[x+u*c+w*s,z-u*s+w*c];return{id:'c_'+id,terra:id,n,x,z,R,ro,q,d,L,cancello:L(-R-3,0),fuori:v,corte:L(-R*.34,0),udienza:L(-R*.66,0),porta:L(R*.02,0)}});
 /** chi regna dove: la fortezza e il castello dei gemelli c'erano già */
 export const REGINE={prati:'rosalind',giardino:'ottilie',laguna:'nerissa',bosco:'sylvaine',gole:'zahra',vette:'hesper',rocca:'vesna'};
 /* id, nome, dove, raggio, quante case, che cosa ha di suo, riga */

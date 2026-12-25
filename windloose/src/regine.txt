@@ -1,0 +1,293 @@
+# Il grano che non si piega | The Wheat That Won’t Bow | Rosalind
+== rosa1 ; cast=rosalind ; at=267.3,252.2
+* largo
+rosalind serio: You there. You’re standing on Tuesday’s bread.
+io paura: Sorry! I didn’t see any bread.
+rosalind ironico: You wouldn’t. It’s still wheat. Rosalind, queen of the meadows. You fell on my best field, Traveller.
+io triste: I didn’t choose where to fall.
+rosalind serio: No. But the stalks you flattened never stood up again. Four rows. Every village on this side eats from those rows.
+io deciso: Then tell me how to stand them up.
+rosalind pensa: The seed heads scattered. Gold ones. They remember which way is up. Bring them to me, and we’ll see what you’re worth.
+-- cerca ; o=Raccogli le spighe d’oro attorno al castello ; p=292,268/300,238/276,212/238,214/224,262
+> rosalind serio: Gently! That one is older than your sister.
+> io dubbio: It’s warm. Is wheat supposed to be warm?
+> rosalind dolce: It’s been holding on to noon. That’s all it knows how to do.
+-- lotta ; at=300,262 ; w=guscio,guscio,sentinella/sentinella,ariete,guscio/alfiere ; o=Scaccia gli Immoti dal campo
+> rosalind rabbia: Off my barley! All of you!
+> rosalind deciso: Cut low, Traveller. Like a harvest!
+== rosa2 ; cast=rosalind ; at=300,262 ; mini=lunga ; apre=h1.6 S1.6 g3|regia|i|deciso ; chiude=S1.8 p1.4|saluta|b|ironico
+* prima
+io dubbio: If I’m small, I can plant the seeds straight in the row.
+rosalind serio: Now, tread it in. Heel first. My grandmother’s way.
+io paura: Rosalind! I’m still in the row! Rosalind!
+* colpi
+rosalind deciso: One. For the seed.
+rosalind serio: Two. For the rain.
+rosalind ironico: This furrow has a lump in it. A loud one.
+rosalind deciso: Down. Every good field was stepped on first.
+rosalind pensa: Did my wheat just say my name?
+rosalind serio: Good. Then it knows who’s asking.
+* via
+rosalind gioia: Flat as a table. Lovely.
+* fine
+io sforzo: I’ve been sown. I’ve actually been sown.
+== rosa3 ; cast=rosalind ; at=267.3,252.2
+* luce
+rosalind meraviglia: They’re standing. Look. All four rows.
+io dolce: They only needed somebody to hold them down for a minute.
+rosalind ironico: That was you, in the furrow. I did wonder.
+io ironico: You did not wonder very long.
+rosalind risata: I’m a queen, not a saint. Listen. Bread is a promise you keep every morning. You kept yours.
+rosalind deciso: So I’m coming with you. The wheat can bow to the wind for a while.
+# La rosa che non si apre | The Rose That Won’t Open | Ottilie
+== otti1 ; cast=ottilie ; at=162.1,428.5
+* largo
+ottilie entusiasta: Visitors! Tiny visitors! Well, everyone’s tiny here. Mind the bee.
+io paura: That’s a bee? It’s the size of a dog!
+ottilie sorriso: That’s Clementine. She’s a baby. I’m Ottilie. I’m queen of everything that grows too much.
+io curioso: Why is everything so big?
+ottilie triste: Because it’s waiting. When the wind stopped, nothing knew when to finish growing. Everything opened. Everything but one.
+ottilie serio: My oldest rose. She’s been shut since the night you fell. I think she’s frightened.
+io dolce: What would make her feel safe?
+ottilie pensa: Light. And somebody small enough to whisper.
+-- luci ; o=Accendi i lumi del roseto ; p=150,400/186,408/190,446/140,452/130,424
+> ottilie gioia: Oh, look! The foxgloves are leaning in to listen!
+> io sorriso: They’re taller than the tower.
+> ottilie ironico: The tower is very jealous.
+-- difendi ; at=166,404 ; t=60 ; w=guscio,medusa/sentinella,guscio,guscio/razza,sentinella ; o=Proteggi la vecchia rosa
+> ottilie grido: Not the roots! Anything but the roots!
+> ottilie deciso: Clementine! Do the thing we practised!
+== otti_seme ; cast=ottilie ; at=166,404 ; mini=lunga ; apre=b1.2 S1.4 u1.2|evviva|i|gioia ; chiude=S1.5 r3|baciamano|b|risata
+* prima
+io dolce: I’ll climb down to her roots and whisper. Nobody move, please.
+ottilie entusiasta: Now she needs her bed tucked in! Firm soil, happy roots!
+io paura: Ottilie, wait! I haven’t whispered yet!
+* colpi
+ottilie gioia: Pat! Pat! Pat! Goodnight, roots!
+ottilie risata: Oh, this bit wriggles! It must be a very happy worm!
+ottilie entusiasta: And a little twist, so the water stays in!
+ottilie pensa: Worms don’t usually say “excuse me”.
+ottilie ironico: Well, this one was raised properly.
+ottilie gioia: And a hop, for luck!
+* via
+ottilie dolce: There. All tucked in.
+* fine
+io sforzo: I whispered. It came out as more of a squeak.
+io dolce: But she heard me.
+== otti2 ; cast=ottilie ; at=162.1,428.5
+* tace ottilie choc
+ottilie meraviglia: She’s opening. Shh. Shh, everyone. She’s opening.
+io meraviglia: There’s something inside. A shoe. A very small shoe.
+ottilie pianto: That’s mine. I was four. I hid it there so I’d never have to grow out of it.
+io dolce: And she kept it shut so you wouldn’t lose it.
+ottilie risata: Silly old rose! It doesn’t even fit!
+ottilie deciso: All right. I’ve been the same size for a very long time. I’d like to see something bigger than my garden. Take me along?
+# Quello che la marea ha preso | What the Tide Took | Nerissa
+== neri1 ; cast=nerissa ; at=-465.2,-98.9
+* largo
+nerissa serio: The tide goes out at six. It’s seven. It hasn’t moved.
+io curioso: Maybe it’s late.
+nerissa ironico: The tide is never late. People are late. Nerissa. I keep the lagoon’s accounts. What it swallows, what it gives back.
+io dubbio: And what does it owe?
+nerissa triste: Five lanterns. Five boats that went out on the night the wind stopped. The lights came back. The boats didn’t.
+nerissa serio: The lights have drifted off again. If nobody brings them home, the water won’t know the debt is paid.
+io deciso: Then we’ll bring them home.
+-- cerca ; o=Riporta le lanterne che la marea ha lasciato ; p=-448,-112/-438,-88/-452,-70/-470,-126/-430,-104
+> nerissa serio: That’s Orla’s. She painted a whale on it. It looks like a potato.
+> io sorriso: It’s a very good potato.
+> nerissa dolce: She’d have pushed you in for that.
+-- lotta ; at=-440,-108 ; w=medusa,medusa,razza/razza,sentinella,medusa/razza,razza,alfiere ; o=Libera la secca dagli Immoti
+> nerissa deciso: Low water! Fight them while they can’t swim!
+== neri2 ; cast=nerissa ; at=-440,-108 ; mini=lunga ; apre=l1.4 S1.5 a3|dietro|i|serio ; chiude=v2 S1.6 o3|onda|b|ironico
+* prima
+io deciso: There’s a light stuck between the pebbles. I’ll go down and get it.
+nerissa serio: The water’s turning. I can feel it through my soles.
+io paura: That’s not the water! That’s me!
+* colpi
+nerissa pensa: In.
+nerissa pensa: And out.
+nerissa serio: My mother walked the shore like this, every evening. Slowly. So the sea would learn the rhythm.
+nerissa dubbio: There’s a cockle here with opinions.
+nerissa ironico: Hush, cockle. In. And out.
+nerissa dolce: There. It’s listening.
+* via
+nerissa meraviglia: It moved! The water moved!
+* fine
+io sforzo: It moved. I felt it move. I was under it.
+== neri3 ; cast=nerissa ; at=-465.2,-98.9
+* cielo sera
+nerissa meraviglia: Six o’clock. It’s going out. Exactly six o’clock.
+io dolce: Is the debt paid?
+nerissa triste: No. Four hands, five boats. That doesn’t get paid. But it’s been written down properly now, and somebody read it out loud.
+nerissa pianto: That’s what I wanted. I didn’t know that’s what I wanted.
+io sorriso: You could tell me about Orla. On the way.
+nerissa sorriso: On the way where? Oh. I see. Yes. I’ll get my sandals.
+# Una notte intera | One Whole Night | Sylvaine
+== sylva1 ; cast=sylvaine ; at=-326.1,-110.9
+* cielo notte
+* largo
+sylvaine serio: Don’t step there. Or there. Actually, don’t step.
+io dubbio: How long have you been standing here?
+sylvaine ironico: What day is it? Never mind. Sylvaine. Queen of the Glass Forest. I haven’t slept since it turned to glass.
+io choc: That was a year ago!
+sylvaine serio: Glass cracks at night, when it cools. Someone has to hear the first crack. If you hear it, you can sing it shut.
+io triste: And if you fall asleep?
+sylvaine paura: I did, once. For one minute. That’s the empty place, by the gate.
+io dolce: Then tonight, we listen. And you sit down.
+-- eco ; at=-342,-118 ; n=5 ; o=Canta le crepe, una nota alla volta
+> sylvaine serio: Lower. Glass hates showing off.
+> io sorriso: It’s humming back.
+> sylvaine meraviglia: It’s never hummed for me.
+-- lotta ; at=-346,-108 ; w=sentinella,sentinella/mantide,guscio,guscio/mantide,mantide,alfiere ; o=Zittisci gli Immoti prima che tutto s’incrini
+> sylvaine paura: Quietly! Can’t you fight quietly?
+> sylvaine deciso: Fine. Loud, then. But quickly!
+== sylva_crepa ; cast=sylvaine ; at=-346,-108 ; mini=lunga ; apre=p1.6 t1 t1|zitto|i|serio ; chiude=S1.5 g3|orecchio|b|sollievo
+* prima
+io deciso: There’s one last crack, right at ground level. I can hold it shut with my hands.
+sylvaine serio: I hear it. Low. Under the moss. It’s breathing.
+io paura: No, the breathing is me! Sylvaine! The breathing is me!
+* colpi
+sylvaine serio: Shh. Shh. Close.
+sylvaine paura: It’s still talking. Cracks don’t talk.
+sylvaine rabbia: Close! Please, just close!
+sylvaine triste: If I press a little longer, maybe I can stand here and not listen.
+sylvaine pensa: It’s soft. It’s the first soft thing in this forest.
+sylvaine dolce: There. Quiet.
+* via
+sylvaine dolce: I could almost sit down.
+* fine
+io sforzo: Do sit down. Just, please, somewhere else.
+== sylva2 ; cast=sylvaine ; at=-326.1,-110.9
+* luce
+* tace sylvaine sonno
+io dolce: Sylvaine? It’s morning.
+sylvaine paura: No! What broke? How many?
+io sorriso: None. Not one. You slept nine hours.
+sylvaine choc: Nine.
+io ironico: You also snore. The trees liked it.
+sylvaine pianto: They stayed whole without me. All night. All of them.
+sylvaine dolce: Then I can go for a walk. A long one. Would you mind if I came with you? I might nap.
+# La corda più lunga | The Longest Rope | Zahra
+== zahra1 ; cast=zahra ; at=283.0,-237.3
+* largo
+zahra entusiasta: Drums! Stop! Darling, you walked in on the wrong beat.
+io dubbio: Should I go out and come in again?
+zahra risata: Yes! No! Stay. Zahra, queen of the gorges. Every rope between two cliffs is mine. I walked them all when I was nine.
+io curioso: All of them?
+zahra serio: All but one. The longest. My father tied it, and he walked out on it, and the wind stopped in the middle.
+io triste: I’m sorry.
+zahra ironico: Don’t be. He’d have loved the drama. But the rope’s still there, and I’ve been dancing on the ground ever since. Let’s go and look at it.
+-- anelli ; p=300,12,-240/318,18,-252/338,24,-250/350,28,-232/344,24,-212/324,18,-206/302,12,-216 ; t=75 ; o=Segui la corda di Zahra nel vento
+> zahra grido: Hips first! The rope can smell fear!
+> zahra gioia: Look at you! You’re terrible! It’s wonderful!
+-- lotta ; at=304,-238 ; w=ariete,guscio,guscio/ariete,sentinella,sentinella/alfiere,ariete ; o=Danza con gli Immoti delle gole
+> zahra entusiasta: Now that’s a beat I can work with!
+== zahra2 ; cast=zahra ; at=304,-238 ; mini=lunga ; apre=S1.5 c2 k2|alte|i|gioia ; chiude=i2 S1.7 g3|baciamano|b|risata
+* prima
+io dubbio: The knot’s down here, in the sand. I need to be small to untie it.
+zahra entusiasta: Drums! From the top! I feel nine years old!
+io paura: Zahra, wait for the drums to stop! Zahra!
+* colpi
+zahra gioia: And one! And two!
+zahra ironico: The floor squeaks! I love a floor that sings along!
+zahra entusiasta: Turn! Heel! And stay there!
+zahra risata: Again! It squeaked in tune!
+zahra serio: Papa used to say, dance as if someone’s underneath, holding you up.
+zahra gioia: And stamp!
+* via
+zahra dolce: Thank you, floor.
+* fine
+io sforzo: You’re welcome. I got the knot. It’s in my hair.
+== zahra3 ; cast=zahra ; at=283.0,-237.3
+* cielo tramonto
+zahra meraviglia: That’s his knot. He always tied it twice. Once for safety and once for style.
+io dolce: There was a note in it. Two words. “Your turn.”
+* tace zahra pianto
+zahra pianto: That awful man. That awful, wonderful man.
+zahra deciso: Well! You heard him. I’m not walking it alone, though. You’re coming, and you’re bringing your terrible hips.
+io risata: They’re not that terrible.
+zahra risata: Darling. They’re a rockslide.
+# La firma dell’inverno | Winter’s Signature | Hesper
+== hesper1 ; cast=hesper ; at=-242.8,-282.9
+* largo
+hesper serio: Fourteen steps from the gate. You drag your left foot.
+io dubbio: You counted?
+hesper ironico: I keep every footprint. Snow is paper. I am Hesper. I sign the first snowfall, each year, by hand. Then winter may begin.
+io curioso: And this year?
+hesper triste: This year, I signed, and it began, and it has never ended. I think I spelled it wrong.
+io dolce: Can you unsign it?
+hesper pensa: One would need the ink. It froze and shattered. The pieces are all over my mountain. I don’t bend down. I’m a queen.
+io ironico: Right. So I bend down.
+hesper sorriso: You have the left foot for it.
+-- cerca ; o=Ritrova l’inchiostro ghiacciato ; p=-262,-292/-236,-303/-216,-286/-270,-268/-252,-306
+> hesper serio: Not by the edges. You’ll smudge December.
+> io sforzo: It’s so cold it’s ringing.
+> hesper dolce: That’s its handwriting.
+-- difendi ; at=-250,-299 ; t=60 ; w=sentinella,guscio/razza,razza,guscio/sentinella,sentinella,ariete ; o=Tieni il calamaio mentre l’inchiostro si scioglie
+> hesper deciso: Do not let them near the page!
+== hesper2 ; cast=hesper ; at=-250,-299 ; mini=lunga ; apre=w1.2 S1.8 o4|naso|i|serio ; chiude=p1.7 S1.8|polvere|b|sorriso
+* prima
+io deciso: One drop left, under the crust. I’ll fetch it.
+hesper serio: The signature needs a seal. One presses it into the snow, firmly.
+io paura: I’m still down here! Hesper! I’m under the seal!
+* colpi
+hesper serio: Firmly.
+hesper pensa: And evenly.
+hesper dubbio: This snow is warm. How vulgar.
+hesper ironico: It’s objecting. Winter never objects.
+hesper serio: Hold still. This is an official document.
+hesper dolce: There. A very handsome seal. It has a little nose.
+* via
+hesper meraviglia: It has a nose.
+* fine
+io sforzo: That’s my nose. You’ve notarised my nose.
+== hesper3 ; cast=hesper ; at=-242.8,-282.9
+* luce
+hesper meraviglia: Listen.
+io dubbio: I can’t hear anything.
+hesper dolce: Dripping. From the third gutter. It’s the first time in a year.
+io sorriso: So you’d spelled it right this time.
+hesper triste: I left out a word, before. “Until.” Winter, until. I was tired, and I’d nobody to read it over.
+hesper serio: I require somebody to read things over. You’re literate. It’s settled. I’ll pack my gloves.
+# Il decimo giorno | The Tenth Day | Vesna
+== vesna1 ; cast=vesna ; at=4,-428
+* largo
+vesna rabbia: That’s far enough, falling star.
+io serio: You’re Vesna. This is your house.
+vesna ironico: It was. Nine days it burned. I counted. On the tenth, I picked up a hammer.
+io triste: We never meant to land here.
+vesna rabbia: Nobody ever means to! Seventeen people lived behind this wall. They’re alive. They’re in Cinderford, making nails, because nails are all there’s left to make!
+io deciso: I don’t want you to forgive me. I want to know what’s missing.
+vesna dubbio: Hm. Nobody’s asked me that. The forge. The last coal went out this morning.
+-- luci ; o=Riaccendi i bracieri della Rocca ; p=-10,-420/18,-420/24,-404/-16,-404
+> vesna serio: Blow from below. You’ve started enough fires. Learn to keep one.
+> io sforzo: It’s catching!
+> vesna sorriso: It’s sulking. Give it a minute. So do I.
+-- lotta ; at=4,-408 ; w=ariete,ariete,guscio/sentinella,sentinella,ariete/alfiere,mantide,ariete ; o=Difendi la forgia con Vesna
+> vesna grido: Not twice! You don’t burn it down twice!
+> vesna deciso: Left side’s mine! You take the ugly one!
+== vesna2 ; cast=vesna ; at=4,-408 ; mini=lunga ; apre=S2 g3|pugni|i|rabbia ; chiude=S2.1 o3 S2|muscoli|b|deciso
+* prima
+io deciso: The first stone of the new wall. I’ll set the mortar from inside.
+vesna serio: Foundations. You stamp them down, or they stamp you.
+io paura: Vesna, not yet! Vesna!
+* colpi
+vesna rabbia: Day one!
+vesna rabbia: Day two!
+vesna sforzo: Day three! That was the roof!
+vesna ironico: This mortar squeals. Good. Means there’s no air in it.
+vesna rabbia: Day eight! That was my mother’s table!
+vesna triste: Day nine.
+* via
+vesna deciso: That’ll hold.
+* fine
+io sforzo: All nine. I felt all nine of them.
+== vesna3 ; cast=vesna ; at=4,-428
+* cielo tramonto
+vesna dubbio: You were in there. The whole time.
+io dolce: You needed to stamp on something.
+* tace vesna choc
+vesna risata: You idiot. You flat, stupid idiot.
+io sorriso: Is it a good wall?
+vesna dolce: It’s got your face on the inside. Nobody will ever see it. I’ll know, though.
+vesna deciso: It’s the tenth day, little star. On the tenth day I pick up my hammer. Come on. Let’s go and fix something that isn’t mine.
