@@ -39,7 +39,7 @@ fornaia triste: Somebody who’s never had to weigh flour.
 > bro ironico: They think so. They’re mostly bored, and that’s worse.
 > io dubbio: Do they know about me? About the shrinking?
 > bro paura: I sincerely hope not.
--- lotta ; at=34,26 ; w=guscio,guscio,guscio/guscio,sentinella,guscio ; o=Sconfiggi gli Immoti attirati dalla cenere
+-- lotta ; at=34,26 ; w=guscio,guscio,guscio/ariete,mantide,guscio ; o=Sconfiggi gli Immoti attirati dalla cenere
 > bro deciso: The Still are waking up again! Something’s been pulling at the island!
 -- minuscolo ; at=36,30 ; o=C’è qualcosa di minuscolo tra l’erba: guardalo da vicino
 > io curioso: There’s something shining down there. It’s smaller than a grain of rice.
@@ -59,7 +59,7 @@ io dubbio: Did we pay?
 bro ironico: You bit her.
 * tace io pensa
 io deciso: Good. Then she and I have history.
--- difendi ; at=54,6 ; t=60 ; w=guscio,guscio/sentinella,guscio/guscio,guscio,sentinella ; o=Difendi il carro del pane
+-- difendi ; at=54,6 ; t=60 ; w=guscio,guscio/sentinella,ariete/guscio,guscio,sentinella ; o=Difendi il carro del pane
 > fornaia grido: That’s the last flour in the village! Don’t let them near it!
 > bro deciso: They’re drawn to whatever’s been shrunk! Keep them back!
 > fornaia sollievo: You’re good at this. Do you do ovens?
@@ -179,7 +179,7 @@ io risata: Two queens and one shoe. That must be some sort of record.
 > bro serio: Don’t let the skipping fool you. She once sold a man his own hat.
 > io ironico: Was it at least a fair price?
 > bro ironico: He bought it twice.
--- lotta ; at=10,-36 ; w=guscio,sentinella/medusa,medusa,guscio ; o=Libera la strada del sud
+-- lotta ; at=10,-36 ; w=guscio,sentinella/razza,medusa,ariete ; o=Libera la strada del sud
 > bro deciso: She’s leaving the Still behind her like breadcrumbs!
 == vex2 ; cast=lama,bro ; at=10,-32
 * largo
@@ -253,7 +253,7 @@ io deciso: Never mind. I’ve seen the door.
 > io serio: There’s an old kiln, and a bridge behind it. They keep the brass in a biscuit tin.
 > bro choc: A biscuit tin?
 > io ironico: It’s got a kitten on the lid.
--- difendi ; at=50,-16 ; t=75 ; w=guscio,guscio/sentinella,guscio/medusa,medusa,guscio ; o=I Cinders hanno lasciato un regalo: difendi il ponte
+-- difendi ; at=50,-16 ; t=75 ; w=guscio,guscio/sentinella,ariete/medusa,medusa,guscio ; o=I Cinders hanno lasciato un regalo: difendi il ponte
 > bro rabbia: They knew we’d come this way!
 > io sforzo: Of course they did! Soot told them!
 > bro deciso: Hold the bridge!
@@ -348,7 +348,7 @@ io risata: The cat wants to go again.
 > io dolce: If they can see the little windows, they’ll walk round them.
 > bro sorriso: You’re the only person I know who’d put street lamps in a flower bed.
 > lavandaia dolce: Thank you, dear. He never purrs for anyone.
--- difendi ; at=20,16 ; t=80 ; w=guscio,guscio,sentinella/medusa,medusa,guscio/sentinella,sentinella,guscio ; o=Difendi l’aiuola delle case piccole
+-- difendi ; at=20,16 ; t=80 ; w=guscio,guscio,sentinella/medusa,medusa,ariete/mantide,sentinella,guscio ; o=Difendi l’aiuola delle case piccole
 > lavandaia grido: Not on the begonias! There are people in the begonias!
 > bro deciso: Lead them away from the flower beds!
 > io sforzo: I’ve never fought so carefully in my life!
@@ -415,7 +415,7 @@ gesso dolce: Clean slate. Now, let’s carry the one.
 * fine
 io choc: I’ve been corrected.
 io serio: But I read it. Astrid wrote the same sum a hundred times. It always came out one too many.
--- lotta ; at=-28,-76 ; w=medusa,sentinella/sentinella,medusa,guscio/alfiere ; o=Porta il Ditale oltre gli Immoti del bosco basso
+-- lotta ; at=-28,-76 ; w=medusa,sentinella/sentinella,medusa,ariete/colosso ; o=Porta il Ditale oltre gli Immoti del bosco basso
 > bro deciso: They can smell the brass! Keep it close!
 > io sforzo: It’s a thimble! How much can it smell?
 -- parla ; npc=bilancia ; at=6,-26 ; o=Consegna il Ditale ad Astrid
@@ -448,7 +448,7 @@ io deciso: Put it down on the grass, Anneke. Gently. I’m going in.
 > mulino dolce: That’s the weathercock. Mind the beak.
 > io curioso: A millstone. It’d make a nice button.
 > mugnaio sollievo: And that’s my lunch. I wondered where that had gone.
--- difendi ; at=30,18 ; t=75 ; w=guscio,guscio,guscio/sentinella,guscio/medusa,medusa,sentinella ; o=Difendi il mulino mentre Anneke lo posa a terra
+-- difendi ; at=30,18 ; t=75 ; w=guscio,guscio,guscio/sentinella,ariete/razza,medusa,sentinella ; o=Difendi il mulino mentre Anneke lo posa a terra
 > mulino grido: Not the sails! Mind the sails!
 > io sforzo: I’ve never guarded a building this small!
 > bro deciso: One last wave! Stand your ground!
@@ -535,7 +535,7 @@ io serio: A very good box.
 io colpa: I gave her the Thimble. I handed it to her, and I said thank you.
 bro paura: We don’t know that yet. Not for certain.
 specchio dolce: Mirrors don’t accuse, Traveller. They only show you where you’re standing.
--- lotta ; at=84,46 ; w=sentinella,sentinella/medusa,medusa,guscio/alfiere,guscio ; o=Affronta gli Immoti sulla strada del ritorno
+-- lotta ; at=84,46 ; w=sentinella,sentinella/medusa,medusa,ariete/colosso,guscio ; o=Affronta gli Immoti sulla strada del ritorno
 > io rabbia: Out of my way! I’ve got a judge to judge!
 -- parla ; npc=ostetrica ; at=22,20 ; o=La levatrice ti ferma: è urgente
 == greta4 ; cast=ostetrica,bro ; at=22,20
@@ -625,7 +625,7 @@ vetro dubbio: Oh! Something crunched! Was that a snail?
 vetro sforzo: Sorry, snail! It’s an emergency!
 * sceso
 io risata: Twenty-three plates, and one very flat one.
--- difendi ; at=-20,30 ; t=80 ; w=guscio,guscio,medusa/sentinella,medusa,guscio/sentinella,sentinella,medusa ; o=Gli Immoti hanno sentito l’ottone: tienili lontani dalla scarpa
+-- difendi ; at=-20,30 ; t=80 ; w=guscio,guscio,medusa/sentinella,medusa,ariete/sentinella,sentinella,razza ; o=Gli Immoti hanno sentito l’ottone: tienili lontani dalla scarpa
 > boscaiolo deciso: I’ve got an axe, and I’ve got a brother in that boot!
 > bro deciso: Stay in front of it, Wes! We’ll take the sides!
 > boscaiolo sollievo: They’ve got little flags out. I think that they’re cheering.
@@ -661,7 +661,7 @@ orologio serio: Every time something shrinks, we float a little higher.
 * scossa
 bro choc: She isn’t trying to destroy us.
 io serio: No. She thinks she’s saving us.
--- lotta ; at=-40,30 ; w=medusa,sentinella,guscio/sentinella,sentinella/alfiere,medusa ; o=Gli Immoti puntano alla città piccola: fermali
+-- lotta ; at=-40,30 ; w=medusa,sentinella,ariete/sentinella,sentinella/colosso,medusa ; o=Gli Immoti puntano alla città piccola: fermali
 > boscaiolo grido: They’re heading for the boot!
 > io grido: Not one step closer! Not one!
 > bro deciso: Between them and the candles! Go!
@@ -767,7 +767,7 @@ jinx risata: Thanks for the walk, hero! I’ll wear them every day!
 io choc: Ow. In every direction. Ow.
 io dubbio: She said it as if nobody had ever come back for her.
 io serio: Not sorry for her. Not sorry. Not very.
--- difendi ; at=-88,71 ; t=80 ; w=medusa,medusa/sentinella,medusa,sentinella/medusa,medusa,alfiere ; o=Difendi l’ultima sorgente del lago
+-- difendi ; at=-88,71 ; t=80 ; w=medusa,medusa/sentinella,medusa,sentinella/razza,medusa,alfiere ; o=Difendi l’ultima sorgente del lago
 > corallo deciso: If the spring holds, the lake can come back!
 > io sforzo: It’ll hold! We’ll hold it!
 > nuvola entusiasta: I’ve got a rain cloud! It’s small, but it’s keen!

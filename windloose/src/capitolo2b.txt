@@ -7,7 +7,7 @@ ancora pensa: The road’s smaller. There’s a stretch in the middle where my s
 * tace io paura
 io paura: So if she takes the Fathom, too…
 ancora serio: Then nothing’s far away any more. Which sounds nice, until you need somewhere to run to.
--- difendi ; at=78,40 ; t=80 ; w=guscio,guscio,sentinella/medusa,medusa,guscio/sentinella,sentinella/guscio,guscio,guscio ; o=Difendi le casse di Finn sulla strada
+-- difendi ; at=78,40 ; t=80 ; w=guscio,guscio,sentinella/medusa,medusa,ariete/sentinella,sentinella/guscio,guscio,guscio ; o=Difendi le casse di Finn sulla strada
 > ancora deciso: Those crates are for the little town! Mind the glass!
 > io sforzo: What’s in them?
 > ancora sorriso: Jam. A spoonful each. It’ll last them till spring.
@@ -33,7 +33,7 @@ pattini pensa: Iron. It drops like a guillotine if anything bigger than a cat go
 * tace io ironico
 io ironico: And if it’s something smaller than a cat?
 pattini entusiasta: Oh, I like you!
--- lotta ; at=114,-60 ; w=guscio,guscio,sentinella/medusa,sentinella/alfiere,guscio ; o=Libera la gola dagli Immoti
+-- lotta ; at=114,-60 ; w=guscio,guscio,ariete/medusa,sentinella/colosso,guscio ; o=Libera la gola dagli Immoti
 > pattini grido: Mind your ankles! I’m coming through!
 > bro deciso: They’re thicker here! There must be a lot of brass close by!
 -- cerca ; p=112,-44/114,-53/117,-61/121,-68 ; o=Leggi le tracce al contrario
@@ -95,7 +95,7 @@ zanna dubbio: What boot?
 lama colpa: I was going to mention the boot.
 * tace zanna serio
 zanna serio: Get out of my kiln, before I forget that I’m in a good mood.
--- difendi ; at=156,-86 ; t=80 ; w=sentinella,guscio/sentinella,sentinella/medusa,medusa,guscio/alfiere ; o=Il covo crolla: difendi l’uscita
+-- difendi ; at=156,-86 ; t=80 ; w=sentinella,ariete/sentinella,sentinella/medusa,medusa,guscio/alfiere ; o=Il covo crolla: difendi l’uscita
 > bro grido: The whole gorge is lifting! Everything’s coming loose!
 > io sforzo: Get them out! All of them! The gang too!
 > zanna rabbia: Nobody asked you to save us!
@@ -174,7 +174,7 @@ bilancia rabbia: Ten people came home to this island last month! Ten! And you la
 bro dolce: No. We were too happy.
 bilancia triste: Yes. So were we.
 bilancia serio: I won’t hurt anyone. They’ll all live. They’ll simply take up less room.
--- lotta ; at=6,-92 ; w=sentinella,medusa,sentinella/alfiere,medusa/alfiere,sentinella ; o=Astrid se ne va: apriti la strada tra gli Immoti
+-- lotta ; at=6,-92 ; w=sentinella,medusa,sentinella/alfiere,medusa/colosso,sentinella ; o=Astrid se ne va: apriti la strada tra gli Immoti
 > io grido: Astrid! Wait!
 > bro deciso: She’s not controlling them! They’re just following the brass!
 == bilancia8 ; cast=bilancia ; mini=lunga ; at=6,-70 ; apre=w1.4 i2 w1|mento|b|serio ; chiude=p1.4 g4 w1.2|@idle_listening|v|triste
@@ -254,7 +254,7 @@ boscaiolo dolce: They were watching from the laces. My brother says it’s the b
 * tace io dolce
 bro ironico: He also says that you bounced.
 io ironico: I did bounce. Twice.
--- difendi ; at=-20,30 ; t=85 ; w=guscio,medusa,guscio/sentinella,sentinella/medusa,medusa,guscio/alfiere,guscio ; o=Difendi la città nella scarpa
+-- difendi ; at=-20,30 ; t=85 ; w=ariete,medusa,guscio/sentinella,sentinella/medusa,medusa,guscio/alfiere,guscio ; o=Difendi la città nella scarpa
 > boscaiolo grido: There are more of them tonight!
 > io deciso: There are more of us, too!
 > ostetrica entusiasta: They’re throwing things! From the laces! Look at them go!
@@ -355,7 +355,7 @@ burattinaia meraviglia: Finally! Somebody’s asked me to be too much!
 == spettacolo9 ; cast=bro,lattaia ; mini=panca ; at=8,3
 * prima
 io sorriso: Best seats in the house. As long as nobody else wants one.
--- lotta ; at=16,-20 ; w=medusa,sentinella,medusa/alfiere,guscio,guscio ; o=Gli Immoti si sono fermati a guardare i burattini
+-- lotta ; at=16,-20 ; w=medusa,sentinella,medusa/alfiere,ariete,guscio ; o=Gli Immoti si sono fermati a guardare i burattini
 > burattinaia choc: Hecklers!
 > bro deciso: I’ll take the front row! You take the balcony!
 > zanna gioia: Finally! Some audience participation!
@@ -403,7 +403,7 @@ io ironico: I’d noticed.
 > io triste: Hold on. We’re coming back for you.
 > zanna dubbio: I can hear one. It sounds like my sister when she’s got a cold.
 > io meraviglia: Here. The third root. There’s a tune coming out of the ground.
--- difendi ; at=-114,-34 ; t=85 ; w=medusa,medusa,medusa/sentinella,medusa/sentinella,sentinella,medusa/alfiere,medusa ; o=Difendi la radice mentre Odette tiene il tempo
+-- difendi ; at=-114,-34 ; t=85 ; w=medusa,medusa,medusa/mantide,medusa/sentinella,sentinella,medusa/colosso,mantide ; o=Difendi la radice mentre Odette tiene il tempo
 > carillon deciso: One, two, three. One, two, three. Don’t let them break the time!
 > zanna grido: I’m helping! Don’t tell anyone!
 > bro risata: She’s really quite good at this!
@@ -442,7 +442,7 @@ fungo serio: People don’t. Neither do mushrooms. You have to go and tell them.
 > fungo sorriso: Just breathe on them. They love a bit of attention.
 > io dolce: They’re leaning towards us.
 > zanna ironico: If you tell anyone that I said “hello” to a mushroom, you’re back on the shoe.
--- lotta ; at=-116,-44 ; w=medusa,medusa,sentinella/sentinella,medusa,medusa/alfiere,sentinella ; o=Gli Immoti del bosco si svegliano
+-- lotta ; at=-116,-44 ; w=medusa,medusa,sentinella/mantide,medusa,medusa/alfiere,mantide ; o=Gli Immoti del bosco si svegliano
 > fungo grido: Not on the fairy ring! Go round! Go round!
 > bro deciso: You heard her! Round the ring!
 -- minuscolo ; at=-108,-26 ; o=Chiedi la strada a chi vive sotto i funghi
@@ -505,7 +505,7 @@ io serio: She’s going to make herself so small that she won’t count.
 > luna dolce: There. She’s seen us. She’s coming down softly.
 > io dolce: Everyone’s got a lamp tonight. Even in the boot.
 > luna meraviglia: From above, it must look as if the stars had moved in.
--- lotta ; at=-20,-14 ; w=medusa,medusa,sentinella/alfiere,sentinella/alfiere,medusa,medusa ; o=Gli Immoti senza ombra attaccano il villaggio
+-- lotta ; at=-20,-14 ; w=medusa,medusa,sentinella/alfiere,sentinella/colosso,medusa,medusa ; o=Gli Immoti senza ombra attaccano il villaggio
 > bro grido: I can’t see where they’re landing!
 > luna deciso: Listen for them! Shadows make no sound, but feet do!
 -- cerca ; p=30,18/38,6/42,22/24,8/18,-8 ; o=Ritrova le ombre scappate
@@ -598,7 +598,7 @@ sipario serio: The woman thinks there are too many of us. I want her to count us
 io dolce: You’re wonderful. Every one of you.
 bro sorriso: We leave at dawn.
 io ironico: Four minutes before dawn.
--- difendi ; at=0,2 ; t=90 ; w=guscio,guscio,guscio/sentinella,sentinella,guscio/medusa,medusa,sentinella/alfiere,sentinella ; o=Un’ultima notte: difendi la piazza
+-- difendi ; at=0,2 ; t=90 ; w=guscio,guscio,guscio/sentinella,sentinella,ariete/medusa,medusa,sentinella/alfiere,mantide ; o=Un’ultima notte: difendi la piazza
 > cenere deciso: They’re not having my square! Not tonight!
 > spina gioia: Point at something!
 > io grido: That one!
@@ -642,10 +642,10 @@ io dolce: Then do a T, Thorn. As big as you like.
 > zanna ironico: Is that hat waving at me?
 > io risata: That’s Tilda. She says you’ve got a kind face.
 > zanna choc: She can take that back!
--- lotta ; at=-8,-152 ; w=sentinella,sentinella,sentinella/alfiere,medusa,medusa/alfiere,alfiere ; o=Apri la via per il cappello
+-- lotta ; at=-8,-152 ; w=sentinella,sentinella,sentinella/alfiere,medusa,medusa/colosso,alfiere ; o=Apri la via per il cappello
 > bro grido: Protect the hat! Whatever happens, protect the hat!
 > io deciso: Straight through the middle!
--- difendi ; at=0,-132 ; t=90 ; w=sentinella,sentinella,guscio/medusa,medusa,sentinella/alfiere,medusa/sentinella,sentinella,guscio,guscio ; o=Il cappello è rimasto indietro: difendilo
+-- difendi ; at=0,-132 ; t=90 ; w=sentinella,sentinella,ariete/medusa,medusa,sentinella/alfiere,medusa/mantide,sentinella,guscio,guscio ; o=Il cappello è rimasto indietro: difendilo
 > sarta grido: The strap’s caught! Don’t leave us!
 > io grido: Nobody’s leaving anybody! Circle round!
 > spina grido: Touch the hat, and I’ll break your everything!

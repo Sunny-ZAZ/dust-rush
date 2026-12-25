@@ -90,7 +90,7 @@ io risata: I was closer than you think. Ask your left shoe.
 > marea serio: A light for every page in the log. That’s the custom.
 > corallo dolce: She’d have liked this. She hated rowing in the dark.
 > io deciso: That’s the last one. Now anybody could find their way back.
--- lotta ; at=-88,72 ; w=medusa,medusa,medusa/medusa,medusa,sentinella/medusa,medusa,medusa,medusa ; o=Libera il punto d’immersione
+-- lotta ; at=-88,72 ; w=medusa,medusa,medusa/medusa,medusa,sentinella/razza,medusa,medusa,medusa ; o=Libera il punto d’immersione
 > corallo paura: The jellies aren’t mine! Mine have manners!
 > rame entusiasta: Leave the big ones to me! …No, on second thought, leave them to you!
 -- specchi ; at=-87,70 ; n=5 ; o=Porta la luce sotto l’acqua con gli specchi
@@ -120,7 +120,7 @@ io dubbio: You say that as if you were defending yourself.
 > io curioso: Do you have a mother-in-law?
 > rame pensa: Now that you mention it, I have her chair.
 > bro serio: Eyes up. The lighthouse is just ahead.
--- lotta ; at=-116,-44 ; w=sentinella,medusa,medusa/sentinella,sentinella,medusa/alfiere,medusa ; o=Libera il faro del Bosco
+-- lotta ; at=-116,-44 ; w=sentinella,medusa,medusa/mantide,sentinella,medusa/alfiere,mantide ; o=Libera il faro del Bosco
 > bro deciso: One more push!
 > rame grido: Mind the bell! Mind! The! Bell!
 -- faro ; i=1 ; o=Riaccendi la ruota del vento
@@ -173,7 +173,7 @@ trivella serio: It’s not the dark that’s the trouble. It’s the marching. E
 > io dubbio: What happens if I drop it?
 > trivella ironico: You’ll never be told off for it.
 > trivella deciso: Last one’s in. Now walk away as if you weren’t worried.
--- lotta ; at=114,-60 ; w=guscio,guscio,sentinella/sentinella,sentinella,guscio/sentinella,sentinella,sentinella ; o=Resisti alla pattuglia di pietra
+-- lotta ; at=114,-60 ; w=guscio,guscio,sentinella/sentinella,sentinella,ariete/razza,sentinella,sentinella ; o=Resisti alla pattuglia di pietra
 > trivella grido: They’re in formation! Since when do rocks do formation?
 > bro serio: These ones were soldiers.
 > io choc: Were? How do you know what they were?
@@ -214,7 +214,7 @@ trivella serio: I’ll scrape it off at the end of my shift.
 io ironico: It was, Dagny. It really was.
 * zitto
 trivella serio: Good solid floor, this. My grandfather laid it.
--- lotta ; at=130,-96 ; w=sentinella,sentinella/sentinella,sentinella,medusa/sentinella,sentinella,sentinella,guscio ; o=Rompi l’assedio nella gola
+-- lotta ; at=130,-96 ; w=ariete,sentinella/sentinella,sentinella,medusa/razza,sentinella,sentinella,guscio ; o=Rompi l’assedio nella gola
 > trivella deciso: Backs to the wall! It’s my wall, it’ll hold!
 > io deciso: Come on, then!
 -- parla ; npc=razzo ; at=150,-108 ; o=Raggiungi le esplosioni colorate
@@ -237,10 +237,10 @@ razzo triste: Nine days, wasn’t it? I always count to nine before I light the 
 > trivella nostalgia: There are flowers next to this one. Old ones. So somebody else came, too.
 > razzo sorpresa: I always thought that I was the only one.
 > trivella triste: Everybody thought that they were the only one.
--- lotta ; at=158,-84 ; w=sentinella,sentinella,guscio/alfiere,guscio/sentinella,sentinella,sentinella ; o=Libera il campo di lancio
+-- lotta ; at=158,-84 ; w=sentinella,sentinella,guscio/alfiere,ariete/razza,sentinella,sentinella ; o=Libera il campo di lancio
 > razzo grido: Get behind me! No, wait! In front of me! Behind is worse!
 > io deciso: Just light it!
--- difendi ; at=156,-86 ; t=85 ; w=sentinella,guscio,guscio/sentinella,sentinella/medusa,medusa,sentinella/alfiere ; o=Proteggi il grande razzo fino al lancio
+-- difendi ; at=156,-86 ; t=85 ; w=sentinella,ariete,guscio/sentinella,sentinella/medusa,medusa,sentinella/alfiere ; o=Proteggi il grande razzo fino al lancio
 > razzo deciso: Nine! That’s how long I count! Slowly!
 > trivella deciso: You heard her! Nobody touches that fuse!
 > razzo gioia: Up she goes! Good night, Captain!
@@ -272,7 +272,7 @@ bro serio: It’s on guard. It’s the only thing it remembers how to do.
 io triste: Nine days alone. And then all this time.
 bro deciso: We can’t leave it like this.
 io deciso: No. We relieve it. That’s what you do with a sentry, isn’t it? You come, and you relieve them.
--- lotta ; at=140,-84 ; w=alfiere/sentinella,sentinella/alfiere,sentinella ; o=Affronta l’Alfiere del Silenzio
+-- lotta ; at=140,-84 ; w=alfiere/sentinella,sentinella/alfiere,razza ; o=Affronta l’Alfiere del Silenzio
 > io deciso: Captain! Your watch is over!
 > bro grido: Shield’s coming down! Now!
 == sorrel ; foe=alfiere ; cast=trivella,bro ; at=138,-84
@@ -368,7 +368,7 @@ vespro serio: That’s what frightens me. Yesterday there were ten empty lines. 
 > io triste: ‘It asks for those who’d say yes. It has never once been wrong.’
 > io paura: ‘What was given may be cut away, but only by the hand that knows the name.’
 > io pensa: The last one’s been folded very small. It’s a drawing. Two children, holding a kite.
--- lotta ; at=10,-36 ; w=guscio,sentinella,medusa/sentinella,sentinella,medusa/alfiere,guscio,guscio ; o=Proteggi le pagine
+-- lotta ; at=10,-36 ; w=ariete,sentinella,medusa/sentinella,sentinella,medusa/alfiere,guscio,guscio ; o=Proteggi le pagine
 > vespro grido: They can smell the ink! Keep them off the book!
 > io rabbia: Not one more name! Do you hear me? Not one!
 == ladra ; cast=notte,vespro ; at=8,-34
@@ -439,11 +439,11 @@ io paura: Who was falling?
 notte triste: You were.
 io pianto: And who was flying?
 notte triste: You already know. You’ve known since the forest.
--- lotta ; at=36,30 ; w=sentinella,sentinella,guscio/medusa,medusa,sentinella/alfiere,sentinella ; o=Apri la strada a Elspeth verso la piazza
+-- lotta ; at=36,30 ; w=sentinella,sentinella,ariete/medusa,medusa,sentinella/alfiere,sentinella ; o=Apri la strada a Elspeth verso la piazza
 > vespro serio: They’re not after you. They’re after the pen.
 > notte ironico: Then they’ll have to queue. I was going to steal it first.
 > io rabbia: Get her to the square!
--- difendi ; at=20,16 ; t=95 ; w=guscio,guscio,sentinella/medusa,medusa,medusa/sentinella,sentinella,guscio/alfiere,guscio ; o=Proteggi Elspeth mentre scrive gli otto nomi
+-- difendi ; at=20,16 ; t=95 ; w=ariete,guscio,sentinella/medusa,medusa,medusa/sentinella,sentinella,guscio/alfiere,guscio ; o=Proteggi Elspeth mentre scrive gli otto nomi
 > vespro deciso: Tam. Corin. Mave. Don’t let them jog my elbow.
 > notte serio: Left side, Traveller! I’ve got the right. Don’t tell anyone that I helped.
 > vespro serio: Edda. Joss. Issa. The page is shaking.
@@ -481,7 +481,7 @@ io dolce: Light everything. Every lantern, every window. Let’s make this the h
 > io dolce: Joss. Issa.
 > io deciso: Sorrel. And Wren.
 > cenere triste: Two left to find. We’ll keep a light on for them, all the same.
--- difendi ; at=0,2 ; t=90 ; w=guscio,guscio,guscio/guscio,sentinella,guscio/medusa,medusa,sentinella/sentinella,sentinella/guscio,guscio,guscio ; o=Prima ondata: tieni la piazza
+-- difendi ; at=0,2 ; t=90 ; w=guscio,guscio,guscio/ariete,sentinella,guscio/medusa,medusa,sentinella/sentinella,sentinella/guscio,guscio,guscio ; o=Prima ondata: tieni la piazza
 > cenere grido: Not the oven! Anything but the oven!
 > nadir entusiasta: East side! No, the other east! I’m a cartographer, trust me!
 > io deciso: Stand together! Nobody fights alone tonight!
@@ -493,7 +493,7 @@ neve sorriso: We saw the lanterns. All of them at once. I haven’t seen a signa
 filo serio: Kessa’s ringing the bell at the second tower. Miriel’s got the whole forest humming. Dagny’s blocked the gorge. With what, I didn’t ask.
 neve deciso: Hold the south with me. For Edda.
 filo deciso: And the wire’s for Mave. Don’t touch the wire.
--- difendi ; at=4,24 ; t=90 ; w=medusa,medusa,sentinella/sentinella,sentinella,guscio/alfiere/medusa,medusa,medusa/sentinella,guscio,guscio ; o=Seconda ondata: tieni il sud con Eirwen e Kit
+-- difendi ; at=4,24 ; t=90 ; w=medusa,medusa,sentinella/sentinella,sentinella,ariete/alfiere/medusa,medusa,medusa/mantide,guscio,guscio ; o=Seconda ondata: tieni il sud con Eirwen e Kit
 > filo entusiasta: I said don’t touch the wire! Ha! They touched the wire!
 > neve deciso: Three long! Two short! Again!
 > io paura: There’s no end to them!
@@ -534,11 +534,11 @@ io ironico: It marched me straight to the drum. Very kind of it.
 > neve serio: West gate’s ready. I can see their lanterns from here.
 > tamburo deciso: One more, and we’ve got them surrounded with music!
 > io deciso: All of you! On Kaito’s count!
--- difendi ; at=2,-16 ; t=90 ; w=sentinella,sentinella/guscio,guscio,guscio,sentinella/medusa,medusa,sentinella/alfiere,guscio ; o=Tieni la porta mentre il ritmo si alza
+-- difendi ; at=2,-16 ; t=90 ; w=sentinella,sentinella/ariete,guscio,guscio,sentinella/medusa,medusa,sentinella/alfiere,guscio ; o=Tieni la porta mentre il ritmo si alza
 > tamburo grido: Don’t you dare drop the beat!
 > neve deciso: Three long! Two short! He’s playing Edda’s knock!
 > tamburo gioia: It’s a very good knock!
--- lotta ; at=-20,-14 ; w=alfiere,sentinella/sentinella,sentinella,medusa/alfiere,alfiere ; o=Terza ondata: chiudi la breccia
+-- lotta ; at=-20,-14 ; w=alfiere,sentinella/sentinella,sentinella,medusa/colosso,alfiere ; o=Terza ondata: chiudi la breccia
 > cenere grido: They’ve broken through by the wall!
 > io sforzo: I’m on it!
 == perrin ; foe=sentinella ; cast=cenere,nadir ; at=-16,-12
@@ -580,7 +580,7 @@ neve dolce: Traveller. When you get there, and it offers you the trade, don’t 
 > io serio: Four minutes. That’s all I ever had over you. I’m not giving you the rest of my life as change.
 > io triste: You described the dark to me until it got boring. I remembered that. This morning. I remembered it!
 > io deciso: I’m coming. Do you hear me? Leave the light on.
--- lotta ; at=6,-92 ; w=sentinella,sentinella,guscio/medusa,medusa,sentinella/alfiere,sentinella ; o=Apri la strada sul crinale
+-- lotta ; at=6,-92 ; w=sentinella,sentinella,ariete/medusa,medusa,sentinella/alfiere,sentinella ; o=Apri la strada sul crinale
 > io rabbia: Out of my way!
 > io dolce: I’m sorry. I’m sorry. I’ll learn your names too. All of them.
 -- luci ; o=Riaccendi i bracieri dei pellegrini ; p=8,-112/0,-126/12,-138/2,-150
