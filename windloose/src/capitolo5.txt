@@ -52,7 +52,7 @@ nerissa dolce: Enough. Up you get. The water’s finished with you.
 * fine
 io sforzo: It isn’t the only one.
 io serio: She’s holding her breath, Nerissa. And I think she’s running out.
--- anelli ; p=-446,9,-78/-440,14,-56/-432,17,-34/-426,18,-12/-422,16,8/-418,12,24 ; t=60 ; o=Vola fino al gorgo: sarà l’ultima volta che usi le ali
+-- anelli ; p=-446,9,-78/-440,14,-56/-432,17,-34/-426,18,-12/-414,16,8/-404,12,24 ; t=60 ; o=Vola fino al gorgo: sarà l’ultima volta che usi le ali
 > bro grido: Enjoy it! Wings don’t work where we’re going!
 > io meraviglia: There it is. It’s a staircase. It’s a staircase made of water.
 -- vai ; at=530,580 ; o=Lasciati prendere dal gorgo
