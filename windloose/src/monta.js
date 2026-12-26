@@ -5,7 +5,7 @@ const POSE={serio:['idle','cross','talk'],deciso:['pugno','talk'],colpa:['giu'],
 const FORTI=new Set(['pianto','choc','paura','grido','rabbia','colpa']);
 export const CIELI={notte:{h:23.4,c:.4,a:1,w:1.4},sera:{h:19.2,c:.5,w:1.2},alba:{h:6.8,c:.35,w:1.2},buio:{h:22.4,c:1,d:.45,l:.6,w:2.6}};
 const POSTI=[[],[[-.1,-.9]],[[.88,-.75],[-.95,-.6]],[[.05,-1.25],[1.45,-.25],[-1.45,-.15]],[[.55,-1.3],[1.6,-.1],[-1.6,0],[-.65,-1.35]]];
-const CN={custode:[0,-8,7],gelido:[0,-8,7],alfiere:[1.9,-3.2,3],sentinella:[1.8,-2.8,2.3],guscio:[1.5,-2.2,1.1]};
+const CN={custode:[0,-8,7],gelido:[0,-8,7],abissale:[0,-8,7],alfiere:[1.9,-3.2,3],sentinella:[1.8,-2.8,2.3],guscio:[1.5,-2.2,1.1]};
 export const monta=(s,seme=0)=>{let h=seme*7+3;const caso=n=>(h=(h*1103515245+12345)&0x7fffffff,(h>>8)%n);
 const altri=s.cast||[],P={io:altri.length?[0,1.05]:[0,.6]},cast={io:{at:P.io,yaw:PI,to:altri[0]||null}},sosp=s.id=='legato'?'bro':null;altri.forEach((k,i)=>{P[k]=sosp==k?[0,-4]:POSTI[Math.min(4,altri.length)][i];cast[k]=sosp==k?{su:[0,1.5,-4],yaw:0,posa:'sospeso',to:'io',em:'triste'}:{at:P[k],yaw:A(P.io[0]-P[k][0],P.io[1]-P[k][1]),to:'io'}});if(sosp)cast.io.at=P.io=[0,1.6];
 const mira=(a,b)=>A(P[b][0]-P[a][0],P[b][1]-P[a][1]);
@@ -13,7 +13,7 @@ const mira=(a,b)=>A(P[b][0]-P[a][0],P[b][1]-P[a][1]);
 const libera=(c,w)=>{const [wx,wz]=P[w];for(const k in P){if(k==w||c.o==k)continue;const [x,z]=P[k],dx=wx-c.p[0],dz=wz-c.p[1],l=dx*dx+dz*dz,t=Math.max(0,Math.min(1,((x-c.p[0])*dx+(z-c.p[1])*dz)/l));if(Math.hypot(c.p[0]+dx*t-x,c.p[1]+dz*t-z)<.42)return 0}return 1};
 const CU=(w,yaw,a,d,sp)=>({p:[P[w][0]+Math.sin(yaw+a)*d*1.35,P[w][1]+Math.cos(yaw+a)*d*1.35],cam:{k:'cu',w,s:a,d,spinta:sp}});
 const OS=(w,o,q)=>{const l=Math.hypot(P[w][0]-P[o][0],P[w][1]-P[o][1]),dx=(P[w][0]-P[o][0])/l,dz=(P[w][1]-P[o][1])/l;return{o,p:[P[o][0]-dx*.77-dz*.46*q,P[o][1]-dz*.77+dx*.46*q],cam:{k:'os',w,o,s:q}}};
-const shots=[],f=s.foe,GR=f=='custode'||f=='gelido',fc=f&&(GR?[0,-8]:CN[f].slice(0,2)),fh=f&&CN[f][2];let ex=[],sky=null,su=null,ult=null,pre='',luce=0,base=0;
+const shots=[],f=s.foe,GR=/^(custode|gelido|abissale)$/.test(f),fc=f&&(GR?[0,-8]:CN[f].slice(0,2)),fh=f&&CN[f][2];let ex=[],sky=null,su=null,ult=null,pre='',luce=0,base=0;
 const attr=o=>{const at=[...ex,...(o.at||[])];ex=[];const r={...o};if(at.length)r.at=at.sort((a,b)=>a[0]-b[0]);if(sky){r.sky=sky;sky=null}if(base){if(!('base' in r)){r.base=null;base=0}}if(f){const n=luce;r.up=(t,x)=>{const q=x.F[0];if(!q)return;q.st='stun';q.anim(.016,x.T);if(n){q.R.u.fl.value=Math.min(1.2,t*1.1);if(n>1&&t>1.2)q.g.scale.setScalar(q.s0*Math.max(.001,1-(t-1.2)*1.2))}};if(luce==1)luce=2}shots.push(r);return r};
 const LARGHE=[()=>['xy',[3.1,1.9,3.4],[2.4,1.6,3],[0,1.15,-.2]],()=>['xy',[-3,.7,2.9],[-2.5,1.05,2.6],[0,1.25,-.3]],()=>['xy',[-.6,1.7,4.3],[-.3,1.6,3.6],[0,1.2,-.4]],()=>['xy',[2.8,.55,-2.6],[2.4,.9,-2.3],[0,1.25,.4]]];
 const largo=(d=2.4,o={})=>{const [k,a,b,la]=LARGHE[caso(4)]();return attr({d,cam:{k,a,b,la,lb:la,fov:40},...o})};

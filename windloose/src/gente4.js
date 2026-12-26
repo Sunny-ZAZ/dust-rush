@@ -17,7 +17,7 @@ merrin Merrin Cacciatrice_di_stelle_cadute shibu twin ciuffo 0|#8a8478 #ffb84a #
 maul Maul Fabbra_delle_catene rubin corto - 0|#1c1a20 #ff5a3a #1e1c20 #57525a #c86a3a #0e0d10|7 armor hakama 1.03
 jolie Jolie Saltatrice_di_pozzanghere vivi bob ciuffo 0|#f0a020 #3ab0e0 #3a78c0 #fff2d0 #f0c040 #7a3a1a|4 puff corolla .99
 dottie Dottie Regina_dei_giochi_di_strada shino twin - 0|#e0508a #50d0b0 #c84078 #fff4e8 #50c0a8 #4a2048|3 corolla balze 1
-talassa Thalassa Regina_del_mondo_sommerso rubin long hime 0|#2f8fc8 #4af0dc #17508c #f2f6ff #ffc8d8 #e4eef6|2 bell gown 1.04
+talassa Thalassa Regina_del_mondo_sommerso rubin long hime 0|#2f8fc8 #4af0dc #17508c #74d2d6 #ffc8d8 #f4e6f0|2 bell gown 1.04
 murena Moray Capitana_della_guardia_sommersa shibu wolf - 0|#1a5a50 #ffd23a #16403c #2f6a5c #e0b050 #0f2a2c|5 armor hakama 1.03
 lune Lune Domatrice_di_meduse vivi twin ciuffo 0|#e89ad8 #7ae8ff #8a5ac8 #fff0fa #ff9ac8 #6a3a98|7 puff balze .99`;
 /** chi vive sott'acqua: non passeggia per i villaggi di sopra */export const ABISSALI=['talassa','murena','lune'];/** e chi laggiù si incontra: loro tre e la gente di mare. La regina resta alla sua corte */export const MARINE='murena lune marea corallo siren brine barcaiola pescatore maren pike'.split(' ');

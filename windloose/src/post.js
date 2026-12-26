@@ -55,7 +55,7 @@ const pas=[],mv=new T.Matrix4(),mp=new T.Matrix4(),p0=new T.Matrix4(),i0=new T.M
 /* sequenza R2: riempie il pixel in modo uniforme qualunque sia la quota disegnata */const passo=n=>[(.5+n*.7548776662)%1-.5,(.5+n*.5698402910)%1-.5];
 /** Stili dell'immagine: contrasto, colore, esposizione, bagliore, foschia, verdi (rgb, quanto colore resta), ombre, luci */
 const STILI={v33:[.52,1.03,1,.28,1,[.86,.945,1.02,.80],[-.020,-.004,.030],[.014,.004,-.012]],
-onde:[.78,.90,1.02,.34,.80,[.80,.93,1.06,.66],[-.030,-.004,.034],[.004,.008,.010]],
+onde:[.72,1.00,1.00,.34,.72,[.84,.965,1.0,.80],[-.027,-.004,.031],[.011,.008,.003]],
 limpido:[.40,1.16,1.08,.36,.55,[.92,1.02,.94,1],[-.006,.000,.022],[.016,.010,-.004]],
 cinema:[.70,.96,.98,.40,1.15,[1.0,.93,.80,.72],[-.018,.008,.030],[.042,.014,-.030]],
 notturno:[.92,.84,.90,.46,1.05,[.74,.92,1.12,.60],[-.034,-.006,.046],[.000,.010,.022]]};

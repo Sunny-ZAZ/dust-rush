@@ -113,6 +113,12 @@ gelido:{base:[-104,-200],yaw:0,sky:{h:21.2,c:.8,d:.25,s:1,w:2.8},cast:{io:{at:[0
 {d:2.2,cam:xy([3.4,.6,-1.6],[2.7,.7,-2.4],[0,1.2,-8],[0,2.2,-8],{fov:40}),at:[[.3,x=>{x.shake(.8);x.snd('rottura')}],[1.2,x=>{x.shake(.8);x.snd('el_gelo')}]]},
 {d:2.6,cam:xy([-2.6,1,-1.5],[-3.6,2.2,.6],[0,3,-8],[0,4.4,-8],{fov:44}),at:[[.5,x=>{x.flash(.35);x.shake(1.6);x.snd('schianto');x.fx.ring(x.L(0,.4,-8),'#a8e8ff',26,1.4,.3);x.fx.motes(x.L(0,2,-8),4,4,'#dff4ff',70,2);x.boss()}]]},
 {say:[I,'But it’s time to let them in.',0],em:'deciso',act:{io:{posa:'guardia'}},cam:cu(I,-.5,{d:1.4,fov:34}),on:x=>{x.snd('lama');x.musica(1)}}]},
+abissale:{base:[530,548],yaw:0,cast:{io:{at:[0,12],yaw:Math.PI,walk:[0,8.5],sp:1.8,to:null}},shots:[
+{d:3.2,cam:xy([0,1.7,16],[.9,1.6,12.5],[0,3,-10],[0,5,-18],{fov:42}),on:x=>x.musica(.2)},
+{say:[I,'You were told to stay, so you stayed.',0],em:'triste',cam:cu(I,.45)},
+{d:2.2,cam:xy([3.4,.6,-1.6],[2.7,.7,-2.4],[0,1.2,-8],[0,2.2,-8],{fov:40}),at:[[.3,x=>{x.shake(.8);x.snd('sguazzo')}],[1.2,x=>{x.shake(.8);x.snd('rottura')}]]},
+{d:2.6,cam:xy([-2.6,1,-1.5],[-3.6,2.2,.6],[0,3,-8],[0,4.4,-8],{fov:44}),at:[[.5,x=>{x.flash(.3);x.shake(1.6);x.snd('schianto');x.fx.ring(x.L(0,.4,-8),'#7affe0',26,1.4,.3);x.fx.motes(x.L(0,2,-8),4,4,'#dffcff',70,2);x.boss()}]]},
+{say:[I,'But the tide’s turning. It’s time to weigh anchor.',0],em:'deciso',act:{io:{posa:'guardia'}},cam:cu(I,-.5,{d:1.4,fov:34}),on:x=>{x.snd('lama');x.musica(1)}}]},
 custode:{base:NODO,yaw:0,sky:{h:21.6,c:.95,d:.4,l:.5,w:2.6},cast:{io:{at:[0,15],yaw:Math.PI,walk:[0,10],sp:1.8,to:null}},shots:[
 {d:3.2,cam:xy([0,1.7,19],[.9,1.6,14.5],[0,4,-10],[0,6,-20],{fov:42}),on:x=>x.musica(.2)},
 {say:[I,'You were the one holding up the sky.',0],em:'triste',cam:cu(I,.45)},

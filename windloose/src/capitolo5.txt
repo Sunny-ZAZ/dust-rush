@@ -1,0 +1,342 @@
+# La marea che non torna | The Tide That Didn’t Come Back | la Marea | 9
+-- parla ; npc=pescatore ; at=-398,-96 ; o=Alla Laguna le barche sono rimaste a secco
+> pescatore serio: Traveller. Take a look at my boat, and tell me what’s wrong with it.
+== secca51 ; cast=pescatore,bro ; at=-398,-96
+* largo
+io dubbio: It’s on the grass.
+pescatore serio: It is on the grass. I tied it up in six feet of water. I went to put the kettle on.
+bro curioso: So the tide went out.
+pescatore serio: Tide goes out like a guest. It says goodnight, and it comes back for its hat. This one ran.
+* tace io pensa
+io serio: How long has it been gone?
+pescatore dubbio: Three days. And at night there’s a sound, out by the little island. Like somebody breathing in.
+bro sospetto: Only in?
+pescatore paura: Only in.
+-- cerca ; p=-404,-104/-414,-112/-424,-116 ; o=Leggi la riva: che cosa ha lasciato il mare
+> io curioso: A comb. Mother of pearl. Nobody up here carves like that.
+> bro meraviglia: A tiny boot. With scales on it. Real scales.
+> io serio: These aren’t shipwrecks. These are somebody’s things. From somebody’s house.
+-- lotta ; at=-426,-104 ; w=razza,razza/medusa,razza,guscio ; o=Gli Immoti frugano fra le conchiglie
+> bro grido: They’re looking for something! Whatever it is, let’s have it first!
+-- parla ; npc=nerissa ; at=-440,-108 ; o=Nerissa tiene i conti del mare: chiedi a lei
+== conti51 ; cast=nerissa,bro ; at=-440,-108
+nerissa serio: You’re late. So is my sea.
+io serio: Where does it go, Nerissa?
+nerissa triste: Down. I had a sister who used to say that. When we were small. Where does it go? Down, silly.
+bro choc: You’ve got a sister?
+nerissa serio: I had one. Eighteen years ago a light came through the clouds, and fell into my water. She went under to see that everybody was all right. And she shut the door behind her.
+* tace io colpa
+io colpa: Eighteen years ago.
+nerissa dolce: Yes. That light. I know who you are, Traveller. I’ve known all along. I keep accounts.
+-- minuscolo ; at=-444,-104 ; o=Diventa piccolo e ascolta la riva da vicino
+> nerissa deciso: Put your ear to the sand. The big ones only hear waves.
+> io deciso: And the small ones?
+> nerissa serio: The small ones hear her.
+== orecchio51 ; cast=nerissa,bro ; mini=lunga ; at=-444,-104 ; giro=2 ; apre=l1.4 S1.5 a3|dietro|i|serio ; chiude=v2 S1.6 o3|onda|b|triste
+* prima
+io curioso: There’s somebody down there. She’s counting. She’s at six thousand and something.
+nerissa serio: Is that what it sounds like? Let me feel. I can always feel her, through the soles of my feet.
+io paura: Nerissa, I’ve still got my ear to that bit.
+* colpi
+nerissa serio: Here. No. A little to the left. There she is.
+io sforzo: That’s not her! That’s me!
+nerissa pensa: In. And in. And in. She never could breathe out when she was frightened.
+bro ironico: He’s under there, you know.
+nerissa ironico: Then he has the best seat in the house. Tell me, small one. What’s she saying?
+io sforzo: Six thousand and forty! Six thousand and forty-one! Ow! That was forty-two!
+nerissa triste: She’s counting tides. She’s holding them all in, one on top of the other.
+nerissa colpa: I should have gone after her. I counted boats instead. One heel for that.
+nerissa serio: And one for every year I called it bookkeeping.
+* via
+nerissa dolce: Enough. Up you get. The water’s finished with you.
+* fine
+io sforzo: It isn’t the only one.
+io serio: She’s holding her breath, Nerissa. And I think she’s running out.
+-- anelli ; p=-446,9,-78/-440,14,-56/-432,17,-34/-426,18,-12/-422,16,8/-418,12,24 ; t=60 ; o=Vola fino al gorgo: sarà l’ultima volta che usi le ali
+> bro grido: Enjoy it! Wings don’t work where we’re going!
+> io meraviglia: There it is. It’s a staircase. It’s a staircase made of water.
+-- vai ; at=530,580 ; o=Lasciati prendere dal gorgo
+> bro paura: Hold my hand. If you let go, I’m telling Mother.
+> io ironico: We haven’t got a mother.
+> bro serio: Then I’m telling Maeve.
+== sotto51 ; cast=bro ; at=530,572
+* largo
+narra: They fell for a long time, and they didn’t get wet. And at the bottom of the lagoon, where there should have been mud and old anchors, somebody had left the lights on.
+bro meraviglia: It’s a town.
+io meraviglia: It’s got gardens. It’s got lamp posts.
+bro choc: Traveller. I’m talking. I’m breathing, and I’m talking, and there’s a fish in my hair.
+io dolce: It suits you.
+* titolo Thalassia | Il mondo di sotto
+
+# Al piano di sotto | Downstairs | la Soglia | 11
+-- segui ; npc=bro ; path=530,566/524,556/520,546/528,530 ; o=Segui {bro} lungo il viale dei lampioni
+> bro curioso: No footprints. Everybody floats a bit when they walk. Look, bounce! Bounce!
+> io risata: You look like a kite.
+> bro serio: Somebody’s swept this street. This morning. Who sweeps the bottom of the sea?
+-- parla ; npc=murena ; at=530,524 ; o=Qualcuno in armatura sbarra la strada
+== guardia52 ; cast=murena,bro ; at=530,524
+murena serio: Halt. State your names, your business, and how much air you brought.
+bro dubbio: How much air?
+murena serio: Everybody who comes in owes one breath. We’re short.
+io serio: We’re looking for the Queen.
+murena rabbia: Nobody looks for the Queen. The Queen is occupied. She’s been occupied for eighteen years.
+* tace murena sospetto
+murena sospetto: You smell of lightning. The last thing that smelled like that came through our roof.
+io colpa: That might have been me.
+bro choc: Don’t tell her that!
+-- lotta ; at=544,528 ; w=guscio,sentinella/razza,medusa,sentinella ; o=Gli Immoti sono arrivati con voi: fermali
+> murena grido: You’ve let them in! You’ve held the door open, and let them in!
+> io grido: Then help us throw them out!
+> murena deciso: Behind me! No, further behind me! I need room for my elbows!
+-- minuscolo ; at=520,528 ; o=Moray vuole perquisirti: diventa piccolo
+> murena serio: Regulations. All visitors are to be inspected from above.
+> io dubbio: How far above?
+> murena serio: That’s up to you.
+== ispezione52 ; cast=murena,bro ; mini=lunga ; at=520,528 ; giro=2 ; apre=S1.8 w.8 l2|nocche|i|serio ; chiude=S2 g5 w1|fianchi|b|ironico
+* prima
+io dubbio: Is this really in the regulations?
+murena serio: Page nine. I wrote page nine.
+bro ironico: When?
+murena serio: Just now. Hold still.
+* colpi
+murena serio: Item one. Is it solid?
+io sforzo: It was!
+murena serio: Item two. Does it leak?
+bro risata: Only from the mouth!
+murena deciso: Item three. Does it bite back? No. Pity.
+io sforzo: I’d like to see the rest of the page!
+murena serio: Item four. The visitor is to be pressed twice, in case he’s hiding a smaller visitor.
+bro choc: Is that a thing that happens?
+murena rabbia: It’s happened once! It was very embarrassing!
+murena serio: Item five. Heel. That one’s just for the roof.
+* via
+murena serio: Cleared. You may proceed. Mind the step. You were the step.
+* fine
+io sforzo: She’s thorough.
+io ironico: I’d like to be let into a town by the front, one day. Just once.
+-- cerca ; p=514,520/504,508/486,526/492,522 ; o=Guarda come si vive a Thalassia
+> io curioso: Bread, on a windowsill. It’s gone soft. It’s been soft for years.
+> bro triste: They’ve all got the same clock. And all the clocks have stopped at the same minute.
+> io serio: That’s when it fell. That’s my minute.
+> murena dolce: We don’t talk about the clocks. You’ll upset the baker.
+== relitto52 ; cast=murena,bro ; at=494,518
+* largo
+bro meraviglia: And there’s a whole ship down here.
+murena serio: She came through first. Then the fire, right behind her. The Queen stood where you’re standing. She put both hands up, and she caught the sea.
+io choc: She caught it?
+murena serio: Every drop. She bent it over us like a bowl. She said, hold your breath, everybody. Just until it’s safe.
+* tace bro triste
+bro triste: And nobody ever told her it was safe.
+murena serio: I did. Once a week. She doesn’t hear me. She’s counting.
+
+# La regina che trattiene il respiro | Holding Her Breath | la Corona | 12
+-- vai ; at=530,508 ; o=Raggiungi il Palazzo di Madreperla
+> bro meraviglia: It’s one shell. The whole palace. It’s one enormous shell.
+> murena serio: Shoes quiet. Voices quieter.
+-- parla ; npc=talassa ; at=530,502 ; o=Presentati alla regina Thalassa
+== udienza53 ; cast=talassa,murena,bro ; at=530,505
+* largo
+talassa noia: Six thousand, five hundred and seventy. Six thousand, five hundred and seventy-one.
+murena serio: Visitors, Majesty.
+talassa dolce: There are no visitors, Moray. There’s no outside for them to come from.
+io dolce: There is, though. There’s a man up there called Hugh. His boat’s on the grass.
+* tace talassa curioso
+talassa curioso: On the grass? How funny. What would a boat do on the grass?
+bro serio: Wait for you. Your Majesty, you’ve got to let it go. You’re pulling the whole sea down.
+talassa serio: If I let go, it falls on them. I’ve got four hundred people, and one pair of hands.
+io triste: And if you don’t?
+talassa triste: Then I’ll be tired. I’m quite good at it.
+-- cerca ; p=545,497/530,470/511,499 ; o=Cerca nel palazzo qualcosa della sua vita di prima
+> io curioso: Two little cups. One says Nerissa. The other one says Thalassa, and it’s been mended twice.
+> bro dolce: Dancing shoes. Shell heels. She’s worn them right through.
+> io meraviglia: And a bell with no tongue. Somebody’s taken it out, so it can’t ring by mistake.
+-- minuscolo ; at=536,506 ; o=Portale la campana: per farti sentire devi stare vicino al suo passo
+> io deciso: She can’t hear anybody who talks. But she counts. So I’ll be the thing she counts.
+> bro serio: Please tell me that isn’t going where I think it’s going.
+== conto53 ; cast=talassa,murena ; mini=lunga ; at=536,506 ; giro=3 ; apre=w1.4 l1.8 S1.6|onda|i|noia ; chiude=S2 g6 w1.4|@idle_listening|v|sorpresa
+* prima
+io serio: She paces while she counts. One step for every tide. All I have to do is stand where the next number’s going.
+talassa noia: Six thousand, six hundred. And one.
+io paura: I’ve had better plans. I’ve had better plans this morning.
+* colpi
+talassa noia: And two. And three.
+io sforzo: Four! That’s four! Say hello to four!
+talassa dubbio: Four was lumpy. The tide isn’t lumpy.
+io grido: It is today! Five!
+talassa curioso: That one said something. Moray, does the tide usually say something?
+murena choc: Not to my knowledge, Majesty!
+talassa meraviglia: Six. Oh! Listen. If I press a bit, it squeaks.
+io sforzo: It’s not a squeak! It’s a sentence! You’re standing on the front half!
+talassa risata: Seven! Eight! It’s ticklish! I’d forgotten that my feet could feel things!
+talassa sorpresa: Nine. Wait. What comes after nine?
+* via
+talassa meraviglia: I’ve lost count. I’ve lost count, Moray. I haven’t done that since I was a girl.
+* fine
+io sforzo: Good. That was the idea.
+io ironico: Most of it. The last three weren’t the idea.
+== persa53 ; cast=talassa,bro ; at=530,505
+talassa paura: Who are you?
+io colpa: I’m the one who fell. It was me. I came down burning, and I went through your roof, and I never knew.
+* tace talassa serio
+talassa serio: You were very bright. I remember thinking, how pretty. And then I thought, oh, no.
+io triste: I’m sorry.
+talassa dolce: You were falling. You can’t be rude while you’re falling.
+* scossa
+bro paura: What was that?
+talassa choc: That’s the roof. I stopped counting. Oh, that’s what I was counting for.
+
+# La culla delle meduse | Night Lights | il Lume | 21
+-- parla ; npc=lune ; at=572,545 ; o=Nella foresta di alghe qualcuno canta alle meduse
+== lune54 ; cast=lune,bro ; at=572,545
+* buio
+lune risata: Shh! They’re napping! No, not you, you’re allowed to be awake!
+io curioso: Moray says you keep the lights on.
+lune gioia: I don’t keep them on! They stay on! Because they’re happy! You just have to be very, very silly near them!
+bro sorriso: How silly?
+lune entusiasta: Professionally!
+* tace lune triste
+lune triste: Only they’ve been going dim. The roof frightens them. And if they go out, the Queen can’t see the cracks.
+-- luci ; p=566,538/578,552/562,556/584,540 ; o=Accendi i lumi per far tornare le meduse
+> lune gioia: There’s Pudding! And Button! And that one’s called Moray, but don’t tell her!
+> bro dolce: They’re coming down. They’re coming down like snow with its lamps lit.
+-- anelli ; p=574,5,536/566,9,528/554,12,524/542,14,532/540,12,546/552,9,556/566,6,554 ; t=75 ; o=Nuota con le meduse: salta due volte, poi sali e scendi
+> lune gioia: Swim with them! Up! Up! Now wiggle!
+> io risata: I’m wiggling!
+-- minuscolo ; at=568,546 ; o=Le meduse seguono solo chi si fa minuscolo
+> lune entusiasta: They only trust teeny things! Can you be teeny? Oh, please be teeny!
+> bro ironico: You’ve no idea what you’re asking him.
+== ballo54 ; cast=lune,bro ; mini=lunga ; at=568,546 ; giro=1 ; apre=h1 S1.6 w.7|evviva|i|entusiasta ; chiude=j2 S1.8 g4|@cheer_two_arms|a|risata
+* prima
+lune entusiasta: Look, Pudding, look! He’s your size! He’s smaller than your size!
+io meraviglia: They’re all round me. It’s like standing inside a lantern.
+lune gioia: Now we do the bobbing dance! Everybody bob!
+io paura: What does the floor do in the bobbing dance?
+* colpi
+lune gioia: Bob! And bob! And splosh!
+io sforzo: The floor is splosh! I’m splosh!
+lune risata: He lit up! Every time I bob, they all light up!
+bro risata: Do it again! It’s working!
+io sforzo: Whose side are you on?
+bro gioia: The side with the pretty lights!
+lune entusiasta: Left foot, for Pudding! Right foot, for Button! Both feet, for luck!
+io sforzo: Button’s had enough luck!
+lune gioia: And a twirl! You can’t do the bobbing dance without a twirl!
+lune risata: Oh, look at the ceiling! It’s all stars!
+* via
+lune meraviglia: They’ve never been this bright. Not ever. What did you do?
+* fine
+io sforzo: I was the dance floor.
+io meraviglia: And there it is. Now you can see it. The crack goes all the way across.
+== crepa54 ; cast=lune,murena,bro ; at=560,552
+* largo
+murena serio: That’s not a crack. That’s a map of one.
+lune paura: Is it going to come in?
+murena serio: It’s the sea, Lune. It’s only ever wanted to come in.
+bro serio: How long?
+murena triste: She lost count today. So nobody knows.
+
+# Una crepa nella volta | A Crack in the Ceiling | la Perla | 16
+-- difendi ; at=524,556 ; t=80 ; w=medusa,razza,razza/sentinella,medusa,guscio/alfiere,razza,medusa ; o=Difendi la piazza mentre la gente si mette al riparo
+> murena grido: Children first! Then the baker! Then the baker’s clock, he won’t come without it!
+> bro grido: They’re dropping in through the crack!
+> io deciso: Then we’ll be the plug!
+-- parla ; npc=talassa ; at=530,502 ; o=Torna da Thalassa
+== perla55 ; cast=talassa,murena,bro ; at=530,505
+talassa paura: I’ve got it. I’ve got it. I can hold it. If everybody’s very quiet.
+io dolce: What’s in your hand, Thalassa?
+talassa triste: It’s the first drop. The one I caught first. It went hard. I’ve been holding it for so long that I made a pearl by accident.
+bro serio: That’s it. That’s the knot. All the rest is only hanging on to that.
+murena rabbia: Then break it! I’ve got a hammer! I’ve got nine hammers!
+talassa choc: It doesn’t break. I’ve tried. I’ve stood on it. I’ve danced on it. You’ve seen my shoes.
+io pensa: From outside. You’ve tried it from outside.
+-- minuscolo ; at=522,506 ; o=Entra nella perla dal suo unico graffio
+> bro serio: It’s got a scratch in it. You’d have to be the size of a crumb.
+> io ironico: I’ve been a crumb. I’ve got references.
+== guscio55 ; cast=murena,talassa ; mini=lunga ; at=522,506 ; giro=3 ; apre=S1.8 w.6 l2 S1.8|nocche|i|deciso ; chiude=j2 S2.2 g5|@cheer_one_arm|a|sorpresa
+* prima
+io meraviglia: It’s all layers in here. Every one’s a day. This one’s a birthday. She missed it.
+murena deciso: Can you hear me in there? I’m going to hit it!
+io grido: I can hear you! The whole pearl can hear you! Aim for the scratch!
+murena serio: Understood. Aiming for the small voice.
+io paura: No! Not the voice! The scratch!
+* colpi
+murena sforzo: Once, for the roof!
+io sforzo: That was the voice!
+murena sforzo: Twice, for the clocks! I’ve wound those clocks every morning, and they’ve never once said thank you!
+talassa paura: Be careful with it! It’s the only thing I’ve ever finished!
+io sforzo: It’s cracking! Keep going! A bit further from my head!
+murena rabbia: Eighteen years on that gate! Eighteen years, and I never told her that I was scared!
+talassa choc: You were scared?
+murena sforzo: Every day! Every single, stupid, soggy day!
+talassa pianto: So was I! I thought it was only me!
+murena grido: Then stamp, Majesty! Stamp with me! Both of us!
+io grido: Could one of you stamp slightly less?
+* via
+murena sollievo: It’s open. It’s open. Look, there’s light coming out.
+* fine
+io sforzo: That’s me. I’m the light. I’m also the crumbs.
+io serio: But the drop’s awake now. And it wants to go home.
+== mezza55 ; cast=talassa,murena,bro ; at=530,505
+* scossa
+talassa paura: It’s moving. It’s moving, and I can’t put it back.
+bro grido: Traveller! The anchor! The ship’s anchor just stood up!
+
+# Respira | Breathe | il Respiro | 6
+-- lotta ; at=540,520 ; w=razza,medusa,sentinella/alfiere,razza,razza/colosso,sentinella,medusa ; o=Apri la strada fino alla piazza
+> murena grido: Form a line! There are three of us! Form a short line!
+> lune grido: Pudding! Don’t bite it! Well, all right, bite it a bit!
+-- boss ; at=530,548 ; foe=abissale ; o=Ferma il Guardiano dell’Abisso, l’àncora che non vuole salpare
+== salpa56 ; at=530,548 ; foe=abissale
+* largo
+io grido: You can let go! That’s what an anchor’s for! You hold on, and then one day, you let go!
+narra: It had been told to keep everything exactly where it was. It was very good at it. It had simply never been told that it could stop.
+io dolce: Thank you. They’re safe. You can come up now.
+narra: And it lay down on the sand, and it was only iron, and a small red crab moved in at once.
+-- minuscolo ; at=536,512 ; o=Thalassa ha paura di lasciare andare: stai con lei, dal basso
+> talassa paura: I don’t know how. I’ve forgotten which way the breath goes.
+> io dolce: Out. It goes out. I’ll be the thing you’re standing on. I’m not going anywhere.
+== respiro56 ; cast=talassa,bro ; mini=lunga ; at=536,512 ; giro=3 ; apre=w1 l1.8 S2|soffia|i|paura ; chiude=S2.1 g6 S2.1|@victory|a|gioia
+* prima
+io dolce: Put your foot down, and breathe out. That’s all it is. One foot. One breath.
+talassa paura: What if it all comes down?
+io ironico: Then I’ll be the first to know.
+* colpi
+talassa sforzo: One. Out.
+io sforzo: That’s it! That’s one!
+bro meraviglia: The roof’s going up! It’s going up, not down!
+talassa sorpresa: Two. Out! It’s lighter! Why’s it lighter?
+io sforzo: Not from here, it isn’t! Keep going!
+talassa gioia: Three! That’s for the birthdays! Four! That’s for the cups!
+bro grido: All the clocks are ticking! Every single one!
+talassa pianto: Five! That’s for Nerissa! I’ve been so cross with her for not coming, and I’d locked the door!
+io sforzo: Tell her that! Tell her upstairs!
+talassa risata: Six! And seven! And I don’t care what comes after seven!
+talassa gioia: And this one’s for dancing!
+* via
+talassa sollievo: It’s gone. It’s all gone home. Oh, I’d forgotten what it’s like to have hands.
+* fine
+io sforzo: I’ve forgotten what it’s like to have ribs.
+io dolce: That’s fair. We’ll both remind each other.
+-- vai ; at=530,582 ; o=Accompagna Thalassa verso la colonna di bolle
+> bro meraviglia: Look up. You can see the moon from here. You could never see the moon.
+> io sorriso: Hugh’s boat’s going to float right off the grass.
+== fine56 ; cast=talassa,nerissa,murena,lune ; at=530,570
+* cielo mattino
+* largo
+nerissa serio: You’re late.
+talassa colpa: I know.
+nerissa serio: Six thousand, six hundred and nine tides. I’ve got them written down. Every one.
+talassa triste: I was counting as well. I got to the same number.
+* tace nerissa pianto
+nerissa pianto: I brought your cup. It’s mended. I did it badly.
+talassa pianto: I did mine badly, too.
+lune risata: They’re both leaking! Everybody’s leaking!
+murena serio: Nobody’s to laugh. That’s an order. I’ve got something in my eye. It’s the sea.
+* tace io sorriso
+talassa dolce: Small one. You broke my roof.
+io colpa: Twice.
+talassa sorriso: I like it better open. Come down whenever you like. Wipe your feet. I shan’t.
+io risata: I’ve noticed.
+* luce
+narra: You can hold your breath for love. People do it all the time. But love isn’t the holding. It’s the breath.
+* titolo Fine del Capitolo Cinque | La marea è tornata a prendersi il cappello
