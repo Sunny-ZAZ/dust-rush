@@ -2,12 +2,12 @@
 import {rng,ss} from './kit.js';
 const MAX=2.8;
 /** cambia le altezze sul posto; ritorna quanta acqua è passata in ogni punto (0..1): lì l'erba si dirada */
-export const erodi=async(H,N,CELL,HALF,{hAt,solids,PLACE,libero,respira})=>{const t0=performance.now(),R=N+1,D=new Float32Array(R*R),F=new Float32Array(R*R),L=new Float32Array(R*R),r=rng(9091);
+export const erodi=async(H,N,CELL,HALF,{hAt,solids,PLACE,PUNTI,libero,respira})=>{const t0=performance.now(),R=N+1,D=new Float32Array(R*R),F=new Float32Array(R*R),L=new Float32Array(R*R),r=rng(9091);
 /* dove si può scavare: 0 vicino a strade, case, oggetti, luoghi della storia, acqua; il vuoto resta fuori */
 /* strade e piazze si guardano una volta ogni quattro punti, e vale il più prudente */const M=(N>>1)+2,Z=new Float32Array(M*M).fill(-1),lib=(a,b)=>{const k=b*M+a;if(Z[k]<0)Z[k]=libero(a*2*CELL-HALF,b*2*CELL-HALF);return Z[k]};
 for(let j=2;j<N-1;j++){if(j%64==0)await respira(39);for(let i=2;i<N-1;i++){const k=j*R+i,h=H[k];if(h<1.2||h>400)continue;const s=Math.hypot(H[k+1]-H[k-1],H[k+R]-H[k-R])/(2*CELL);/* sul piano non si scava: si cammina e si combatte */const p=ss(.10,.26,s);if(p<.01)continue;const a=i>>1,b=j>>1;L[k]=p*ss(1.2,4,h)*(i&1||j&1?Math.min(lib(a,b),lib(a+1,b),lib(a,b+1),lib(a+1,b+1)):lib(a,b))}}
 const buca=(x,z,a,b)=>{const q=Math.ceil(b/CELL),ci=Math.round((x+HALF)/CELL),cj=Math.round((z+HALF)/CELL);for(let j=Math.max(0,cj-q);j<=Math.min(N,cj+q);j++)for(let i=Math.max(0,ci-q);i<=Math.min(N,ci+q);i++){const d=Math.hypot(i*CELL-HALF-x,j*CELL-HALF-z);if(d<b)L[j*R+i]*=ss(a,b,d)}};
-for(const c of solids)buca(c.x,c.z,c.r+1,c.r+(c.r<1.2?3.2:5));for(const n in PLACE)buca(PLACE[n][0],PLACE[n][1],14,30);/* il rifugio sulle Vette */buca(-112,-224,16,28);const t1=performance.now();
+for(const c of solids)buca(c.x,c.z,c.r+1,c.r+(c.r<1.2?3.2:5));for(const n in PLACE)buca(PLACE[n][0],PLACE[n][1],14,30);for(const [x,z,q] of PUNTI)buca(x,z,q,q+7);/* il rifugio sulle Vette */buca(-112,-224,16,28);const t1=performance.now();
 /* qui si passa milioni di volte: niente oggetti nuovi, solo numeri */const E=new Float32Array(R*R);for(let k=0;k<R*R;k++)E[k]=H[k];let h=0,gx=0,gy=0;
 const at=(x,y)=>{const i=x|0,j=y|0,a=x-i,b=y-j,k=j*R+i,A=E[k],B=E[k+1],C=E[k+R],G=E[k+R+1];h=A*(1-a)*(1-b)+B*a*(1-b)+C*(1-a)*b+G*a*b;gx=(B-A)*(1-b)+(G-C)*b;gy=(C-A)*(1-a)+(G-B)*a};
 /* la terra si toglie e si posa su quattro punti attorno, mai oltre il limite */const uno=(o,q)=>{let v=D[o]+q*L[o];v=v<-MAX?-MAX:v>MAX*.6?MAX*.6:v;D[o]=v;E[o]=H[o]+v},metti=(x,y,q)=>{const i=x|0,j=y|0,a=x-i,b=y-j,k=j*R+i;uno(k,q*(1-a)*(1-b));uno(k+1,q*a*(1-b));uno(k+R,q*(1-a)*b);uno(k+R+1,q*a*b)};
