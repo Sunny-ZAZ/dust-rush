@@ -147,3 +147,4 @@ body:has(#menu:not([hidden])) :is(#pl,#sub,#big),body:has(#get:not([hidden])) :i
 @media(max-height:480px){.in:has(.cr) .s,.in:has(.cr) .t{display:none}.in:has(.cr) h2{font-size:25px}.sk{margin-bottom:5px}.lvr b{font-size:24px}.lb{margin:3px 0 5px}.cr dl{border:0;padding:2px 0}.bz,.cz{margin:5px 0}}
 @media(orientation:portrait) and (max-width:700px){.in:has(.cr){width:auto;max-height:58%;margin:0 calc(-26px - var(--sr)) calc(-20px - var(--sb)) calc(-26px - var(--sl));padding-left:22px;background:rgba(6,19,27,.88)}}
 @media(max-height:480px){.cr dl{grid-template-columns:1fr auto 1fr auto!important;gap:2px 10px!important}.cr dl em{display:block;margin:0;text-align:right}.ar img{width:54px;height:54px}.cr h3{font-size:20px}.cr>p{margin:0}}
+#film:not([hidden])~#tst{top:calc(9vh + 44px);bottom:auto}body:has(#film:not([hidden])) #tst{top:calc(9vh + 44px);bottom:auto;max-width:40vw}
