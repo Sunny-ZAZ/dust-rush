@@ -30,5 +30,6 @@ import {ALTRE} from '../src/gente2.js';
 /* chi era tutta su voci sbagliate riparte da un tono naturale; chi suonava troppo grave sale */
 for(const [k,p] of Object.entries({jazz:1.04,kiki:1.02,hattie:1.03,lottie:1.02,roxie:1.18,tibby:1.12,cleo:.95,bonnie:1.10,gigi:1.13,mitzi:1.15,pyra:1.08,briar:1.10,merrin:1.12,maul:1.06,jolie:1.19,dottie:1.21}))TIMBRI[k][1]=p;
 
+/* la gente di Thalassia */Object.assign(TIMBRI,{talassa:[[[21,.4],[7,.35],[6,.25]],1.10,.93],murena:[[[5,.45],[22,.3],[9,.25]],1.13,1.02],lune:[[[10,.45],[4,.35],[2,.2]],1.24,1.07]});
 /* il fattore di cui salgono quelle troppo gravi per una ragazza */
 export const SALE={zanna:1.233,tar:1.199,candelaia:1.199,bibliotecaria:1.199,sloane:1.199,malice:1.18,viper:1.18,wraith:1.18,requiem:1.18,valanga:1.163,ballerina:1.163,drusilla:1.163,knox:1.163,erborista:1.146,jinx:1.146,flint:1.146,gelataia:1.146,guida:1.146,ruin:1.146,obsidian:1.146,phoebe:1.146,sylvie:1.146,spazzacamino:1.13,havoc:1.13,scorn:1.13,mordant:1.13,widow:1.13,winnie:1.13,notte:1.115,ragno:1.115,fioraia:1.115,nyx:1.115,belladonna:1.115,vandal:1.115,grit:1.115};for(const k in SALE)TIMBRI[k][1]=+(TIMBRI[k][1]*SALE[k]).toFixed(3);
