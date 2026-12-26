@@ -148,3 +148,4 @@ body:has(#menu:not([hidden])) :is(#pl,#sub,#big),body:has(#get:not([hidden])) :i
 @media(orientation:portrait) and (max-width:700px){.in:has(.cr){width:auto;max-height:58%;margin:0 calc(-26px - var(--sr)) calc(-20px - var(--sb)) calc(-26px - var(--sl));padding-left:22px;background:rgba(6,19,27,.88)}}
 @media(max-height:480px){.cr dl{grid-template-columns:1fr auto 1fr auto!important;gap:2px 10px!important}.cr dl em{display:block;margin:0;text-align:right}.ar img{width:54px;height:54px}.cr h3{font-size:20px}.cr>p{margin:0}}
 #film:not([hidden])~#tst{top:calc(9vh + 44px);bottom:auto}body:has(#film:not([hidden])) #tst{top:calc(9vh + 44px);bottom:auto;max-width:40vw}
+/* il bottone della visuale sta davanti all'elenco delle scelte, se no il tocco si perde */#film>.vs{z-index:6;touch-action:manipulation}#film .sce.ql{pointer-events:none}#film .sce.ql>*{pointer-events:auto}
