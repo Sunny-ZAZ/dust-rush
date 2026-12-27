@@ -4,7 +4,7 @@ const PI=Math.PI,io=o=>({at:[0,0],yaw:PI,k:KM,to:null,posa:'idle',via:0,su_:null
 const rami=s=>{const R={};let r=R.prima=[];for(const q of s.L){if(q.d){r=R[q.d]=[];continue}r.push(q)}return n=>R[n]||[]};
 const film=()=>{const S=[],I={};return{S,I,add:(n,o)=>{I[n]=S.length;S.push(o)}}};
 /* saltare porta alla prossima scelta; oltre l'ultima chiude la scena */
-const esce=(F,cast,altro={})=>({mini:1,cast,shots:F.S,I:F.I,salta:i=>{const j=F.S.findIndex((q,j)=>j>=i&&q.scelta);return j>=0&&!(altro.libere||[]).some(([a,b])=>i>=F.I[a]&&i<=F.I[b])?j:null},...altro});
+const esce=(F,cast,altro={})=>({mini:1,cast,shots:F.S,I:F.I,salta:i=>{/* si segue il filo della storia, inquadratura per inquadratura: in ordine d'elenco dopo una risposta giusta verrebbe il Riprova, e si girerebbe in tondo */let j=i;for(let n=0;j>=0&&j<F.S.length&&!F.S[j].scelta;n++){const q=F.S[j];j=q.fine||n>200?-1:q.poi!=null?(typeof q.poi=='number'?q.poi:F.I[q.poi]??-1):j+1}if(j>=F.S.length)j=-1;return j>=0&&!(altro.libere||[]).some(([a,b])=>i>=F.I[a]&&i<=F.I[b])?j:null},...altro});
 const riprova=(F,n,da,t='Non ti ha visto')=>F.add(n,{nero:1,scelta:[['Riprova',da]],titolo:t,act:{io:{via:1}}});
 const cresci=(q,o={})=>({d:2.8,...dice(q),act:{io:{at:[0,0],yaw:0,em:q?.em||'gioia',cresce:1,posa:'idle',to:null,guarda:null,su_:null,via:0,...o.io},...o.act},at:[[.15,x=>{x.snd('ali');const p=x.A.io.p.clone();p.y+=.1;x.fx.ring(p,'#8ff5e0',2.2,.7);x.fx.burst(p,'#c8fff0',26,3)}]],cam:o.cam||{k:'xy',a:[.95,1.42,2.35],b:[.75,1.45,2.0],la:[-.05,1.28,0],lb:[-.05,1.32,0],fov:36}});
 const mat=o=>new T.MeshStandardMaterial(o);
