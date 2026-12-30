@@ -44,3 +44,5 @@
 .acc p{margin:2px 0!important}.acc p.no{color:#a3301c;font-weight:600}
 .acc .larga{align-self:stretch!important;text-align:left}.acc .larga small{display:block;font-size:13px;opacity:.8}
 .acc .rosso{background:#a3301c!important;color:#fff!important}.zona{margin-top:12px;padding-top:12px;border-top:1px solid #c9b48c88}
+.corri{right:118px;bottom:114px}.hud.film .corri{opacity:0;pointer-events:none!important}.tasti{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0;font-size:14px;text-align:left}.tasti dt{font-weight:700;margin:0}.tasti dd{margin:0}.tasto.su{background:#ffd796;color:#1c2f31}#ui .azioni button.scelta{outline:3px solid #ffd796}
+body.pad .puntato{outline:4px solid #ffb53a!important;outline-offset:2px;box-shadow:0 0 0 7px #0003}body.pad .leva{display:none}
