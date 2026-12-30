@@ -6,7 +6,7 @@ def firma(w,t):
     d='0123456789abcdefghijklmnopqrstuvwxyz';o=''
     while h:o=d[h%36]+o;h//=36
     return o or '0'
-K='io aera madre kaya mirel juno sena theo prof elda bruno iris lena voce'.split();R={}
+K='io aera madre kaya mirel juno sena theo prof elda bruno iris lena bea rox tilde voce'.split();R={}
 for f in ['src/cap12.js','src/cap34.js','src/secondarie.js']:
     s=open(f).read()
     for m in re.finditer(r"(?:^|`)\s*(%s)(?: \w+)?: ([^`\n]+)"%'|'.join(K),s,re.M):R[firma(m[1],m[2].strip())]=[m[1],m[2].strip()]
@@ -14,5 +14,6 @@ for f in ['src/cap12.js','src/cap34.js','src/secondarie.js']:
 s=open('src/telefono.js').read();i=s.index('const SAL=');b=s[i:s.index(';G.FRASI')]
 for t in re.findall(r"'((?:[^'\\]|\\.)+)'",b):
     t=t.replace("\\'","'")
-    for w in('lei','lui'):R[firma(w,t)]=[w,t]
+    for w in('lei','lui'):
+        if len(t)>4:R[firma(w,t)]=[w,t]
 json.dump(R,open(sys.argv[1],'w'),ensure_ascii=False);from collections import Counter;print(len(R),Counter(v[0] for v in R.values()),sum(len(v[1]) for v in R.values()))

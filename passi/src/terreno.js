@@ -23,6 +23,7 @@ export const VIE=[
 {n:'strada dei campi',w:4.6,p:[[1120,-120],[1090,-300],[960,-420],[790,-400],[700,-250],[520,-252]]},
 {n:'strada dei girasoli',w:4.6,p:[[1060,540],[1010,380],[860,300],[700,336],[520,336]]},
 {n:'sentiero della neve',w:3.2,p:[[640,-1160],[600,-1290],[430,-1330],[260,-1290],[190,-1110]]}];
+export const PIANE=[[-1040,-383,10],[585,-1278,13],[505,-1349,11],[898,338,24],[690,32,15]];
 export const LAGO={x:-1000,z:330,r:62,y:0};
 export class Terreno{
 constructor(){const n=NT,H=this.H=new Float32Array(n*n),la=new Float32Array(n*n).fill(99),ld=new Float32Array(n*n).fill(99);for(let j=0;j<n;j++)for(let i=0;i<n;i++)H[j*n+i]=base(i*PX-M2,j*PX-M2);
@@ -31,6 +32,7 @@ for(const v of VIE){const c=new T.CatmullRomCurve3(v.p.map(p=>V(p[0],0,p[1])),fa
 const D=new Map();for(let i=0;i<=N;i++){const p=S[i];p.y=y[i];const q=S[Math.min(N,i+1)],o=S[Math.max(0,i-1)],l=Math.hypot(q.x-o.x,q.z-o.z)||1;p.tx=(q.x-o.x)/l;p.tz=(q.z-o.z)/l}
 const R=v.w/2+24;for(let i=0;i<=N;i++){const p=S[i],a=Math.max(0,Math.ceil((p.x-R+M2)/PX)),b=Math.min(n-1,Math.floor((p.x+R+M2)/PX)),e=Math.max(0,Math.ceil((p.z-R+M2)/PX)),f=Math.min(n-1,Math.floor((p.z+R+M2)/PX));for(let jj=e;jj<=f;jj++)for(let ii=a;ii<=b;ii++){const dx=ii*PX-M2-p.x,dz=jj*PX-M2-p.z,al=dx*p.tx+dz*p.tz;/* proiezione sul tratto */const t=cl(al,i?-1.2:0,i<N?1.2:0),ex=dx-t*p.tx,ez=dz-t*p.tz,d=Math.hypot(ex,ez);if(d>R)continue;const k=jj*n+ii,o=D.get(k);if(!o||d<o[0]){const u=i+t/2,i0=Math.max(0,Math.min(N-1,Math.floor(u)));D.set(k,[d,lerp(y[i0],y[i0+1],cl(u-i0)),(dx*p.tz-dz*p.tx)<0?-1:1])}}}
 const F=v.a?la:ld;for(const [k,[d,h,s]] of D){const i=k%n,j=(k-i)/n,x=i*PX-M2,z=j*PX-M2;if(fuoriC(x,z)>0||Math.abs(x)>BX-2||z>BZ1-2||z<BZ0+2){const q=ss(v.w/2+1.4,v.w/2+(v.a?22:11),d);H[k]=lerp(h,H[k],q)}if(d<Math.abs(F[k]))F[k]=d*s}}
+/* spianate per capanna, rifugio, torre, fattoria, distributore */for(const [x,z,r] of PIANE){const h=this.g0(x,z)+.0,R=r*2.6;for(let j=Math.floor((z-R+M2)/PX);j<=(z+R+M2)/PX;j++)for(let i=Math.floor((x-R+M2)/PX);i<=(x+R+M2)/PX;i++){const d=Math.hypot(i*PX-M2-x,j*PX-M2-z),k=j*n+i,s=Math.min(Math.abs(la[k]),Math.abs(ld[k]));H[k]=lerp(H[k],h,ss(R,r,d)*ss(4,9,s))}}
 /* citta' in piano */for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=i*PX-M2,z=j*PX-M2;if(Math.abs(x)<=BX+4&&z>=BZ0-4&&z<=BZ1+4)H[j*n+i]=.12*ss(-2.4,-.6,giardino(x,z))}
 /* normali e distanza dalle strade */const Q=new Uint16Array(n*n*4),C=new Uint8Array(n*n*4),h16=T.DataUtils.toHalfFloat;this.la=la;this.ld=ld;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const k=j*n+i,x=i*PX-M2,z=j*PX-M2,a=H[j*n+Math.max(0,i-1)],b=H[j*n+Math.min(n-1,i+1)],c=H[Math.max(0,j-1)*n+i],d=H[Math.min(n-1,j+1)*n+i],nx=(a-b)/(2*PX),nz=(c-d)/(2*PX),l=1/Math.hypot(nx,1,nz);Q[k*4]=h16(nx*l);Q[k*4+1]=h16(nz*l);Q[k*4+2]=h16(la[k]);Q[k*4+3]=h16(ld[k]);const y=H[k],co=z-costa(x),f=fbm(x/60,z/60);
 C[k*4]=255*Math.max(ss(-118,-98,co+f*14)*(1-ss(130,220,co)),.8*ss(1.22,1.02,Math.hypot(x-LAGO.x,z-LAGO.z)/LAGO.r));C[k*4+1]=255*ss(62,96,y+f*20-ss(-1150,-1500,z)*30)*ss(-600,-860,z);C[k*4+2]=255*this.boscoso(x,z,y);C[k*4+3]=255*(Math.abs(x)<=BX+.5&&z>=BZ0-.5&&z<=BZ1+.5&&giardino(x,z)<-1.4?1:0)}

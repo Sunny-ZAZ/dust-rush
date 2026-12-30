@@ -44,6 +44,7 @@ aera furba: I may have... stepped on him. A little. He thought it was funny!
 madre dubbio: Aera! And you, was it really fine?
 io sorriso: It's like a heavy pillow. I pop back up. Honestly, Mom.
 madre curiosa: Hm. I would like to understand it. I'd never do it without asking. May I try, very gently? You can say no.`);
+await R.presa('madre',{giochi:['palmo'],em:'dolce',prima:'madre: Come up here first. Slowly.',preso:'madre: I am holding you like a raspberry.',lui:'io: I can see the whole kitchen from here!',palmo:'madre: You were small once before, you know. But never this small.',dopo:'madre: Down we go. Mind the crumbs.'});
 const n=await R.chiede('madre',{prima:'madre: Tell me if it is too much, all right?',preme:'madre: Goodness. You are so soft!',gira:'madre: And a tiny turn, like putting out a match.',lui:'io: Still fine down here!',dopo:'madre: Up you go. Oh, look at you, all flat!'});
 await R.d(n?`madre risata: Well! I have squashed grapes for twenty years, and none of them ever waved at me.
 io sorriso: Told you. Rubber.`:`madre dolce: Then no. Thank you for telling me honestly. That matters more than anything.
@@ -95,6 +96,7 @@ aera sorriso: You can always say stop. But it wouldn't be training.`);
 await R.schiva('aera',40,'Schiva i passi di Aera');
 await R.d(`aera gioia: You're quick! Okay, one last thing. If someone does step on you, stay calm. Want to practise?`);
 await R.chiede('aera',{prima:'aera: Ready? Stay loose, like a leaf.',preme:'aera: Squish. How is it?',gira:'aera: And if they twist, just roll with it.',lui:'io: I am a leaf. I am a very flat leaf.',dopo:'aera: Perfect. You survived your terrible sister.'});
+await R.d(`aera gioia: And now, the flying lesson! Some people don't step. Some people grab.`);await R.presa('aera',{giochi:['aereo','gira'],em:'gioia',prima:'aera: Two fingers, one brother!',preso:'io: Aera! Not by the collar!',lui:'aera: You weigh less than a grape.',aereo:'aera: Neeeeow! Flight one to the sofa!',gira:'aera: And the famous spin!',dopo:'aera: Thank you for flying with me.'});
 await R.d(`madre dolce: I have something for you too. A phone case. Your sister sewed a small pocket inside, in case you need a ride.
 io dolce: You two made me a tiny pocket?
 aera sorriso: Don't cry on it. You'd drown.`);await R.grande();
@@ -150,6 +152,44 @@ io triste: You can't tell anyone. Please.
 sena sorriso: I take pictures of things nobody looks at. It doesn't mean I show them. Your secret is safe with me.
 io dolce: Thank you, Sena.
 sena curiosa: And that letter? Whoever E is, she sounds like you.`)}},
+{id:'e22b',c:1,t:'Le regine del corridoio',luogo:'atrio',async f(R){const G=R.G;await R.scena('Università di Porto Vento',null,0,0,{ora:11,tempo:'sole',sc:1,uni:1});await R.metti('bea',.7,1.2,-2.6);await R.metti('rox',-.6,1.0,2.6);
+await R.d(`bea furba: Look, Rox. The boy who walks past signs. Second year rules, darling: we sit by the window, and you carry the trays.
+io dubbio: Is that written somewhere?
+rox furba: It's written on my boots. Want to read them?
+io sforzo: No, thank you. I just... oh no. Not now. Ah... ah...`);
+await R.involontario('starnuto');
+await R.d(`rox choc: Where did he go?
+bea sorpresa: He was right here. Wait. What is that? On the floor.
+bea gioia: Oh, this is the best day of my life.`);
+await R.presa('bea',{giochi:['dondola','lente','aereo'],em:'furba',via:[[1.4,-.6],[-.8,-1.2]],prima:'bea: Come to Bea, little crumb.',preso:'io: Hey! Careful with the jacket!',lui:'bea: Two fingers! He fits in two fingers!',dondola:'bea: Tick, tock, tick, tock.',lente:'bea: He even has tiny eyebrows. Look at them go!',aereo:'bea: Ladies and gentlemen, this is your captain speaking!',porta:'bea: Come on, Rox, let us show him the campus.',dopo:'rox: My turn. My turn!'});
+await R.d(`rox furba: Here's my game. It's called: the floor is Rox.
+io paura: I already don't like it.
+bea risata: Don't be a baby. She's only stepping. Mostly.`);
+await R.schiva('rox',35,'Il gioco di Rox: non farti prendere',{v:1.25,attesa:.8});
+const s=await R.chiede('rox',{prima:'rox: Stand still, crumb. It is tradition.',preme:'rox: Oh! It is like stepping on a marshmallow.',gira:'rox: And a twist, for the second years!',lui:'io: Is this... on the curriculum?',dopo:'rox: He popped back! Bea, he popped back!'});
+await R.metti('tilde',2.0,1.6,-2);
+await R.d(`tilde seria: Excuse me. That is my research specimen, and you are contaminating it.
+bea dubbio: Your what?
+tilde seria: Section four of the lab rules. Untrained people who touch it must fill in eleven forms. Each.
+rox paura: Eleven?
+bea sospiro: Ugh. Fine. Nerd. Keep your crumb.`.replace('sospiro','triste'));
+await R.metti('bea',null);await R.metti('rox',null);
+await R.presa('tilde',{giochi:['palmo','lente'],em:'dolce',prima:'tilde: May I? I have very steady hands.',preso:'tilde: Thumb and index, no pressure. Like a stamp.',lui:'io: You are much better at this.',palmo:'tilde: There. A palm is more stable than two fingers.',lente:'tilde: Four point nine centimetres. Fascinating. Sorry. Hello.',via:[[-1.2,-.4]],porta:'tilde: The lab is quiet at this hour. Hold on to my thumb.',dopo:'tilde: Specimen delivered.'});
+await R.d(`io sorriso: There are no eleven forms, are there?
+tilde furba: There are fourteen. I didn't want to scare them.
+io risata: I'm the History guy. You just saved my life.
+tilde dolce: I'm Tilde. Physics, and a little of everything. I won't tell anyone. But I have two hundred questions.`);
+await R.percorso(1.6,-1.6,1.2,{n:17,seme:52,mobili:1,testo:'Esperimento di Tilde: arriva in cima alla pila di quaderni'});
+R.libera();await R.d(`io sollievo: The wind let go. Stand back, please.`);await R.grande();
+await R.metti('bea',1.0,1.0,-2.4);await R.d(`bea dubbio: You. Crumb. I lost my exam notes under the lockers, and nobody has arms that thin.
+io furba: Nobody except a crumb?
+bea triste: I might have been a little... much. Before.
+io sorriso: A little. Ask me nicely.
+bea seria: ...Please.`);
+await R.piccolo();await R.raccogli('lettera',[[-1.6,-1.8],[-.8,-2.2],[.4,-2.0],[1.4,-1.7]],'Recupera gli appunti di Bea sotto gli armadietti',{nascosti:1});await R.grande();
+await R.d(`bea sorpresa: All of them. You actually did it.
+bea dolce: Fine. You can sit by the window. On Tuesdays.
+tilde risata: That is the nicest thing she has ever said. I'm writing down the date.`);R.sc('bea',s?2:1)}},
 {id:'e23',c:1,t:'Foglio rosa',luogo:'fuori',p:[-52,455],async f(R){const G=R.G;G.patente=1;await R.scena('fuori',-52,452,0,{ora:10,tempo:'sole',sc:1});await R.metti('theo',-50.6,453,-PI/2);
 await R.d(`theo sorriso: You must be Aera's brother. I'm Theo. I teach people to drive without crying. Mostly me, not crying.
 io dubbio: Is it that bad?
