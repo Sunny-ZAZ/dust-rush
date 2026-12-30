@@ -1,7 +1,7 @@
 // Il calpestamento: chi schiaccia resta dritto, sposta il peso, guarda sotto; il piede segue una curva continua e non attraversa mai chi c'e' sotto
 import {T,V,cl,lerp,damp,ss,PI,posa} from './base.js';
 const m4=new T.Matrix4();
-export class Piede{constructor(p,lato='R'){this.p=p;this.l=lato;this.h=0;this.inc=0;this.tor=0;this.k=0;this.kv=0;this.peso=.2;this.vh=this.vi=this.vt=this.vp=0;this.gesto='idle_subtle';this.dev=V();this.t=0;/* mete */this.M={h:0,inc:0,tor:0,peso:.2,vel:7}}
+export class Piede{constructor(p,lato='R'){if(p.bimbo)throw Error('solo adulti');this.p=p;this.l=lato;this.h=0;this.inc=0;this.tor=0;this.k=0;this.kv=0;this.peso=.2;this.vh=this.vi=this.vt=this.vp=0;this.gesto='idle_subtle';this.dev=V();this.t=0;/* mete */this.M={h:0,inc:0,tor:0,peso:.2,vel:7}}
 /** mette la persona in modo che la suola cada proprio su P */
 piazza(P,yaw){this.P=P.clone();this.yaw=yaw;const p=this.p,f=V(Math.sin(yaw),0,Math.cos(yaw)),d=V(f.z,0,-f.x),x=this.l=='L'?1:-1,a=p.B[this.l+'_UpperLeg'].userData.a.x;const sx=Math.abs(a)*p.scala*1.05;this.largo=sx;/* sul davanti del corpo la gamba destra sta a −d */p.pos.copy(P).addScaledVector(f,-.235*p.scala).addScaledVector(d,-x*sx);p.pos.y=0;p.yaw=yaw;this.f=f;this.d=d;this.x=x;const o=x*-1;this.fermo=p.pos.clone().addScaledVector(d,o*sx*1.02).addScaledVector(f,-.045)}
 /** la caviglia che porta il centro della suola in P ad altezza h */
