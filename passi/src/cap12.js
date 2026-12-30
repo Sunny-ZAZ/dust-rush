@@ -248,61 +248,137 @@ tilde risata: That is the nicest thing she has ever said. I'm writing down the d
 await R.d(`theo sorriso: You must be Aera's brother. I'm Theo. I teach people to drive without crying. Mostly me, not crying.
 io dubbio: Is it that bad?
 theo risata: Last week a girl parked on a fountain. You'll be fine.`);
-const st=[-47.5,508,PI/2];await R.auto('utilitaria',-47.5,509,PI/2,'#e0a83a',{});
-await R.guida([[-20,508],[-4,480],[-4,430],[-40,424],[-96,424],[-101,470]],'Lezione 1: guida con calma, senza urtare',{inizio:st,urti:4,r:8});
-await R.d(`theo gioia: Smooth! Okay, now the fun part. Out of town. Feel the road, don't fight it.`,{cam:1});
-await R.guida([[-104,504],[0,540],[0,585],[-150,588],[-300,588],[-450,588],[-600,590]],'Lezione 2: la costiera. Arriva prima del tempo',{inizio:st,tempo:120,r:11});
-await R.d(`theo sorriso: Now stop exactly where I tell you. The examiner loves this.`,{cam:1});
-await R.guida([[-690,586],[-560,588],[-450,588]],'Esame: fermati dentro ogni segnale',{inizio:[-600,590,PI/2],ferma:1,r:5});await G.scendi();await R.metti('theo',null);
+const st=[-47.5,508,PI/2],lun=[-150,584.5,-PI/2];await R.auto('utilitaria',-47.5,509,PI/2,'#e0a83a',{});
+/* ogni lezione riparte dal suo punto, a macchina ferma */
+const via=async q=>{G.buio=1;await G.aspetta(.35);const a=G.auto;if(a){a.pos.set(q[0],G.mondo.suolo(q[0],q[1]),q[1]);a.yaw=q[2];a.v=0;a.vl=0;a.y0=undefined}G.P.taglio=1;await G.aspetta(.15);G.buio=0},ferma=()=>{if(G.auto)G.auto.v=0};let punti=0;
+await R.d(`theo curiosa: First rule: the student chooses. Two lessons, then the exam. What scares you most?`,{cam:1});
+await R.libere(2,'Scegli le lezioni di guida',[
+['Un giro tranquillo in città',async()=>{await via(st);if(await R.guida([[-20,508],[1,503],[3.5,476],[3.5,424],[-20,416.5],[-90,416.5],[-107.5,421],[-107.5,470]],'Guida con calma, senza urtare',{inizio:st,urti:4,r:8}))punti++;ferma();await R.d(R.botte?`theo dubbio: We touched something. Let's call it a hug.`:`theo gioia: Smooth! Not one scratch. Who are you?`,{cam:1})}],
+['La costiera contro il tempo',async()=>{await via([-60,588-3.5,-PI/2]);if(await R.guida([[-150,588],[-300,588],[-450,588],[-600,590]],'La costiera: arriva prima del tempo',{inizio:[-60,584.5,-PI/2],tempo:75,r:11}))punti++;ferma();await R.d(R.resto>.35?`theo choc: That was fast. My hat is still back there!
+io risata: You weren't wearing a hat.`:`theo sorriso: Feel the road, don't fight it. You're getting there.`,{cam:1})}],
+['Lo slalom fra le bandierine',async()=>{await via(lun);if(await R.guida([[-185,583],[-215,588.5],[-245,583],[-275,588.5],[-305,583],[-335,586]],'Slalom: passa a zigzag nei segnali',{inizio:lun,r:2.6,tempo:70}))punti++;ferma();await R.d(`theo risata: Left, right, left, right! My breakfast is dancing!
+io gioia: Again?
+theo paura: No. Please, no.`,{cam:1})}],
+['Il parcheggio perfetto',async()=>{await via([-600,590,PI/2]);if(await R.guida([[-560,588],[-520,588],[-480,588]],'Fermati dentro ogni segnale',{inizio:[-600,590,PI/2],ferma:1,r:4.5}))punti++;await R.d(`theo gioia: Beautiful. You could park a piano like that.`,{cam:1})}],
+['I cartelli, a raffica',async()=>{ferma();const n=await R.quiz([['Triangolo rosso con il bordo in giù: cosa fai?','Dai la precedenza','Acceleri','Suoni il clacson'],['Semaforo giallo, e fai in tempo a fermarti. Cosa fai?','Ti fermi','Acceleri','Chiudi gli occhi'],['Un pedone è sulle strisce. Cosa fai?','Lo lasci passare','Gli giri intorno','Lo saluti e passi'],['Piove forte. Cosa cambi?','Vai più piano','Vai più veloce','Spegni i fari'],['Ti senti stanco al volante. Cosa fai?','Ti fermi a riposare','Alzi la musica','Guidi più in fretta']].sort(()=>Math.random()-.5).slice(0,3));if(n>1)punti++;await R.d(n>1?`theo sorpresa: You actually read the book? Nobody reads the book!`:`theo dubbio: We will look at the pictures again. Slowly.`,{cam:1})}],
+['Partenze a tempo, col motore',async()=>{ferma();const e=await R.tempismo(4,'Lascia la frizione al punto giusto',{v:.6});if(e<2)punti++;await R.d(e<2?`theo gioia: Like butter! I didn't even spill my coffee.`:`theo risata: That was not a car. That was a kangaroo.`,{cam:1})}]]);
+await R.d(`theo sorriso: Exam time! You choose the road. The examiner is me, with a serious face.`,{cam:1});
+const es=await R.scegli([['Esame in città','c'],['Esame sul lungomare','m']]);if(es=='c'){await via(st);await R.guida([[-14,507],[3.5,470],[3.5,428]],'Esame: fermati dentro ogni segnale',{inizio:st,ferma:1,r:6})}else{await via([-600,590,PI/2]);await R.guida([[-530,588],[-450,588]],'Esame: fermati dentro ogni segnale',{inizio:[-600,590,PI/2],ferma:1,r:5})}
+ferma();await G.scendi();await R.metti('theo',null);
 await R.d(`theo gioia: Congratulations! You have a licence, and I still have all my hair.
 io gioia: I passed? I really passed?
 theo sorriso: Take the little yellow one. It was going to be scrapped anyway. She likes you.
 io risata: My first car! She is horrible! I love her!`);
-await R.auto('utilitaria',G.io.pos.x+2.5,588,-PI/2,'#e0a83a');await R.guida([[-520,560],[-520,470],[-416,462],[-410,424],[-396,424]],'Porta la macchina a casa',{r:9});await G.scendi();await R.metti('aera',null);
+if(punti>1){G.S.soldi=(G.S.soldi||0)+10;G.avviso('Lezioni superate: Theo ti rende 10 €',3)}
+{const casa=await R.scegli([['Porti la macchina a casa','c'],['Le fai prima vedere il mare','m'],['Provi ad arrivare in un lampo','t']]),q=es=='c'?[[-101,416.5],[-250,416.5],[-396,416.5]]:[[-520,585],[-516.5,555],[-516.5,500],[-516.5,421],[-496,423.5],[-396,423.5]],p=es=='c'?[-10,416.5,-PI/2]:[-462,584.5,-PI/2];await R.auto('utilitaria',p[0],p[1],p[2],'#e0a83a');
+if(casa=='m'){await R.guida([[-560,588],[-690,586]],'Giro panoramico sul lungomare',{r:11});ferma();await R.d(`io dolce: Look at that, little one. That's the sea. You and me are going everywhere.`);await via([-600,590,PI/2]);await R.guida([[-520,585],[-516.5,555],[-516.5,500],[-516.5,421],[-496,423.5],[-396,423.5]],'E adesso a casa',{r:10})}
+else await R.guida(q,'Porta la macchina a casa',{r:9,...(casa=='t'?{tempo:es=='c'?60:75,inizio:p}:{})});}
+ferma();await G.scendi();await R.scena('fuori',-395,409.5,0,{ora:18,sc:1});await R.metti('aera',-393.6,411,-2.4);
 await R.d(`aera choc: What is THAT?
 io gioia: Freedom, dear sister. Four wheels of freedom.
-aera risata: It has three and a half wheels. Move over, I'm choosing the music.`)}},
-{id:'e24',c:1,t:'La festa',luogo:'giochi',async f(R){const G=R.G;await R.scena('giochi',null,0,0,{ora:21,tempo:'sole',sc:1});await R.metti('juno',.6,.8,0);await R.metti('kaya',-.5,.8,0);
-await R.d(`juno gioia: You came! Dance machine, right now. Loser buys the drinks.
-kaya risata: She hasn't lost since school. Good luck.`);
-const p=await R.ritmo('Sfida di ballo contro Juno',{n:36,bpm:112,seme:12});await R.d(p>.6?`juno choc: What? You beat me? NOBODY beats me!
-io gioia: I train on very small floors.`:`juno risata: Ha! Still the queen! But you have rhythm, I'll give you that.`);
-await R.metti('mirel',1.4,-.2,-1);await R.d(`mirel furba: How sweet. The new boy dances. I've been watching you. You disappear a lot.
-io paura: I... have a small bladder.
+aera risata: It has three and a half wheels. And something just fell off. In the grass.
+io dubbio: I'll find it. I have a very good view from down there.`);
+await R.piccolo();await R.raccogli('bottone',[[-394.4,410.2],[-393.4,409.4],[-395.4,410.8]],'Trova le viti perse nell\'erba',{nascosti:1});
+{const c=await R.scegli([['Avverti Aera che sei lì sotto','a'],['Zitto zitto, torni indietro','z'],['La sfidi: scommetto che non mi prendi!','s']]);
+if(c=='a')await R.d(`io paura: Aera! Down here! Watch the shoes!
+aera sorriso: I see you, I see you. For once.`);
+else{const k=await R.passi('aera',c=='s'?{apposta:1,s:16,t:'Aera accetta la sfida'}:{t:'Aera gira intorno alla macchina e non guarda'});
+await R.d(c=='s'?(k?`aera sforzo: You drive like a snail and run like a rabbit!
+io gioia: Licensed on both!`:`aera gioia: Parked! Perfectly parked! Under my shoe!
+io sforzo: Theo would be proud.`):(k?`io sollievo: That was my third near miss today. And I was only driving for two of them.`:`aera choc: Oh! Was that the missing screw?
+io sforzo: No. The screw is fine. I'm the one who is flat.`))}}
+await R.grande();await R.d(`aera gioia: Fine, she's lovely. Move over, I'm choosing the music.`)}},
+{id:'e24',c:1,t:'La festa',luogo:'giochi',async f(R){const G=R.G;await R.scena('giochi',null,0,0,{ora:21,tempo:'sole',sc:1});await R.metti('juno',.6,3.2,0);await R.metti('kaya',-.5,2.9,0);let bravo=0;
+await R.d(`juno gioia: You came! The whole arcade is ours tonight. What do we play first?
+kaya risata: Choose well. She takes games very seriously.`);
+await R.libere(2,'La serata è vostra: scegliete voi',[
+['Sfida di ballo contro Juno',async()=>{const p=await R.ritmo('Sfida di ballo contro Juno',{n:26,bpm:112,seme:12});if(p>.6)bravo++;await R.d(p>.6?`juno choc: What? You beat me? NOBODY beats me!
+io gioia: I train on very small floors.`:`juno risata: Ha! Still the queen! But you have rhythm, I'll give you that.`)}],
+['La gru dei peluche',async()=>{const e=await R.tempismo(3,'Ferma la gru sopra al peluche',{v:.75,l:.14});if(e<2)bravo++;await R.d(e<2?`kaya gioia: You got the whale! I have wanted that whale for three years!
+io sorriso: Then she's yours.`:`kaya risata: The machine ate your coins and laughed at you.`)}],
+['Una canzone con Kaya',async()=>{const p=await R.ritmo('Karaoke: canta a tempo con Kaya',{n:20,bpm:92});if(p>.6)bravo++;await R.d(p>.6?`juno sorpresa: People are clapping. Real people!`:`juno risata: I have heard cats fight with more melody. I loved it.`)}],
+['La foto ricordo',async()=>{await R.foto(R.p('juno'),'Fai una foto a Juno in posa',{max:6,min:.8,h:1.3});await R.d(`juno furba: Did you get my good side?
+kaya risata: Both sides are loud, Juno.`)}],
+['Quiz della sala giochi',async()=>{const n=await R.quiz([['Quante caramelle ci sono in due sacchetti da dodici?','Ventiquattro','Venti','Ventidue'],['Cosa ha i denti ma non morde?','Il pettine','Lo squalo','Il cane'],['Quale cresce più la usi?','La memoria','La candela','Il sapone'],['Cosa sale e non scende mai?','L\'età','L\'ascensore','La marea'],['Cosa si rompe se lo nomini?','Il silenzio','Il vetro','Il ghiaccio']].sort(()=>Math.random()-.5).slice(0,3));if(n>1)bravo++;await R.d(n>1?`kaya sorpresa: He is good! He's on my team forever!`:`juno risata: At least we lost together!`)}],
+['Porti da bere a tutti',async()=>{await R.servi(3,'Succhi per tutti');bravo++;await R.d(`juno gioia: A hero! A hero with a tray!`)}]]);
+if(bravo>1)G.avviso('Siete la squadra della serata!',2.6);
+await R.metti('mirel',1.4,2.4,-1);await R.d(`mirel furba: How sweet. The new boy has friends. I've been watching you. You disappear a lot.`);
+{const c=await R.scegli([['“Ho la vescica piccola”','v'],['“Mi piaci anche tu, Mirel”','b'],['“Giochiamo, se vinco non chiedi più”','g']]);
+if(c=='v')await R.d(`io paura: I... have a small bladder.
 mirel dubbio: Hm. Small. Yes. That's the word I was thinking of.`);
+else if(c=='b')await R.d(`io furba: Watching me? Mirel, I didn't know you cared.
+mirel choc: I do not... that is not... Shut up.`);
+else{const e=await R.tempismo(3,'Il disco contro Mirel: colpisci al momento giusto',{v:.85});await R.d(e<2?`mirel sorpresa: You won. Annoying. I will not ask, then. I will just look.`:`mirel furba: I win. So I keep asking. That's how games work.`)}}
 await R.d(`io paura: My heart is beating too fast. Not now. Not here!`);await R.involontario('paura');
-await R.d(`io choc: Everyone is dancing! And I'm on the dance floor!`);await R.schiva('juno',45,'Pista da ballo: schiva i passi',{attesa:.72});
+await R.d(`io choc: Everyone is dancing! And I'm on the dance floor!`);
+{const c=await R.scegli([['Attraversi la pista a zigzag','p'],['Strisci lungo i videogiochi','f'],['Salti su uno skateboard portachiavi','s']]);
+if(c=='p'){await R.schiva('juno',22,'Pista da ballo: schiva i passi',{attesa:.8});await R.d(`io sforzo: Left. Right. Why does she have so much energy?`)}
+if(c=='f')await R.furtivo([{p:R.p('kaya'),via:[[-3.2,3.6],[-3.2,-.2],[-1.6,-.2],[-1.6,2.4]],r:1.6,v:.6}],-3.0,-3.2,'Raggiungi il fondo della sala senza farti vedere');
+if(c=='s')await R.viaggio('skate',[[-2.0,3.6,.004],[-3.0,2.4,.004],[-2.2,1.2,.004],[-3.0,.1,.004],[-2.2,-1.2,.004],[-3.0,-2.6,.004]],{v:1.1,passo:.45,largo:.12});
+const k=await R.passi('kaya',{t:'Kaya balla all\'indietro e non ti vede'});await R.d(k?`io sollievo: She dances like she walks. Backwards.`:`kaya dubbio: Is this floor sticky, or is it me?
+io sforzo: It's me.`)}
 await R.d(`mirel furba: Well, well, well. I knew I saw something fall.
 io paura: Mirel. I can explain.
-mirel furba: No need. This is far better than an explanation. You called it "your seat", didn't you? On the first day.
-io dubbio: You called it that!
-mirel risata: Details. Let's make a deal, little one. You let me step on you, once, properly. And I forget what I saw.
+mirel furba: No need. This is far better than an explanation. Let's make a deal, little one. You let me step on you, once. And I forget what I saw.
 io seria: And if I say no?
 mirel sorriso: Then I forget it anyway. I'm mean, not a monster. But I'd be terribly disappointed.`);
-await R.chiede('mirel',{prima:'mirel: Hold still. I want to do this right.',preme:'mirel: There. Where you belong.',gira:'mirel: And grind. Like a cigarette I never smoked.',lui:'io: You are enjoying this way too much!',dopo:'mirel: Not even a scratch? Fascinating.'});
+{const c=await R.scegli([['Va bene, facciamo il patto','p'],['Prima devi prendermi!','s'],['Preferisco parlarne','n']]);
+if(c=='p')await R.chiede('mirel',{prima:'mirel: Hold still. I want to do this right.',preme:'mirel: There. Where you belong.',gira:'mirel: And a little twist, for the paperwork.',lui:'io: You are enjoying this way too much!',dopo:'mirel: Not even a scratch? Fascinating.'});
+else if(c=='s'){const k=await R.passi('mirel',{apposta:1,s:18,t:'Mirel ci prova davvero'});await R.d(k?`mirel sforzo: Stop moving! This is undignified!
+io gioia: For you or for me?`:`mirel gioia: Ha! Got you. The deal is sealed.
+io sforzo: Sealed. And flattened.`)}
+else await R.d(`io sorriso: Or you could sit on the floor and tell me why you're always alone at parties.
+mirel choc: That is a much worse deal.
+mirel triste: But a fair question.`)}
 await R.d(`mirel curiosa: You're interesting. I hate it when people are interesting.
 juno choc: Is that... is that HIM? He's a pocket person!
 kaya choc: Oh my goodness. Are you okay down there?
 io sorriso: So much for my secret.
-kaya dolce: It's still a secret. There are just more of us in it.`);R.libera();await R.grande()}},
-{id:'e25',c:1,t:'L\'esame',luogo:'aula',async f(R){const G=R.G;await R.scena('Biblioteca Universitaria',null,0,0,{ora:9,tempo:'freddo',sc:1,uni:1});await R.metti('kaya',.6,.6,0);await R.metti('sena',-.6,.8,0);
+kaya dolce: It's still a secret. There are just more of us in it.`);R.libera();await R.grande();
+if(await R.scegli([['Un ultimo ballo tutti insieme!','b'],['A casa, domani si studia','c']])=='b'){await R.ritmo('L\'ultimo ballo',{n:18,bpm:118});await R.d(`juno gioia: Best night of the year! And it's only the first term!`)}else await R.d(`kaya sorriso: Study? On a party night? You really are a strange little person.`)}},
+{id:'e25',c:1,t:'L\'esame',luogo:'aula',async f(R){const G=R.G;await R.scena('Biblioteca Universitaria',null,0,0,{ora:9,tempo:'freddo',sc:1,uni:1});await R.metti('kaya',.6,3.4,0);await R.metti('sena',-.6,3.6,0);let voto=20;
 await R.d(`kaya paura: The exam is in one hour, and I cannot remember a single date.
-sena sorriso: Then we test each other. Quickly.`);
-await R.quiz([['Kaya: “Come si chiama il vento della leggenda?”','Il Vento Sciolto','La Bora','Lo Zefiro'],['Sena: “Cosa scioglie, secondo l\'atlante?”','I nodi, le porte e le persone','Il ghiaccio','Le promesse'],['Kaya: “Dove nasce, secondo la leggenda?”','In una torre fra i monti','Sul fondo del lago','Dentro una conchiglia']]);
+sena sorriso: Then we help each other. Quickly. How do we start?`);
+await R.libere(2,'Ripassate come volete',[
+['Domande a raffica',async()=>{voto+=await R.quiz([['Kaya: “Come si chiama il vento della leggenda?”','Il Vento Sciolto','La Bora','Lo Zefiro'],['Sena: “Cosa scioglie, secondo l\'atlante?”','I nodi, le porte e le persone','Il ghiaccio','Le promesse'],['Kaya: “Dove nasce, secondo la leggenda?”','In una torre fra i monti','Sul fondo del lago','Dentro una conchiglia'],['Sena: “Cosa guardavano i marinai di notte?”','Le stelle','Il fondo del mare','Le nuvole']].sort(()=>Math.random()-.5).slice(0,3));await R.d(`kaya sorriso: Okay. I know things. Some things. A few things.`)}],
+['Le date in rima',async()=>{const k=await R.ritmo('Ripeti le date a tempo',{n:16,bpm:100});if(k>.6)voto+=2;await R.d(k>.6?`sena sorriso: Now it is stuck in my head. That is the point, I think.`:`kaya risata: I remember the song. I don't remember the dates.`)}],
+['La caccia ai libri giusti',async()=>{await R.raccogli('libro',[[-3.2,.2],[3.4,.0],[-1.6,2.8],[2.0,4.4]],'Trova i libri del capitolo',{s:3,r:.8});voto+=2;await R.d(`sena dolce: This one has a drawing of the wind. It looks like a person dancing.`)}],
+['Il trucco dell\'occhio di Sena',async()=>{await R.foto(R.p('sena'),'Fotografa Sena con gli appunti',{max:6,min:.8,h:1.1});voto+=1;await R.d(`sena curiosa: If you take a picture of something, you look at it twice. That is my whole method.`)}],
+['Bigliettini nello scaffale basso',async()=>{await R.d(`io furba: The book we need fell behind the others. I'll go. Two minutes, tiny size.`);await R.percorso(-1.0,.2,2.2,{n:10,seme:51,mobili:1,testo:'Sali fino al libro caduto'});const k=await R.passi('sena',{t:'Sena cammina leggendo e non guarda a terra'});voto+=k?2:1;await R.d(k?`sena sorpresa: Were you next to my shoe? I read three pages without looking down!`:`sena choc: Oh no. Oh no, no, no. I'm so sorry. I thought it was an eraser.
+io sforzo: It's fine. History is heavy. I know that now.`);await R.grande()}],
+['Sfida Kaya: la risposta o la scarpa',async()=>{await R.d(`kaya furba: New method! You stay tiny, I ask. If you're slow, my shoe is faster.
+io risata: That is the worst study method ever invented.`);const k=await R.passi('kaya',{apposta:1,s:16,t:'Kaya ti prende in giro: schivala'});voto+=k?2:1;await R.d(k?`kaya gioia: Full marks for running!`:`kaya risata: Squashed on chapter two! Try again after the exam.`);await R.grande()}]]);
 await R.d(`kaya choc: My notes! I left them at the bakery! All of them!
-io seria: I have a car, and forty minutes. Go to class. I'll be back.`);
-await R.entra('panificio','Corri al forno della famiglia di Kaya');await R.raccogli('lettera',[[1,1.4],[-1.2,.6],[.4,-.4],[-1.6,1.8]],'Raccogli gli appunti di Kaya',{r:.7,s:3});await R.esci();
-const p=R.porta('Facoltà di Lettere');await R.arriva(p.px,p.pz+2,'Riporta gli appunti in aula prima dell\'esame',{r:4});await R.entra('Facoltà di Lettere');await R.metti('prof',0,-2.2,0);
-await R.d(`prof seria: You are four seconds late. Sit.
-io dubbio: Four seconds. Fine.
-io sforzo: Oh no. It's cold in here. It's so cold. A... a...`);await R.involontario('starnuto');
+io seria: Go to class. I'll be back before it starts.`);
+const pb=R.porta('panificio'),come=await R.scegli([['Prendi la tua macchina','a'],['Chiedi un passaggio a Theo','t'],['Vai di corsa a piedi','p']]);let tardi=0;
+const strada=async(da,P,t)=>{await R.auto('utilitaria',...da,'#e0a83a');if(!await R.guida(P,t,{r:10,tempo:115,inizio:da}))tardi=1;if(G.auto){G.auto.v=0;await G.scendi()}};
+if(come=='a'){await R.esci();G.io.pos.set(-160,G.mondo.suolo(-160,-90),-90);await strada([-157,-87.5,-PI/2],[[-206,-84],[-211.5,-20],[-211.5,80],[-211.5,200],[-210,337],[-230,333],[-300,332.5],[-392,332.5]],'Al forno, veloce ma senza fare danni');}
+if(come=='t'){await R.d(`io paura: Theo? It is an emergency. A bread emergency.`);await R.ritmo('Canta con la radio di Theo',{n:16,bpm:106});await R.scena('fuori',pb.px,pb.pz+4,PI,{sc:1})}
+await R.entra('panificio',come=='p'?'Corri al forno della famiglia di Kaya':'Entra nel forno');
+{const c=await R.scegli([['Cerchi gli appunti da solo','s'],['Dai prima una mano al banco','b']]);if(c=='b'){await R.servi(2,'Servi due clienti');G.S.soldi=(G.S.soldi||0)+8;G.avviso('La mamma di Kaya ti regala 8 € e una pagnotta',3)}}
+await R.raccogli('lettera',[[1,1.4],[-1.2,.6],[.4,-.4]],'Raccogli gli appunti di Kaya',{r:.7,s:3});await R.esci();
+const p=R.porta('Facoltà di Lettere');if(come=='a'){G.io.pos.set(pb.px+3,G.mondo.suolo(pb.px+3,332),332);await strada([-396,339.5,PI/2],[[-307,338],[-308.5,312],[-308.5,200],[-308.5,80],[-308.5,4],[-286,3.5]],'Riporta gli appunti prima dell\'esame')}else if(come=='t')await R.scena('fuori',p.px,p.pz+5,PI,{sc:1});
+await R.entra('Facoltà di Lettere','Riporta gli appunti in aula');await R.metti('prof',0,-2.8,0);await R.metti('mirel',2.9,1.2,PI);
+await R.d(tardi?`prof seria: You are four minutes late. Sit.
+io paura: Four minutes. Sorry!`:`prof seria: You are four seconds late. Sit.
+io dubbio: Four seconds. Fine.`);
+await R.d(`io sforzo: Oh no. It's cold in here. It's so cold. A... a...`);await R.involontario('starnuto');
 await R.d(`io choc: In the middle of an exam! And my pen is as tall as a tree!`);
-await R.percorso(1.0,1.0,2.6,{n:14,seme:77,mobili:1,testo:'Raggiungi il foglio in cima ai libri'});await R.tempismo(6,'Scrivi le risposte spingendo la penna',{v:.6});
-await R.schiva('prof',30,'La professoressa passeggia fra i banchi: schivala',{v:.8,attesa:1});R.libera();await R.grande();
+{const c=await R.scegli([['Scala la pila di libri','l'],['Plana su un foglio dell\'esame','v'],['Chiedi aiuto a Mirel','m']]);
+if(c=='l')await R.percorso(1.0,1.0,2.6,{n:12,seme:77,mobili:1,testo:'Raggiungi il foglio in cima ai libri'});
+if(c=='v')await R.viaggio('aereo',[[0,4.6,1.2],[-.1,3.4,1.5],[.1,2.0,1.35],[0,.8,1.1],[-.1,-.4,.8],[0,-1.0,.06]],{v:.9,passo:.6,largo:.16,testo:'Guida il volo: su, giù e di lato'});
+if(c=='m')await R.presa('mirel',{giochi:['palmo'],em:'furba',prima:'mirel: Unbelievable. In the middle of an exam.',preso:'io: Please. Just up to the desk.',lui:'io: I owe you one.',palmo:'mirel: You owe me several.',dopo:'mirel: Now write. Quietly.'})}
+{const e=await R.tempismo(4,'Scrivi le risposte spingendo la penna',{v:.6});voto+=e<2?4:2}
+await R.d(`io paura: The professor is walking between the desks. She never looks down when she thinks.`);
+{const c=await R.scegli([['Schivi le sue scarpe','s'],['Ti nascondi fra i banchi','n']]);
+if(c=='s'){const k=await R.passi('prof',{s:16,t:'La professoressa passeggia fra i banchi'});voto+=k?2:0;await R.d(k?`io sollievo: History almost repeated itself. On top of me.`:`prof dubbio: Did someone drop a biscuit?
+io sforzo: Yes. Let's say biscuit.`)}
+else{const k=await R.furtivo([{p:R.p('prof'),via:[[0,-1.0],[0,1.2],[-2.6,1.2],[-2.6,-1.0]],r:1.7,v:.6}],0,4.6,'Arriva in fondo all\'aula senza farti vedere');voto+=k===false?0:2}}
+R.libera();await R.grande();voto=Math.min(30,voto-(tardi?1:0));
 await R.d(`prof furba: Curious. Your answers are excellent. Your handwriting is... microscopic.
-io paura: I was trying to save paper, Professor.
-prof dolce: I knew someone who wrote like that. A long time ago. Elda Vento. Do you know that name?
+io paura: I was trying to save paper, Professor.`);G.S.voto=voto;G.avviso(voto>=30?'Voto: 30 e lode!':`Voto: ${voto}/30`,4);
+await R.d(`prof dolce: I knew someone who wrote like that. A long time ago. Elda Vento. Do you know that name?
 io choc: She's my grandmother.
-prof sorpresa: Then you should go to the sea this summer. The lighthouse keeper has something that belongs to her.`);
-await R.d(`io curiosa: The lighthouse. Grandma. The wind. It's all the same story.`)}}
+prof sorpresa: Then you should go to the sea this summer. The lighthouse keeper has something that belongs to her.
+io curiosa: The lighthouse. Grandma. The wind. It's all the same story.`)}}
 ];
