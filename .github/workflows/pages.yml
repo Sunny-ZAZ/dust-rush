@@ -2,7 +2,7 @@ name: WindLoose online
 on:
   push:
     branches: [claude/youthful-lamport-qqg2pr]
-    paths: [windloose/pub/**, .github/workflows/pages.yml]
+    paths: [windloose/pub/**, passi/pub/**, .github/workflows/pages.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,7 @@ jobs:
         run: |
           mkdir sito
           rsync -a --exclude b/ --exclude '*.bundle.js' --exclude '*.sql' --exclude LEGGIMI.txt windloose/pub/ sito/
+          rsync -a passi/pub/ sito/passi/
           touch sito/.nojekyll
           du -sh sito
       - uses: actions/configure-pages@v5
