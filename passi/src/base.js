@@ -1,4 +1,4 @@
-import * as T from 'three';import {gunzipSync} from 'three/addons/libs/fflate.module.js';
+import * as T from 'three';T.DefaultLoadingManager.setURLModifier(u=>window.WLN?.(u)??u);import {gunzipSync} from 'three/addons/libs/fflate.module.js';
 export {T};export const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),TAU=Math.PI*2,PI=Math.PI,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 export const PHONE=/iPhone|iPad|Android/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&innerWidth<1100)||/[?&]tel/.test(location.search);
 export const giraVerso=(a,b,m)=>{let d=(b-a)%TAU;if(d>PI)d-=TAU;if(d<-PI)d+=TAU;return a+cl(d,-m,m)};
