@@ -1,6 +1,6 @@
 // Trenta missioni secondarie, segnate sulla mappa con cinque icone diverse
 import {T,V,PI} from './base.js';import {suono} from './suoni.js';import {costa,LAGO} from './terreno.js';import {LU} from './luoghi.js';
-export const TIPI={persone:['☺','#f2c14a','Persone'],piccolo:['◦','#7fd0c4','Da piccolo'],guida:['⛟','#e07a4a','Alla guida'],incontri:['♥','#e58aa6','Incontri'],raccolta:['★','#a48ae0','Collezione']};
+export const TIPI={persone:['☺','#f2c14a','Persone'],piccolo:['◦','#7fd0c4','Da piccolo'],guida:['⛟','#e07a4a','Alla guida'],incontri:['♥','#e58aa6','Incontri'],raccolta:['★','#a48ae0','Collezione'],feste:['✦','#ffb03a','Feste dell\'anno']};
 const qui=async(R,k,dx=1.1)=>{const p=R.G.io.pos;return R.metti(k,p.x+dx,p.z+.8,-2.4)};
 const giri=(R,L,t,o)=>R.guida(L,t,{r:10,...o});
 export const SEC=[
