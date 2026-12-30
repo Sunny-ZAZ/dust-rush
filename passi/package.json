@@ -1,0 +1,1 @@
+{"name":"piccoli-passi","private":true,"type":"module","scripts":{"monta":"esbuild src/gioco.js --bundle --minify --format=esm --outfile=pub/gioco.js"},"dependencies":{"esbuild":"^0.28.2","jolt-physics":"^1.1.2","three":"^0.188.0"}}

@@ -1,0 +1,15 @@
+import * as T from 'three';import {gunzipSync} from 'three/addons/libs/fflate.module.js';
+export {T};export const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),TAU=Math.PI*2,PI=Math.PI,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+export const PHONE=/iPhone|iPad|Android/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&innerWidth<1100)||/[?&]tel/.test(location.search);
+export const giraVerso=(a,b,m)=>{let d=(b-a)%TAU;if(d>PI)d-=TAU;if(d<-PI)d+=TAU;return a+cl(d,-m,m)};
+const fatti=new Map();export const prendi=u=>{if(!fatti.has(u))fatti.set(u,fetch(u).then(async r=>{if(!r.ok)throw Error(u);const b=new Uint8Array(await r.arrayBuffer());const d=b[0]==31&&b[1]==139?gunzipSync(b):b;return d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength)}).catch(e=>{fatti.delete(u);throw e}));return fatti.get(u)};
+/* gesti di attori veri (Carnegie Mellon, libero) */
+const K='h s c u n e ls la lf lm rs ra rf rm lt lk lp rt rk rp'.split(' '),W=83;let D,H;
+export const gesti=async()=>{const b=await prendi('a/gesti.bin'),n=new DataView(b).getUint32(0,true);H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));D=new Int16Array(b,4+n)};
+export const dura=n=>H[n].n*H[n].dt;
+export const passo=n=>H[n].l||1.25;
+const mix=(o,A,B,u)=>{let s=0;for(let i=0;i<4;i++)s+=A[i]*B[i];const g=s<0?-1:1;let l=0;for(let i=0;i<4;i++){o[i]=A[i]*(1-u)+B[i]*u*g;l+=o[i]*o[i]}l=1/Math.sqrt(l);for(let i=0;i<4;i++)o[i]*=l;return o};
+/** posa al tempo t: modo 0 ferma alla fine, 1 avanti e indietro, 2 in tondo */
+export const posa=(n,t,modo=2)=>{const h=H[n],N=h.n;let f=t/h.dt;if(modo==2)f=(f%N+N)%N;else if(modo==1){const m=2*(N-1);f=(f%m+m)%m;if(f>N-1)f=m-f}else f=cl(f,0,N-1.001);const i=f|0,j=modo==2?(i+1)%N:Math.min(N-1,i+1),u=f-i,a=(h.o+i)*W,b=(h.o+j)*W,o={};for(let k=0;k<20;k++)o[K[k]]=mix([0,0,0,0],D.subarray(a+k*4,a+k*4+4),D.subarray(b+k*4,b+k*4+4),u);return o};
+export const fondi=(p,q,u)=>{if(u<=0)return p;if(u>=1)return q;const o={};for(const k of K)o[k]=mix([0,0,0,0],p[k],q[k],u);return o};
+export const OS={h:'C_Hips',s:'C_Spine',c:'C_Chest',u:'C_UpperChest',n:'C_Neck',e:'C_Head',rs:'R_Shoulder',ls:'L_Shoulder',ra:'R_UpperArm',rf:'R_LowerArm',rm:'R_Hand',la:'L_UpperArm',lf:'L_LowerArm',lm:'L_Hand',rt:'R_UpperLeg',rk:'R_LowerLeg',rp:'R_Foot',lt:'L_UpperLeg',lk:'L_LowerLeg',lp:'L_Foot'};
