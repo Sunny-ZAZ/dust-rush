@@ -12,7 +12,7 @@ C.fog_pars_vertex='#ifdef USE_FOG\nvarying float vFogDepth;varying vec3 vFogP;\n
 C.fog_pars_fragment='#ifdef USE_FOG\nuniform vec3 fogColor;varying float vFogDepth;varying vec3 vFogP;uniform float fogDensity;\n#endif';
 C.fog_fragment=`#ifdef USE_FOG
 {float L=length(vFogP);vec3 vd=vFogP/max(L,1e-4);vec3 vw=(vec4(vd,0.)*viewMatrix).xyz;float y0=cameraPosition.y,dy=vw.y*L;float ky=.006;float den=fogDensity*exp(-max(y0,0.)*ky)*(abs(dy)>.01?(1.-exp(-dy*ky))/(dy*ky):1.);float f=1.-exp(-L*max(den,0.));
-#if NUM_DIR_LIGHTS>0
+#if NUM_DIR_LIGHTS>0 && defined(RE_Direct)
 float sg=pow(max(dot(vd,directionalLights[0].direction),0.),6.);vec3 fc=fogColor+directionalLights[0].color*vec3(.055,.043,.026)*sg;
 #else
 vec3 fc=fogColor;
