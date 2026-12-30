@@ -7,6 +7,7 @@ if(receiveShadow){vec3 o0=vDirectionalShadowCoord[0].xyz;vec2 b0=abs(o0.xy-.5);f
 #else
 ${da}
 #endif`);
+/* un lampione spento o lontano non deve costare nulla */C.lights_fragment_begin=C.lights_fragment_begin.replace(/RE_Direct\( directLight,/g,'if(directLight.visible)RE_Direct( directLight,');
 /* aria: piu' densa in basso, dorata verso il sole */export const ARIA={so:{value:V(1,.4,.2)},cs:{value:new T.Color('#ffd9a8')},q:{value:1}};
 C.fog_pars_vertex='#ifdef USE_FOG\nvarying float vFogDepth;varying vec3 vFogP;\n#endif';C.fog_vertex='#ifdef USE_FOG\nvFogDepth=-mvPosition.z;vFogP=mvPosition.xyz;\n#endif';
 C.fog_pars_fragment='#ifdef USE_FOG\nuniform vec3 fogColor;varying float vFogDepth;varying vec3 vFogP;uniform float fogDensity;\n#endif';
