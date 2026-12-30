@@ -40,7 +40,7 @@ bruno triste: She went north, past the lake. Said she had to understand it befor
 io triste: She didn't leave us. She was protecting us.`);
 await R.esci();await R.d(`io paura: The wind. Do you feel that? It's pulling...`);await R.involontario('vento');
 const x=LU.faro[0],z=LU.faro[1]+10;await R.d(`io choc: A paper plane! From the box! Hold on!`);
-const y=G.mondo.suolo(x,z);await R.viaggio('aereo',[[x,z,y+.4],[x-3,z+2,y+1.6],[x-8,z+1,y+2.2],[x-13,z-3,y+2.0],[x-18,z-4,y+2.4],[x-24,z-1,y+1.6],[x-29,z+2,y+.8],[x-33,z+2,G.mondo.suolo(x-33,z+2)+.12]],{v:1.5,passo:1.2,largo:.2,testo:'W / S su e giù, A / D di lato'});
+const y=G.mondo.suolo(x,z);await R.viaggio('aereo',[[x,z,y+.4],[x-3,z+2,y+1.6],[x-8,z+1,y+2.2],[x-13,z-3,y+2.0],[x-18,z-4,y+2.4],[x-24,z-1,y+1.6],[x-29,z+2,y+.8],[x-33,z+2,G.mondo.suolo(x-33,z+2)+.12]],{v:1.5,passo:1.2,largo:.2,testo:'Guida il volo: su, giù e di lato'});
 R.libera();await R.grande();await R.d(`io risata: I flew. I actually flew!
 io curiosa: Thank you, Grandma. I think I know where we're going next.`)}},
 {id:'e33',c:2,t:'Notte sulla spiaggia',luogo:'fuori',p:[-200,640],async f(R){const G=R.G,x0=-200,z=costa(-200)-45;await R.scena('fuori',x0,z,0,{ora:20.6,tempo:'caldo',sc:1});for(const [k,x,w] of[['kaya',1.2,-1.2],['juno',-1.2,1.2],['sena',.4,PI]])await R.metti(k,x0+x,z+1.3,w);
@@ -77,7 +77,7 @@ await R.auto('suv',-396,424,-PI/2,'#3f6a86');await R.guida([[-512,424],[-520,560
 await R.d(`kaya gioia: Look at that lake! Stop the car! Stop the car right now!`,{cam:1});await R.guida([[-930,262]],'Fermati vicino al lago',{r:10,ferma:1});await G.scendi();
 const y=LAGO.y,lx=LAGO.x,lz=LAGO.z;await R.scena('fuori',lx+LAGO.r+7,lz-6,-PI/2,{sc:1});await R.metti('kaya',null);await R.metti('juno',G.io.pos.x+1.4,G.io.pos.z+1.2,-2);
 await R.d(`juno furba: See that leaf? It's basically a boat. For you.
-io gioia: Captain on deck!`);await R.viaggio('foglia',[[lx+48,lz-4,y+.02],[lx+45,lz-2,y+.02],[lx+41.5,lz+1,y+.02],[lx+38,lz-1.5,y+.02],[lx+34.5,lz-4,y+.02],[lx+33,lz-8,y+.02],[lx+36,lz-11,y+.02],[lx+40,lz-11,y+.02],[lx+45,lz-9,y+.02],[lx+49,lz-7,y+.02]],{v:.95,passo:.7,largo:.2,testo:'A / D: naviga fra i sassi'});
+io gioia: Captain on deck!`);await R.viaggio('foglia',[[lx+48,lz-4,y+.02],[lx+45,lz-2,y+.02],[lx+41.5,lz+1,y+.02],[lx+38,lz-1.5,y+.02],[lx+34.5,lz-4,y+.02],[lx+33,lz-8,y+.02],[lx+36,lz-11,y+.02],[lx+40,lz-11,y+.02],[lx+45,lz-9,y+.02],[lx+49,lz-7,y+.02]],{v:.95,passo:.7,largo:.2,testo:'Naviga fra i sassi: destra e sinistra'});
 G.io.pos.set(lx+LAGO.r+7,G.mondo.suolo(lx+LAGO.r+7,lz-6),lz-6);await R.grande();await R.tempismo(5,'Pesca la cena con Juno',{v:.5});
 await R.d(`juno gioia: Dinner! That fish was bigger than you an hour ago!
 kaya sorriso: The cabin in the drawing must be in those woods. We'll sleep here and go in the morning.
@@ -149,7 +149,7 @@ elda risata: Good. Sense is heavy. Breathe with it.`);await R.tempismo(7,'Respir
 await R.d(`elda sorriso: Lesson two. Small is not weak. Run with me.`);await R.piccolo();await R.tappe([[x+.8,z+.6],[x+1.8,z+.2],[x+2.6,z+1.2],[x+1.6,z+2.0],[x+.4,z+1.6]],'Corri fra i fili d\'erba',{tempo:60,r:.12});
 const fa=R.animale('cane',x+4,z+3,{seme:12});suono('bau');await R.d(`io paura: Grandma. That is a dog. A very large dog.
 elda risata: That's Bruno's Pepe. He carried me home more than once. Ask him nicely!`);let g=0;fa.regia=()=>({x:G.io.pos.x+.3,z:G.io.pos.z,v:fa.pos.distanceTo(G.io.pos)>.6?1.2:.0});await G.aspetta(R.bot?.1:3);
-await R.viaggio('skate',[[x+1,z+1,G.mondo.suolo(x+1,z+1)+.02],[x+4,z+3,G.mondo.suolo(x+4,z+3)+.03],[x+8,z+3,G.mondo.suolo(x+8,z+3)+.03],[x+12,z,G.mondo.suolo(x+12,z)+.03],[x+15,z+2,G.mondo.suolo(x+15,z+2)+.03]].map(p=>p),{v:.9,passo:.8,testo:'Lezione tre: lasciati portare. A / D'});
+await R.viaggio('skate',[[x+1,z+1,G.mondo.suolo(x+1,z+1)+.02],[x+4,z+3,G.mondo.suolo(x+4,z+3)+.03],[x+8,z+3,G.mondo.suolo(x+8,z+3)+.03],[x+12,z,G.mondo.suolo(x+12,z)+.03],[x+15,z+2,G.mondo.suolo(x+15,z+2)+.03]].map(p=>p),{v:.9,passo:.8,testo:'Lezione tre: lasciati portare, destra e sinistra'});
 G.io.pos.set(x,G.mondo.suolo(x,z),z);await R.d(`elda seria: Lesson four. The hardest one. Trust. When you're small, you put yourself in someone's hands. Or under their shoes.
 elda furba: In my day we wore clogs. Far worse.
 io risata: You too?

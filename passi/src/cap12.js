@@ -25,7 +25,7 @@ io gioia: Small legs, big ideas!`:`aera gioia: Got you! One point for the shoes.
 io risata: Rematch. After I am round again.`)}],
 ['Scala la torre di libri',async()=>{await R.percorso(-1.7,2.3,1.6,{n:10,seme:11,testo:'Scala i libri di Aera'});await R.d(`io gioia: I did it! I'm the king of the library!
 aera risata: Your majesty, you're the size of a peanut.`)}],
-['Vola su un aeroplano di carta',async()=>{await R.viaggio('aereo',[[.4,1.1,1.3],[-.6,1.4,1.5],[-1.8,1.2,1.35],[-2.7,1.5,1.1],[-3.2,1.7,.5],[-3.4,1.8,.06]],{v:.8,passo:.7,largo:.16,testo:'W / S su e giù, A / D di lato'});await R.d(`io gioia: I flew! I actually flew across the living room!
+['Vola su un aeroplano di carta',async()=>{await R.viaggio('aereo',[[.4,1.1,1.3],[-.6,1.4,1.5],[-1.8,1.2,1.35],[-2.7,1.5,1.1],[-3.2,1.7,.5],[-3.4,1.8,.06]],{v:.8,passo:.7,largo:.16,testo:'Guida il volo: su, giù e di lato'});await R.d(`io gioia: I flew! I actually flew across the living room!
 aera choc: You almost landed in the soup, pilot.`)}],
 ['Corri con lo skateboard giocattolo',async()=>{await R.viaggio('skate',[[.6,1.6,.004],[-.3,1.9,.004],[-1.2,1.6,.004],[-2.1,1.9,.004],[-2.9,1.65,.004],[-3.6,1.8,.004]],{v:.95,passo:.5,largo:.12});await R.d(`aera risata: New family record! And no helmet, as usual.
 io furba: Helmets do not come in my size.`)}],
@@ -124,7 +124,7 @@ await R.piccolo();await R.libere(2,'Scegli le prove del corso',[
 ['Le scatole che si muovono',()=>R.percorso(2.6,2.6,-1.7,{n:13,seme:23,mobili:1,testo:'Percorso di Aera: attento alle scatole che si muovono'})],
 ['Mamma pensa ad altro',async()=>{const k=await R.passi('madre',{s:16,t:'Mamma cammina e pensa ad altro'});await R.d(k?`madre sorpresa: Were you there? I did not see you at all. That is exactly the problem.`:`madre choc: Oh, sweetheart! I was thinking about the laundry!
 io sorriso: It happens. That is why we practise.`)}],
-['Il pilota di aeroplani',async()=>{await R.viaggio('aereo',[[.4,1.1,1.2],[-.6,1.4,1.6],[-1.8,1.1,1.2],[-2.8,1.6,1.4],[-3.4,1.8,.1]],{v:1.0,passo:.55,largo:.18,testo:'W / S su e giù, A / D di lato'});await R.d(`aera gioia: Landing approved! Nobody lost an eyebrow!`)}],
+['Il pilota di aeroplani',async()=>{await R.viaggio('aereo',[[.4,1.1,1.2],[-.6,1.4,1.6],[-1.8,1.1,1.2],[-2.8,1.6,1.4],[-3.4,1.8,.1]],{v:1.0,passo:.55,largo:.18,testo:'Guida il volo: su, giù e di lato'});await R.d(`aera gioia: Landing approved! Nobody lost an eyebrow!`)}],
 ['Restare immobile come un giocattolo',async()=>{const er=await R.tempismo(4,'Mamma guarda: resta fermo al momento giusto',{v:.65});await R.d(er<2?`madre dubbio: Aera, this doll looks exactly like your brother.
 aera risata: See? Perfect disguise!`:`madre risata: The doll just blinked at me.`)}],
 ['Nascondino con mamma',async()=>{await R.furtivo([{p:R.p('madre'),via:[[-1.6,1.6],[1.2,1.4],[1.6,-.6],[-1.2,-.6]],r:1.6,v:.6}],-3.2,-2.6,'Arriva in cucina senza farti vedere');await R.d(`madre sorpresa: How did you get past me? I raised you, I know all your tricks!`)}],
@@ -186,7 +186,7 @@ sena curiosa: The old atlas? It's on the top shelf. The ladder is broken. I'm Se
 io dubbio: What if I could get up there without a ladder?
 sena dubbio: How?
 io paura: Um. Could you maybe look at the rain for a minute?`);
-await R.metti('sena',3,2.2,0);const L=G.luogo.I;const sa=await R.scegli([['Scala la pila di libri','l'],['Vola su un foglio piegato','v']]);if(sa=='l')await R.percorso(-1.0,-.4,2.2,{n:16,seme:41,mobili:1,curva:1.4,testo:'Scala la pila di libri fino all\'atlante'});else{await R.piccolo();await R.viaggio('aereo',[[1.6,2.0,.3],[.8,1.7,.9],[-.2,1.9,1.4],[-1.0,1.5,1.7],[-1.4,.9,1.5],[-1.0,.3,.9],[-.4,0,.06]],{v:.85,passo:.6,largo:.16,testo:'W / S su e giù, A / D di lato'})}
+await R.metti('sena',3,2.2,0);const L=G.luogo.I;const sa=await R.scegli([['Scala la pila di libri','l'],['Vola su un foglio piegato','v']]);if(sa=='l')await R.percorso(-1.0,-.4,2.2,{n:16,seme:41,mobili:1,curva:1.4,testo:'Scala la pila di libri fino all\'atlante'});else{await R.piccolo();await R.viaggio('aereo',[[1.6,2.0,.3],[.8,1.7,.9],[-.2,1.9,1.4],[-1.0,1.5,1.7],[-1.4,.9,1.5],[-1.0,.3,.9],[-.4,0,.06]],{v:.85,passo:.6,largo:.16,testo:'Guida il volo: su, giù e di lato'})}
 await R.raccogli('lettera',[[-.2,-.2],[.5,-.8],[-.9,-1.3],[1.0,.1]],'Una busta è caduta dall\'atlante: raccogli i pezzi',{nascosti:1});
 await R.d(`io sorpresa: There's handwriting in here. "E. The wind took me again today. I was as small as a thimble, and I was not afraid."
 io choc: E... Elda? Grandma?`);
@@ -197,7 +197,7 @@ io sforzo: I am not chewing gum.`)}
 await R.d(`sena choc: Oh. Oh wow. You're... you're really little.
 io paura: Please don't scream.
 sena dolce: I never scream. Climb on, quick. Mirel is coming.`);
-await R.scarpa('sena',[[1.6,2.4],[0,2.8],[-1.6,2.2],[-.4,1.4]],{testo:'Reggiti alla scarpa di Sena (A / D)'});
+await R.scarpa('sena',[[1.6,2.4],[0,2.8],[-1.6,2.2],[-.4,1.4]],{testo:'Reggiti alla scarpa di Sena: destra e sinistra'});
 R.libera();await R.grande();await R.d(`sena dolce: So that's how you reached the shelf.
 io triste: You can't tell anyone. Please.
 sena sorriso: I take pictures of things nobody looks at. It doesn't mean I show them. Your secret is safe with me.
