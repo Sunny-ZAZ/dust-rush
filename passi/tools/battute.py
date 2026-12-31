@@ -7,10 +7,14 @@ def firma(w,t):
     while h:o=d[h%36]+o;h//=36
     return o or '0'
 K='io aera madre kaya mirel juno sena theo prof elda bruno iris lena bea rox tilde voce lei lui bimbo'.split();R={}
-for f in ['src/cap12.js','src/cap34.js','src/secondarie.js','src/feste.js','src/legami.js','src/telefono.js','src/vita.js']:
+for f in ['src/cap12.js','src/cap34.js','src/secondarie.js','src/feste.js','src/legami.js','src/telefono.js','src/vita.js','src/famiglia.js']:
     s=open(f).read()
     for m in re.finditer(r"(?:^|`)\s*(%s)(?: \w+)?: ([^`\n]+)"%'|'.join(K),s,re.M):R[firma(m[1],m[2].strip())]=[m[1],m[2].strip()]
     for m in re.finditer(r"'(%s): ((?:[^'\\]|\\.)+)'"%'|'.join(K),s):t=m[2].replace("\\'","'");R[firma(m[1],t)]=[m[1],t]
+for m in re.finditer(r"'((?:%s) \w+: (?:[^'\\]|\\.)+)'"%'|'.join(K),open('src/famiglia.js').read()):
+    for r in m[1].replace("\\'","'").split('\\n'):
+        q=re.match(r'(\w+)(?: \w+)?: (.+)',r)
+        if q:R[firma(q[1],q[2].strip())]=[q[1],q[2].strip()]
 for w,v in json.load(open('src/frasi.json')).items():
     for L in v.values():
         for t in L:R[firma(w,t)]=[w,t]
