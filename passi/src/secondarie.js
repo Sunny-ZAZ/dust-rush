@@ -87,4 +87,28 @@ bea furba: Bothering you is our job.`)}},
 io dubbio: I'm wearing green.
 juno gioia: Close enough!`);await R.piccolo();await R.presa('juno',{giochi:['aereo','palmo'],em:'gioia',prima:'juno: Come here, pawn!',preso:'juno: Pawn to square one!',lui:'io: Pawns get a salary, I hope.',aereo:'juno: Three steps forward! Whoosh!',palmo:'juno: And now the pawn rests. Good pawn.',via:[[-.4,.2]],porta:'juno: Move along the board!',dopo:'juno: Check mate! Wait, wrong game.'});await R.d(`theo choc: Hold on. Nobody move your feet! He's right there, next to my shoe.
 theo dolce: Come on up, little man. I always look where I walk.`);await R.presa('theo',{giochi:['palmo'],em:'dolce',prima:'theo: Easy. I have you.',preso:'theo: Seat belt on?',lui:'io: Best driver in town.',palmo:'theo: Five-star taxi. No scratches.',dopo:'theo: Everybody watch the floor, please!'});await R.grande()}}
+,{id:'s35',tipo:'incontri',cap:1,t:'La notte in pista',luogo:'discoteca',async f(R){const G=R.G;await R.scena('discoteca',null,0,0,{ora:23});await G.vesti('io','aeron_camicia');const box=[0,-G.luogo.I.D/2+1.12];await R.metti('rox',box[0],box[1],0,{veste:'disco',y:.30,gesto:'dance_arm_pump',em:'gioia'});
+const ch=[['juno',-1.5,.9],['bea',1.4,.4],['mirel',-.5,-1.7],['lena',1.9,-1.9],['tilde',-2.3,-1.0]].slice(0,(await import('./base.js')).PHONE?4:5),D=[];for(const [k,x,z] of ch)D.push(await R.metti(k,x,z,Math.random()*6,{veste:'disco',gesto:'dance_simple',em:'gioia'}));await R.metti('theo',G.io.pos.x+.9,G.io.pos.z-.8,-2.4,{veste:'disco'});
+await R.d(`theo gioia: Porto Vento on a Saturday night! Adults only, terrible drinks, perfect floor!
+io sorriso: Theo, are those your dancing shoes?
+theo furba: They're my driving shoes. I'm a very careful dancer.`);
+if(await R.scegli([['Balla con tutti','b'],['Vai da Rox alla consolle','r']])=='b'){const k=await R.ritmo('In pista con Juno e Bea',{n:28,bpm:124});await R.d(k>.6?`juno gioia: Look at him go! Who taught you that?
+io risata: My kitchen. At night. With a broom.`:`bea furba: Was that a dance or a sneeze?
+io risata: A bit of both.`)}
+await R.arriva(0,box[1]+1.55,'Vai alla consolle da Rox',{r:1.1});await R.d(`rox paura: Emergency! The gold pins of my mixer fell on the dance floor. All five of them.
+rox seria: No pins, no drop. No drop, and they'll ask me for a waltz.
+io dubbio: It's dark, and there are fifty people jumping on them.
+rox furba: Good thing I know somebody who fits between the shoes.`);
+const c=await R.scegli([['Vado subito','s'],['E se mi pestano?','p']]);await R.d(c=='p'?`rox risata: When. Not if. Nobody looks down when the bass is this loud.
+rox dolce: Shout stop and I cut the music. Promise.
+io sospiro: This is the worst plan. Let's go.`.replace('sospiro','risata'):`io furba: Keep the music going. I'm about to become part of the floor.
+rox gioia: That's the spirit! And also, sorry in advance!`);
+await R.piccolo();const [ax,az]=R.libero(0,box[1]+2.0,.05);G.io.pos.set(ax,0,az);const P=R.pista(D,{min:4,primo:R.bot?.05:4});G.avviso('Qui nessuno guarda in basso…',2.4);
+await R.raccogli('spinotto',[[-1.3,.2],[.9,1.1],[1.7,-.9],[-.7,-1.2],[.3,2.2]],'Trova gli spinotti d\'oro fra le scarpe');await G.finche(()=>G.modo=='libero');
+await R.d(`io paura: Got them all! Now back to Rox, before the next chorus.`,{cam:1});await R.arrivaS(0,box[1]+1.75,.09);await P.fine();const n=P.st.n;
+const rx=R.p('rox');rx.pos.y=0;rx.pos.set(.1,0,box[1]+2.35);rx.yaw=0;rx.gesto=null;rx.gestoF=0;await R.presa('rox',{giochi:['balla'],em:'furba',prima:'rox: There you are! You have glitter on your forehead. And a footprint.',lui:n>3?'io: I met every shoe in this club.':'io: I met some very nice shoes.',balla:'rox: One for the crowd! Wave at them, tiny!',dopo:'rox: Mic drop. Very, very gently.'});
+await R.grande();await R.d(`rox gioia: Pins are in. Are you ready? Press it. You earned it.`);const k=await R.ritmo('Fai partire il drop con Rox',{n:32,bpm:124});await R.d(k>.55?`voce gioia: OOOOH!
+rox gioia: Did you hear that? The whole harbor heard that!`:`rox risata: It was late, it was crooked, and they loved it!`);
+if(await R.scegli([['Di\' a tutte la verità','v'],['Dai la colpa al pavimento','p']])=='v'){for(const q of['juno','bea',ch.length>4?'tilde':'lena'])await R.metti(q,null,0,0,{veste:'disco'}),R.p(q).pos.x+=q=='bea'?.7:q=='juno'?-.7:0;await R.d(`io furba: So, funny story. That soft tile you all loved tonight? That was me.`);for(const q of['juno','bea',ch.length>4?'tilde':'lena']){const t=R.frase(q,'n');if(t)await R.dillo(R.p(q),t)}await R.d(`io risata: Next time I'm charging for lessons.`)}else await R.d(`io furba: Great floor, isn't it? Very responsive.
+theo sorpresa: I saw everything. I will take it to my grave.`,{cam:1});await G.vesti('io','aeron')}}
 ];

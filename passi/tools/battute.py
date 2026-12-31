@@ -11,6 +11,9 @@ for f in ['src/cap12.js','src/cap34.js','src/secondarie.js','src/feste.js','src/
     s=open(f).read()
     for m in re.finditer(r"(?:^|`)\s*(%s)(?: \w+)?: ([^`\n]+)"%'|'.join(K),s,re.M):R[firma(m[1],m[2].strip())]=[m[1],m[2].strip()]
     for m in re.finditer(r"'(%s): ((?:[^'\\]|\\.)+)'"%'|'.join(K),s):t=m[2].replace("\\'","'");R[firma(m[1],t)]=[m[1],t]
+for w,v in json.load(open('src/frasi.json')).items():
+    for L in v.values():
+        for t in L:R[firma(w,t)]=[w,t]
 s=open('src/telefono.js').read();i=s.index('const SAL=');b=s[i:s.index(';G.FRASI')]
 for t in re.findall(r"'((?:[^'\\]|\\.)+)'",b):
     t=t.replace("\\'","'")

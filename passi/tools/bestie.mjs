@@ -1,0 +1,4 @@
+// npm run bestie   tira la pelle di gatti e cani e la salva in pub/a/bestie.bin
+import {build} from 'esbuild';import {writeFileSync,rmSync} from 'fs';
+await build({stdin:{contents:"export {scrivi} from './src/pelliccia.js'",resolveDir:'.'},bundle:true,format:'esm',platform:'node',outfile:'.bestie.mjs',banner:{js:"globalThis.navigator??={userAgent:''};globalThis.document??={createElement:()=>({getContext:()=>null}),querySelector:()=>null,addEventListener(){}};globalThis.window??=globalThis;globalThis.addEventListener??=()=>{};globalThis.matchMedia??=()=>({matches:false});globalThis.location??={search:'',href:''};globalThis.innerWidth??=1000;globalThis.innerHeight??=600;"}});
+const {scrivi}=await import('../.bestie.mjs');writeFileSync('pub/a/bestie.bin',Buffer.concat(scrivi().map(u=>Buffer.from(u))));rmSync('.bestie.mjs');console.log('fatto')
