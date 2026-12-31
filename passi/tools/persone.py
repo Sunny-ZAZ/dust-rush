@@ -362,10 +362,11 @@ class Persona:
                     r.append({k:v for k,v in {q+'_ToeBase':t*(1-h),q+'_Foot':(1-t)*(1-h),q+'_LowerLeg':h}.items() if v>.004})
                 return r
             # fianco e bordo della suola
-            K=[(-sp,-.0015),(-sp+.0015,.0012),(-sp*.55,.0022),(-sp*.2,.0020),(.0035,.0012),(.0045,-.002)];V=[];F=[]
+            bo_=T.get('bordo',0);K=[(-sp+.0002,-.0034-bo_),(-sp,-.0015),(-sp+.0015,.0012),(-sp*.55,.0022),(-sp*.2,.0020),(.0035,.0012),(.0045,-.002),(.0040,-.0075-bo_)];V=[];F=[];arcoB=lambda f:T.get('arco',.004)*math.exp(-((f-.40)/.13)**2)
+            # il primo e l'ultimo giro rientrano sotto il battistrada e sotto la tomaia: il bordo e' chiuso, non si vede attraverso
             for i in range(n):
                 a=2*math.pi*i/n
-                for h,e in K:x,z,f=contorno(a,e+T.get('bordo',0)-(den(i) if h<-sp*.5 else 0));x,z=stringi(x,z,f) if h<-sp*.6 else (x,z);V.append([x,g+h+(arcoS(f) if h<-sp*.8 else arcoS(f)*.45 if h<-sp*.4 else 0)+alza(f)*(1 if h>-sp*.6 or not tac else ss(.30,.52,f)*0+ (0 if f<.27 else 1)),z])
+                for j_,(h,e) in enumerate(K):x,z,f=contorno(a,e+bo_-(den(i) if h<-sp*.5 and j_ else 0));x,z=stringi(x,z,f) if h<-sp*.6 else (x,z);V.append([x,g+h+(max(0,arcoB(f)-(arcoS(f)))+.0002 if j_==0 else 0)+(arcoS(f) if h<-sp*.8 else arcoS(f)*.45 if h<-sp*.4 else 0)+alza(f)*(1 if h>-sp*.6 or not tac else ss(.30,.52,f)*0+ (0 if f<.27 else 1)),z])
             k=len(K)
             for i in range(n):
                 for j in range(k-1):a_,b_=i*k+j,((i+1)%n)*k+j;F+=[[a_,b_,a_+1],[b_,b_+1,a_+1]]
@@ -385,7 +386,7 @@ class Persona:
             if T.get('aperta'):
                 # il piede si vede: soletta e fasce tese sulla pelle
                 V=[];n2=48
-                for i in range(n2):x,z,f=contorno(2*math.pi*i/n2,-.0015);V.append([x,g+.0046+alza(f),z])
+                for i in range(n2):x,z,f=contorno(2*math.pi*i/n2,max(-.0015,bo_-.0030));V.append([x,g+.0046+alza(f),z])
                 V.append([np.mean([p[0] for p in V]),g+.0036,(A+Bz)/2]);s.add('pelle_cucita',c.get('soletta','#c9a27a'),V,[[i,(i+1)%n2,n2] for i in range(n2)],pw(np.array(V)))
                 for (f0,f1,inc) in T['fasce']:
                     z=lambda p:(p[2]-A)/(Bz-A)+inc*(p[0]-cx0)*fuori
