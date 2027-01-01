@@ -16,6 +16,7 @@ const mix=(o,A,B,u)=>{let s=0;for(let i=0;i<4;i++)s+=A[i]*B[i];const g=s<0?-1:1;
 export const posa=(n,t,modo=2)=>{const q=CALC[n];if(q)return q[2](t,t/q[0]);const o=grezza(n,t,modo);return FERMI.has(n)?sopra(o,t):o};
 export const grezza=(n,t,modo=2)=>{const h=H[n],N=h.n;let f=t/h.dt;if(modo==2)f=(f%N+N)%N;else if(modo==1){const m=2*(N-1);f=(f%m+m)%m;if(f>N-1)f=m-f}else f=cl(f,0,N-1.001);const i=f|0,j=modo==2?(i+1)%N:Math.min(N-1,i+1),u=f-i,a=(h.o+i)*W,b=(h.o+j)*W,o={};for(let k=0;k<20;k++)o[K[k]]=mix([0,0,0,0],D.subarray(a+k*4,a+k*4+4),D.subarray(b+k*4,b+k*4+4),u);return o};
 export const fondi=(p,q,u)=>{if(u<=0)return p;if(u>=1)return q;const o={};for(const k of K)o[k]=mix([0,0,0,0],p[k],q[k],u);if(p.x||q.x)o.x=[0,1,2,3].map(i=>lerp(p.x?.[i]||0,q.x?.[i]||0,u));return o};
+export const giraX=(q,x)=>{const s=Math.sin(x/2),c=Math.cos(x/2),[a,b,d,w]=q.length==4?q:[0,0,0,1];return[a*c+w*s,b*c+d*s,d*c-b*s,w*c-a*s]};
 export const giraZ=(q,x)=>{const s=Math.sin(x/2),c=Math.cos(x/2),[a,b,d,w]=q.length==4?q:[0,0,0,1];return[a*c+b*s,b*c-a*s,d*c+w*s,w*c-d*s]};
 /** la corsa: movimenti di atleti veri, messi in fase fra loro e sommati. u 0..1 (piede destro avanti a .06); w 0 corsetta, 1 scatto */
 const gira=(q,x)=>{const s=Math.sin(x/2),c=Math.cos(x/2),[a,b,d,w]=q;return[w*s+a*c,b*c+d*s,d*c-b*s,w*c-a*s]};
