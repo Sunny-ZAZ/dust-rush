@@ -1,5 +1,5 @@
 // Trenta missioni secondarie, segnate sulla mappa con cinque icone diverse
-import {T,V,PI} from './base.js';import {suono} from './suoni.js';import {costa,LAGO} from './terreno.js';import {LU} from './luoghi.js';
+import {T,V,PI} from './base.js';import {suono} from './suoni.js';import {costa,LAGO} from './terreno.js';import {LU} from './luoghi.js';import {allena} from './palestre.js';
 export const TIPI={persone:['☺','#f2c14a','Persone'],piccolo:['◦','#7fd0c4','Da piccolo'],guida:['⛟','#e07a4a','Alla guida'],incontri:['♥','#e58aa6','Incontri'],raccolta:['★','#a48ae0','Collezione'],feste:['✦','#ffb03a','Feste dell\'anno']};
 const qui=async(R,k,dx=1.1)=>{const p=R.G.io.pos;return R.metti(k,p.x+dx,p.z+.8,-2.4)};
 const giri=(R,L,t,o)=>R.guida(L,t,{r:10,...o});
@@ -110,5 +110,7 @@ const rx=R.p('rox');rx.pos.y=0;rx.pos.set(.1,0,box[1]+2.35);rx.yaw=0;rx.gesto=nu
 await R.grande();await R.d(`rox gioia: Pins are in. Are you ready? Press it. You earned it.`);const k=await R.ritmo('Fai partire il drop con Rox',{n:32,bpm:124});await R.d(k>.55?`voce gioia: OOOOH!
 rox gioia: Did you hear that? The whole harbor heard that!`:`rox risata: It was late, it was crooked, and they loved it!`);
 if(await R.scegli([['Di\' a tutte la verità','v'],['Dai la colpa al pavimento','p']])=='v'){for(const q of['juno','bea',ch.length>4?'tilde':'lena'])await R.metti(q,null,0,0,{veste:'disco'}),R.p(q).pos.x+=q=='bea'?.7:q=='juno'?-.7:0;await R.d(`io furba: So, funny story. That soft tile you all loved tonight? That was me.`);for(const q of['juno','bea',ch.length>4?'tilde':'lena']){const t=R.frase(q,'n');if(t)await R.dillo(R.p(q),t)}await R.d(`io risata: Next time I'm charging for lessons.`)}else await R.d(`io furba: Great floor, isn't it? Very responsive.
-theo sorpresa: I saw everything. I will take it to my grave.`,{cam:1});await G.vesti('io','aeron')}}
+theo sorpresa: I saw everything. I will take it to my grave.`,{cam:1});await G.vesti('io','aeron')}},
+{id:'s36',tipo:'incontri',cap:1,t:'La palla della squadra',luogo:'volley',async f(R){await R.scena('volley',null,0,0,{ora:18});await allena(R,'volley')}},
+{id:'s37',tipo:'incontri',cap:1,t:'Il novellino del basket',luogo:'basket',async f(R){await R.scena('basket',null,0,0,{ora:18});await allena(R,'basket')}}
 ];
