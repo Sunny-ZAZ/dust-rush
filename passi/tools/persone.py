@@ -221,7 +221,12 @@ class Persona:
     def solleva(s,h):
         """piede da tacco: la caviglia resta, la pianta scende verso la punta"""
         if not h:return
+        # il piede inclinato copre meno terreno: l'avampiede si accorcia, se no col tacco risulta troppo lungo
+        kz=s.o['_corto']=max(.77,1-2.7*h)
         for q in 'LR':
+            az=s.N[q+'_Foot'][2];k=np.array([d.get(q+'_Foot',0)+d.get(q+'_ToeBase',0) for d in s.pw]);z=s.V[:,2];s.V[:,2]=np.where(z<az,z+(az-z)*(1-kz)*np.clip(k*1.15,0,1),z)
+            for b in list(s.N):
+                if b.startswith(q+'_Toe'):n_=np.array(s.N[b],float);n_[2]=az-(az-n_[2])*kz;s.N[b]=n_
             k=np.array([d.get(q+'_Foot',0)+d.get(q+'_ToeBase',0) for d in s.pw]);an=s.N[q+'_Foot'];g=(k>.45)&(s.V[:,1]<an[1]+.01);z1,z0=s.V[g][:,2].max(),s.V[g][:,2].min();f=(z1-s.V[:,2])/(z1-z0)
             s.V[:,1]-=h*ss(.18,.62,f)*np.clip(k*1.15,0,1)
             for b in list(s.N):
@@ -472,8 +477,16 @@ class Persona:
                     return np.maximum(l_-h_,(f_-fp)*.235)
                 V1,F1,_,_=taglia(V,F,campo(V),0);V1=filo_(V1,F1,14);V1=liscia(V1,F1,2,.4);V1=filo_(V1,F1,10)
                 V1,filo9=scollatura(V1,F1,campo,piede,mm)
+                # il lembo di sotto resta nascosto dentro la suola: non buca l'arco ne' il tacco
+                V1[:,1]=np.maximum(V1[:,1],[g+alza(float(np.clip((A-z_)/(A-Bz),0,1)))-.0022 for z_ in V1[:,2]])
+                def dentro_(V_):
+                    for p_ in V_:
+                        f_=float(np.clip((A-p_[2])/(A-Bz),.02,.98));h_=p_[1]-(g+alza(f_))
+                        if h_<.014 and .12<f_<.80:
+                            e_=-.0012+max(0,h_-.0035)*.9;xa_,xb_=sorted((orl_(f_,-1,e_),orl_(f_,1,e_)));p_[0]=min(max(p_[0],xa_),xb_);p_[1]=max(p_[1],g+alza(f_)-.0022)
+                dentro_(V1)
                 s.calzature[-1]=(q,albero(V1,F1),np.where(campo(V1[F1].mean(1))>.004,72*7,0)[:,None],V1,pw,alto,False)
-            V2,F2,w2=orlo(V1,F1,pw(V1,1),.004);s.add(c.get('mat','cuoio'),c['tomaia'],V2,F2,w2)
+            V2,F2,w2=orlo(V1,F1,pw(V1,1),.004);T.get('taglio') and dentro_(V2);s.add(c.get('mat','cuoio'),c['tomaia'],V2,F2,w2)
             if T.get('taglio'):s.tubo(c.get('mat','cuoio'),c['tomaia'],filo9,.0012,k=7,chiuso=True,w=[x_ for x_ in pw(filo9,1) for _ in range(7)])
             at=lambda j,i:S[int(round(np.clip(j,0,nv)))*n+int(round(i))%n]
             nS=normali(S,F);no=lambda j,i:nS[int(round(np.clip(j,0,nv)))*n+int(round(i))%n]
@@ -639,7 +652,7 @@ class Persona:
         while mm:
             for t in list(mm):
                 if t[1] in nomi:L.append(t);nomi.add(t[0]);mm.remove(t)
-        ix={b:i for i,(b,_,_) in enumerate(L)};giu_=min(m['V'][:,1].min() for m in s.M);H=dict(id=id,ossa=[[b,-1 if p==-1 else ix[p],[round(float(x),5) for x in q]] for b,p,q in L],mesh=[],alza=float(-giu_),alto=float(max(m['V'][:,1].max() for m in s.M)),slot=o.get('slot'),eta=o.get('eta','adulto'),uomo=bool(o.get('uomo')));B=bytearray()
+        ix={b:i for i,(b,_,_) in enumerate(L)};giu_=min(m['V'][:,1].min() for m in s.M);H=dict(id=id,ossa=[[b,-1 if p==-1 else ix[p],[round(float(x),5) for x in q]] for b,p,q in L],mesh=[],alza=float(-giu_),alto=float(max(m['V'][:,1].max() for m in s.M)),slot=o.get('slot'),eta=o.get('eta','adulto'),uomo=bool(o.get('uomo')),**({'corto':round(o['_corto'],3)} if '_corto' in o else {}));B=bytearray()
         def put(a):
             while len(B)%4:B.append(0)
             r=len(B);B.extend(a.tobytes());return r
@@ -732,6 +745,30 @@ class Persona:
                         b=~via[M['F']].all(1);M['F']=M['F'][b];M['U']=M['U'][b]
                     M['V'],c=sposta(V,T,.0022,-1,.012,ok&(I<9));n+=c
         print('  strati separati:',n)
+    def unghie(s):
+        """unghie con lo smalto: cinque gusci lucidi adagiati sulle dita, misurati sul modello"""
+        if s.o.get('uomo') or s.o.get('eta')=='bimbo' or s.o.get('volto')=='maleface':return
+        T=albero(s.V,s.F);kz=s.o.get('_corto',1);col='#b3122a' if s.o.get('volto')=='fc_shibu' else '#f6f3ee'
+        DITA=[(516,532,76,23,124),(421,414,52,15,112),(328,320,46,35,118),(238,227,38,81,152),(158,147,31,138,200)]  # centro in punta, centro alla radice, larghezza, punta, radice
+        for q in 'LR':
+            an=s.N[q+'_Foot'];k=np.array([d.get(q+'_Foot',0)+d.get(q+'_ToeBase',0) for d in s.pw]);P=s.V[(k>.45)&(s.V[:,1]<an[1]+.01)];xa,xb=P[:,0].min()-.002,P[:,0].max()+.002;m=(xb-xa)/700;z0=P[:,2].min();dentro=-np.sign(an[0])
+            for c0,c1,w_,y0,y1 in DITA:
+                nu,nv=10,10;X=np.zeros((nv+1,nu+1));Z=X.copy();Y=X.copy();U_=X.copy();V_=X.copy()
+                for j in range(nv+1):
+                    v=j/nv;r=(1-max(0,(.34-v)/.34)**2.4*.62)*(1-max(0,(v-.60)/.40)**2.6*.66)
+                    for i in range(nu+1):
+                        u=2*i/nu-1;px=lerp(c0,c1,v)+u*r*w_/2;X[j,i]=(xa+px*m) if dentro>0 else (xb-px*m);Z[j,i]=z0+((y0+(y1-y0)*(v-.06*u*u*(1 if v>.5 else -1)))*m-.002)*kz;U_[j,i]=u;V_[j,i]=v
+                        h=T.ray_cast((X[j,i],an[1]+.03,Z[j,i]),(0,-1,0));Y[j,i]=h[0][1] if h[0] is not None else np.nan
+                ok=~np.isnan(Y)&(Y>np.nanmax(Y)-.012)
+                if ok.sum()<40:print('unghia?',q,c0,ok.sum());continue
+                B=np.stack([np.ones_like(U_),U_,V_,U_*U_,V_*V_,U_*V_],-1);g=np.linalg.lstsq(B[ok],Y[ok],rcond=None)[0];L=B@g;su=np.percentile((Y-L)[ok],88);bo=(np.abs(U_)>.99)|(V_<.01)|(V_>.99)
+                Y2=np.where(bo,np.fmin(np.where(ok,Y,L),L+su)-.0007,L+max(su,0)+.00035+.00045*(1-U_**2)*(1-(2*V_-1)**4))
+                V=np.stack([X,Y2,Z],-1).reshape(-1,3);F=[]
+                for j in range(nv):
+                    for i in range(nu):a=j*(nu+1)+i;b=a+nu+1;F+=[[a,b,a+1],[b,b+1,a+1]]
+                F=np.array(F)
+                if normali(V,F)[:,1].mean()<0:F=F[:,::-1]
+                s.add('smalto',col,V,F,[{q+'_ToeBase':1.}]*len(V))
     def pelle(s,vista):
         """solo la pelle che si vede: sotto i vestiti non c'e' corpo"""
         b=s.pU;F=s.F;c=s.V[F].mean(1);W=[s.dom(s.pw[t[0]]) for t in F];ok=np.array([bool(vista(p,q)) for p,q in zip(c,W)])
@@ -824,11 +861,11 @@ senzalacci=dict(suola=.019,disegno='stelle',alto=.062,scollo=.5,bordo=.0030,punt
 calcio=dict(suola=.021,disegno='borchie',alto=.064,sella=.009,lacci=1,bordo=.0016,punta=.019,dietro=.007,punta_h=.032,gonfio=.005,linguetta=.018,collo=.0042,cuci_suola=1,solco=.0125,tondo=2.15,pezze=[(linguetta,'lingua','tela',dict(e=.0008)),(laccia(.022),'fascia','pelle_liscia',dict(e=.0013,cuci='filo')),(linguella,'segno','pelle_liscia',dict(e=.0014,cuci='filo')),(tallone(.20,.6),'tallone','lucida',dict(e=.0016,cuci='filo'))]),
 plateau=dict(suola=.062,disegno='carro',alto=.330,lacci=1,bordo=.0040,punta=.019,dietro=.008,tondo=2.4,punta_h=.056,gonfio=.0115,solco=.0090,denti=.0030,largoG=.0150,collo=.0046,cuci_suola=1,tacchetto=.020,stringa=1,grinzeG=.0008,pezze=[(linguetta,'lingua','lucida',dict(e=.0008)),(laccia(.024),'fascia','lucida',dict(e=.0016,cuci='filo')),(tallone(.24,.35),'tallone','lucida',dict(e=.0018,cuci='filo'))]),
 loafer=dict(suola=.038,disegno='carro',alto=.064,scollo=.7,bordo=.0046,punta=.016,punta_h=.044,gonfio=.006,tacchetto=.013,solco=.0078,denti=.0026,cuci_suola=1,tondo=2.3,pezze=[(puntaU,'punta','lucida',dict(e=.0011,cuci='filo'))]),
-blocco=dict(suola=.016,tacco=.060,stretto=.82,disegno='liscia',aperta=1,alto=0,bordo=.0022,punta=.013,solco=.0012,tondo=2.1,fasce=[(.43,.51,.04),(.575,.70,-.05)]),
+blocco=dict(suola=.016,tacco=.060,stretto=.82,disegno='liscia',aperta=1,alto=0,bordo=.0022,punta=.007,solco=.0012,tondo=2.1,fasce=[(.43,.51,.04),(.575,.70,-.05)]),
 # sandali col tacco, tutti cinturini: due davanti, due incroci sul collo del piede, tre giri alla caviglia
-cinghie=dict(suola=.011,tacco=.070,stretto=.46,disegno='liscia',aperta=1,alto=0,bordo=.0016,punta=.013,solco=.0010,tondo=2.05,fasce=[],nastri=[(.690,.690,.0080,.0006),(.630,.630,.0080,.0006),(.600,.470,.0070,.0006),(.470,.600,.0070,.0026),(.520,.380,.0070,.0006),(.380,.520,.0070,.0026)],giri=[(.004,.0080,.22),(.026,.0080,0),(.046,.0080,0)]),
-zoccolo=dict(suola=.024,tacco=.030,stretto=.90,disegno='cuori',aperta=1,alto=0,bordo=.0040,punta=.014,solco=.0024,fasce=[(.50,.80,.06)]),
-mule=dict(suola=.011,tacco=.045,stretto=.66,disegno='liscia',aperta=1,alto=0,bordo=.0016,punta=.013,solco=.0010,tondo=2.1,fasce=[(.56,.76,.05)]))
+cinghie=dict(suola=.011,tacco=.070,stretto=.46,disegno='liscia',aperta=1,alto=0,bordo=.0016,punta=.007,solco=.0010,tondo=2.05,fasce=[],nastri=[(.690,.690,.0080,.0012),(.630,.630,.0080,.0010),(.600,.470,.0070,.0006),(.470,.600,.0070,.0026),(.520,.380,.0070,.0006),(.380,.520,.0070,.0026)],giri=[(.004,.0080,.22),(.026,.0080,0),(.046,.0080,0)]),
+zoccolo=dict(suola=.024,tacco=.030,stretto=.90,disegno='cuori',aperta=1,alto=0,bordo=.0040,punta=.009,solco=.0024,fasce=[(.50,.80,.06)]),
+mule=dict(suola=.011,tacco=.045,stretto=.66,disegno='liscia',aperta=1,alto=0,bordo=.0016,punta=.007,solco=.0010,tondo=2.1,fasce=[(.56,.76,.05)]))
 def ALTA(a,b='#f6f3ec'):return dict(tomaia=a,suola='#f6f3ec',sotto='#b5713f',mat='tela',punta=b,fascia=a,segno=b,lingua=a,collo=a,mat_collo='tela',lacci=b,filo=b)
 def TEX(a,b=None):b=b or a;return dict(tomaia=a,suola='#3a271d',sotto='#8a6248',mat='cuoio',punta=b,tallone=b,segno=b,collo=b,filo='#ecd6a4')
 def DERB(a='#1b181b',f='#d8b04a'):return dict(tomaia=a,suola='#17151a',sotto='#3a3532',mat='lucida',punta=a,fascia=a,tallone=a,lingua=a,collo=a,lacci=a,filo=f)
@@ -991,8 +1028,11 @@ def scollatura(V,F,campo,piede,mm):
     fe=set(su);usa=np.unique(F)      # niente puntine: nessun punto della tomaia supera il filo della scollatura
     for i in usa:
         if i in fe:continue
-        dd=np.linalg.norm((C-V[i])*[1,.5,1],axis=1);j=int(np.argmin(dd))
-        if dd[j]<.012 and V[i,1]>C[j,1]-.0006:V[i]=[lerp(V[i,0],C[j,0],.6),C[j,1]-.0008,V[i,2]]
+        dd=np.linalg.norm(C-V[i],axis=1);j=int(np.argmin(dd));m=len(C)
+        if dd[j]>.014:continue
+        # fuori dal filo lo decide la perpendicolare alla curva, non l'altezza: sull'arco ripido del tacco la curva sale
+        t_=C[(j+2)%m]-C[j-2];t_/=np.linalg.norm(t_)+1e-9;n_=np.array([0,1.,0])-t_*t_[1];n_/=np.linalg.norm(n_)+1e-9;e_=float((V[i]-C[j])@n_)
+        if e_>-.0012:V[i]=V[i]-n_*(e_+.0014)
     return V,C
 def filo_(V,F,giri):
     """liscia solo i bordi aperti, lungo il loro filo: niente seghetto"""
@@ -1195,9 +1235,11 @@ def finisci(s,g,id,scarpa,c=None):
         # in casa con le calze, in spiaggia a piedi nudi: niente suola, il piede poggia a terra
         s.calzature=[];s.tipo=scarpa;s.o['_alza']=.0012;nudo=scarpa=='scalzo'
         s.pelle(lambda p,b:(('Hand' in b or b[-1] in '123' or 'Arm' in b) and abs(p[0])>g['xs']-.035) or ((b in('C_Neck','C_Head','C_UpperChest') or 'Shoulder' in b) and p[1]>g['ny']-.045 and abs(p[0])<.11) or (('Leg' in b or 'Foot' in b or 'Toe' in b) and p[1]<s.fine_pant+.03 and (nudo or p[1]>s.calza-.02)))
+        if nudo:s.unghie()
         s.strati();s.scrivi(id);return
     c.setdefault('filo','#c9a27a');T=SCARPE[scarpa];ap=T.get('aperta');s.scarpa(scarpa,c);ap=ap or T.get('taglio');ah=N['L_Foot'][1];y0=s.V[:,1].min();s.o['_alza']=T['suola']+.0012
     s.pelle(lambda p,b:(('Hand' in b or b[-1] in '123' or 'Arm' in b) and abs(p[0])>g['xs']-.035) or ((b in('C_Neck','C_Head','C_UpperChest') or 'Shoulder' in b) and p[1]>g['ny']-.045 and abs(p[0])<.11) or (('Leg' in b or 'Foot' in b or 'Toe' in b) and p[1]<s.fine_pant+.03 and p[1]>getattr(s,'calza',-9)-.02 and (ap or p[1]>y0+min(.045,T['alto']*.6))))
+    if T.get('aperta') and not hasattr(s,'calza'):s.unghie()
     s.strati();s.scrivi(id)
 CORTI=('h_corto',dict(molle=1))
 STIVALE=dict(tomaia='#5a3126',suola='#2e211c',sotto='#8a5a3c',punta='#4a271e',lacci='#d9a441',mat='cuoio')
