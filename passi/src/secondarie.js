@@ -112,5 +112,6 @@ rox gioia: Did you hear that? The whole harbor heard that!`:`rox risata: It was 
 if(await R.scegli([['Di\' a tutte la verità','v'],['Dai la colpa al pavimento','p']])=='v'){for(const q of['juno','bea',ch.length>4?'tilde':'lena'])await R.metti(q,null,0,0,{veste:'disco'}),R.p(q).pos.x+=q=='bea'?.7:q=='juno'?-.7:0;await R.d(`io furba: So, funny story. That soft tile you all loved tonight? That was me.`);for(const q of['juno','bea',ch.length>4?'tilde':'lena']){const t=R.frase(q,'n');if(t)await R.dillo(R.p(q),t)}await R.d(`io risata: Next time I'm charging for lessons.`)}else await R.d(`io furba: Great floor, isn't it? Very responsive.
 theo sorpresa: I saw everything. I will take it to my grave.`,{cam:1});await G.vesti('io','aeron')}},
 {id:'s36',tipo:'incontri',cap:1,t:'La palla della squadra',luogo:'volley',async f(R){await R.scena('volley',null,0,0,{ora:18});await allena(R,'volley')}},
-{id:'s37',tipo:'incontri',cap:1,t:'Il novellino del basket',luogo:'basket',async f(R){await R.scena('basket',null,0,0,{ora:18});await allena(R,'basket')}}
+{id:'s37',tipo:'incontri',cap:1,t:'Il novellino del basket',luogo:'basket',async f(R){await R.scena('basket',null,0,0,{ora:18});await allena(R,'basket')}},
+{id:'s38',tipo:'incontri',cap:1,t:'Le ragazze del calcio',luogo:'calcio',async f(R){await R.scena('calcio',null,0,0,{ora:18});await allena(R,'calcio')}}
 ];
