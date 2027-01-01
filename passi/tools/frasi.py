@@ -1,3 +1,4 @@
+# ATTENZIONE: solo la prima base storica. Le frasi vere sono in src/frasi.json: non rilanciare, si perderebbero le aggiunte
 # battute personali: chi | h saluto, p prima, m mentre, d dopo, s presa su, g in mano, r rimesso giu', q dopo essersi seduta
 import json
 T='''

@@ -195,7 +195,7 @@ def pieghe(V,n,forza,scala,seme=0,dir=(1,.35,1)):
 # chi mostra il piede: sandali, calze, scalzi
 CORRE='';PIANI=set('aera_casa madre_ciabatte aeron_ciabatte aera_pigiama madre_pigiama aeron_pigiama aera_spiaggia madre_spiaggia aeron_spiaggia aera_estate madre_estate g_f2 g_f6 g_m5 g_sc g_uc g_gl g_mk'.split())
 # anche dentro le scarpe da ginnastica il piede sta piatto: basse e slanciate, non a zoccolo
-PIANI|=set('aera_notte g_pa g_pb g_pc g_pd aera_corazza madre_corazza g_gq aera_calcio aera_plateau aera_loafer madre_plateau madre_loafer g_gr g_gs g_gt aera_cinghie madre_cinghie g_gw aera_blocco madre_blocco g_gu aera_zoccoli madre_zoccoli aera_sabot madre_sabot aera_baggy madre_baggy aeron_baggy aera_largo2 aeron_largo2 aera_skate aeron_skate g_ha g_hb g_hm g_hn'.split())
+PIANI|=set('aera_notte g_pa g_pb g_pc g_pd aera_corazza madre_corazza g_gq aera_calcio aera_plateau aera_loafer madre_plateau madre_loafer g_gr g_gs g_gt aera_cinghie madre_cinghie g_gw aera_blocco madre_blocco g_gu aera_zoccoli madre_zoccoli aera_sabot madre_sabot aera_baggy madre_baggy aeron_baggy aera_largo2 aeron_largo2 aera_skate aeron_skate g_ha g_hb g_hm g_hn aera_campana madre_campana aeron_campana aera_balletto madre_balletto aera_capri madre_capri aera_retro madre_retro aeron_retro aera_ginnica madre_ginnica g_gj g_gk g_gm g_mn'.split())
 PIANI|=set('aera_alta aera_derby aera_trail aera_terrazza aera_slip madre_derby madre_trail madre_terrazza aeron_alta aeron_derby aeron_trail aeron_terrazza aeron_slip g_m6 g_sd aera_parigine aera_anfibi madre_anfibi aeron_anfibi g_gd g_gf g_mh aera_imbuto aera_midi aeron aeron_imbuto g_f1 g_f7 g_fa g_fb g_m9 g_ud madre_imbuto madre_midi aeron_college g_gh g_mi g_ue madre_leggings g_b1 g_b2 g_b3 g_b4 g_m6 aera_felpa aera_sport aeron_cargo aeron_sport g_f4 g_fc g_m1 g_m8 aera_sneaker aera_strati aeron_largo amica g_f9 g_m2 g_m7 aera_ciabatte aera_leggings aeron_corsa g_ga g_mj'.split())
 class Persona:
     def __init__(s,o):
@@ -866,6 +866,13 @@ blocco=dict(suola=.016,tacco=.060,stretto=.82,disegno='liscia',aperta=1,alto=0,b
 cinghie=dict(suola=.011,tacco=.070,stretto=.46,disegno='liscia',aperta=1,alto=0,bordo=.0016,punta=.007,solco=.0010,tondo=2.05,fasce=[],nastri=[(.690,.690,.0080,.0012),(.630,.630,.0080,.0010),(.600,.470,.0070,.0006),(.470,.600,.0070,.0026),(.520,.380,.0070,.0006),(.380,.520,.0070,.0026)],giri=[(.004,.0080,.22),(.026,.0080,0),(.046,.0080,0)]),
 zoccolo=dict(suola=.024,tacco=.030,stretto=.90,disegno='cuori',aperta=1,alto=0,bordo=.0040,punta=.009,solco=.0024,fasce=[(.50,.80,.06)]),
 mule=dict(suola=.011,tacco=.045,stretto=.66,disegno='liscia',aperta=1,alto=0,bordo=.0016,punta=.007,solco=.0010,tondo=2.1,fasce=[(.56,.76,.05)]))
+# 2029: la bassa e affusolata di oggi, la ballerina-sneaker coi due cinturini, il sabot da ginnastica
+SCARPE.update(
+retro=dict(suola=.0140,disegno='esagoni',alto=.056,sella=.007,lacci=1,bordo=.0016,punta=.022,dietro=.007,punta_h=.029,gonfio=.0045,linguetta=.018,collo=.0036,cuci_suola=1,solco=.0018,tondo=2.02,risale=.006,pezze=[(linguetta,'lingua','tela',dict(e=.0008)),(puntaU,'punta','camoscio',dict(e=.0011,cuci='filo')),(laccia(.021),'fascia','pelle_liscia',dict(e=.0012,cuci='filo')),(linguella,'segno','pelle_liscia',dict(e=.0013,cuci='filo')),(tallone(.17,.7),'tallone','camoscio',dict(e=.0013,cuci='filo'))]),
+balletto=dict(suola=.0130,disegno='soffi',alto=.078,taglio=(.050,.028,.70),bordo=.0018,punta=.014,punta_h=.036,gonfio=.0058,arco=.002,solco=.0016,tondo=2.25,cuci_suola=1,cinturino=[.49,.605]),
+ginnica=dict(suola=.0185,disegno='zig',aperta=1,alto=0,bordo=.0030,punta=.012,solco=.0026,fasce=[(.40,.82,.06)]))
+def RETRO(a,b,c_='#c08a52',l=None):return dict(tomaia=a,suola=c_,sotto=c_,mat='tela',punta=b,fascia=b,tallone=b,segno=l or '#f6f3ec',lingua=a,collo=a,mat_collo='tela',lacci=l or '#f6f3ec',filo='#efe6d6')
+def BALL(a,s_='#f3efe6',m='raso'):return dict(tomaia=a,suola=s_,sotto='#b9865a',mat=m,filo=a)
 def ALTA(a,b='#f6f3ec'):return dict(tomaia=a,suola='#f6f3ec',sotto='#b5713f',mat='tela',punta=b,fascia=a,segno=b,lingua=a,collo=a,mat_collo='tela',lacci=b,filo=b)
 def TEX(a,b=None):b=b or a;return dict(tomaia=a,suola='#3a271d',sotto='#8a6248',mat='cuoio',punta=b,tallone=b,segno=b,collo=b,filo='#ecd6a4')
 def DERB(a='#1b181b',f='#d8b04a'):return dict(tomaia=a,suola='#17151a',sotto='#3a3532',mat='lucida',punta=a,fascia=a,tallone=a,lingua=a,collo=a,lacci=a,filo=f)
@@ -1170,9 +1177,9 @@ def cravatta(s,g,col,oro=None):
     if normali(V,F)[:,2].mean()>0:F=F[:,::-1]
     V,F,w=suddividi(V,F,[{'C_UpperChest':1}]*len(V),2);V,F,w=orlo(V,F,w,.004);s.add('tela',col,V,F,s.pesa(V))
 VISO_LEI=dict(volto='female',occhi='#3fb8b0',chioma='#7d3a78')
-def baggy(s,col,mat='denim',largo=1.0,cade=1.0,tasche=0):
+def baggy(s,col,mat='denim',largo=1.0,cade=1.0,tasche=0,gamba=None):
     """pantaloni larghi di oggi: gamba dritta e ampia che cade sulla scarpa, dietro quasi fino a terra, davanti si appoggia sulle stringhe e fa le pieghe"""
-    N=s.N;G_=s.o['grosso'];pantaloni(s,col,mat,taglio=.016,fondo=.090*largo,lung=.050,barile=.10,tasche=tasche);a=next(x for x in s.sup[::-1] if x.get('tipo')=='pant');V=np.array(a['V']);F=np.array(a['F']);y0=s.V[:,1].min();hem=V[:,1].min()
+    N=s.N;G_=s.o['grosso'];pantaloni(s,col,mat,taglio=.016,fondo=gamba or .090*largo,lung=.050,barile=0 if gamba else .10,tasche=tasche);a=next(x for x in s.sup[::-1] if x.get('tipo')=='pant');V=np.array(a['V']);F=np.array(a['F']);y0=s.V[:,1].min();hem=V[:,1].min()
     M_=s.M[a['i']]
     for i,d in enumerate(M_['w']):    # vicino all'orlo segue solo lo stinco: con la caviglia piegata non spunta da sotto
         if M_['V'][i,1]<hem+.10:
@@ -1200,6 +1207,17 @@ def baggy(s,col,mat='denim',largo=1.0,cade=1.0,tasche=0):
         w=[]
         for p_ in W:k=.45*float(ss(an[1]+.03,y0+.02,p_[1]));w.append({q+'_LowerLeg':1-k,q+'_Foot':k} if k>.004 else {q+'_LowerLeg':1.})
         W,H,w=orlo(W,H,w,.0045);s.add(mat,col,W,H,w)
+def campana(s,col,mat='denim',gamba=.062,largo=.76):
+    """stretti sulla coscia, si aprono dal ginocchio in giu' e cadono sulla scarpa"""
+    baggy(s,col,mat,largo=largo,gamba=gamba)
+def capri(s,col,mat='maglia'):pantaloni(s,col,mat,taglio=.009,fondo=0,lung=s.N['L_LowerLeg'][1]-.15-s.N['L_Foot'][1])
+def serafino(s,col,mat='costina',largo=.010,giu=.01,bot='#efe6d6'):
+    """maglia a coste con l'abbottonatura corta davanti"""
+    g=maglia(s,col,mat=mat,largo=largo,orlo_y=giu);colletto(s,g,col,h=.011);v=g['V'];z=lambda y:v[(np.abs(v[:,0])<.022)&(np.abs(v[:,1]-y)<.016)][:,2].min();w={'C_UpperChest':1}
+    for l in(-.011,.011):s.tubo('costina',col,[np.array([l,y,z(y)-.0015]) for y in np.linspace(g['ny']-.020,g['ny']-.115,9)],.0016,k=6,w=w)
+    for d in(.036,.062,.088):
+        y=g['ny']-d;c=np.array([0,y,z(y)-.0024]);s.tubo('plastica',bot,[c+np.array([math.sin(a)*.0028,math.cos(a)*.0028,0]) for a in np.linspace(0,2*math.pi,13)[:-1]],.0019,k=6,chiuso=True,w=w)
+    return g
 def pantaloncini(s,col,mat='denim'):pantaloni(s,col,mat,taglio=.016,fondo=0,lung=s.N['L_LowerLeg'][1]+.13-s.N['L_Foot'][1])
 def base(o,capelli):s=Persona(dict(o,capelli=capelli));s.testa();return s
 AERA_=dict(DONNA,volto='female',occhi='#3fb8b0',chioma='#7d3a78');LUNGHI=[('h_long',dict(molle=1))]
@@ -1325,7 +1343,7 @@ def fai(id):
         if t=='corsa':
             pantaloni(s,'#2a2d38','tela',taglio=.013,fondo=.070,tasche=1);g=zippata(s,'#8fa6bd','tela');finisci(s,g,id,'dunk',DUNK('#23252c'))
     # 2027: le scarpe nuove, ognuna col suo vestito
-    if '_' in id and id.split('_')[1] in('texani','alta','stivali','derby','trail','zoccoli','sabot','terrazza','slip','spillo','corazza','calcio','plateau','loafer','blocco','cinghie','baggy','largo2','skate'):
+    if '_' in id and id.split('_')[1] in('texani','alta','stivali','derby','trail','zoccoli','sabot','terrazza','slip','spillo','corazza','calcio','plateau','loafer','blocco','cinghie','baggy','largo2','skate','campana','balletto','capri','retro','ginnica'):
         w,t=id.split('_');lui=w=='aeron';A_=w=='aera';h=0 if lui else {'texani':.034,'stivali':.050,'zoccoli':.030,'sabot':.045,'spillo':.078,'blocco':.060,'cinghie':.070}.get(t,0);s=base(dict(AERA_,tacco=h),LUNGHI) if A_ else base(dict(MAMMA,tacco=h),[('h_bob',dict(molle=1))]) if w=='madre' else base(dict(UOMO,occhi='#3fb8b0',chioma='#7d3a78'),[CORTI]);hy=s.N['C_Hips'][1]
         if t=='texani':
             g=maglia(s,'#f3ead8' if A_ else '#8c5a3c',mat='maglia' if A_ else 'lana',largo=.014,orlo_y=.05);colletto(s,g,'#f3ead8' if A_ else '#8c5a3c',h=.020 if A_ else .028);gonna(s,hy+.075,.47 if A_ else .56,'#4f6f98' if A_ else '#e3d3b6',mat='denim' if A_ else 'tela',largo=.050,w0=.018);cintura(s,hy+.080,V0=g['V'],fuori=.004,h=.028,col='#6a3f2a')
@@ -1344,6 +1362,19 @@ def fai(id):
             pantaloni(s,'#ece4d4' if A_ else '#3a4a3f','raso',taglio=.014,fondo=.084,lung=.012);g=maglia(s,'#c9583f' if A_ else '#efe4cf',manica='corta',mat='raso',largo=.016,orlo_y=.02);colletto(s,g,'#c9583f' if A_ else '#efe4cf',h=.012);finisci(s,g,id,'blocco',dict(tomaia='#1b181d' if A_ else '#b5713f',suola='#2a2026',sotto='#a07a54',soletta='#e6d3b4',mat='lucida'))
         if t=='baggy':
             baggy(s,{'aera':'#7f9cbc','madre':'#4d5f7d','aeron':'#39465e'}[w]);g=felpa(s,'#e8d9c0',.02) if A_ else maglia(s,'#f3ead8',mat='maglia',largo=.022,orlo_y=.0) if w=='madre' else felpa(s,'#c9583f',.0);colletto(s,g,'#f3ead8',h=.014) if w=='madre' else None;finisci(s,g,id,*(('dunk',DUNK('#3f6f86')) if A_ else ('campus',CAMPUS('#6a4a3c')) if w=='madre' else ('sneaker',SN('#f3efe6'))))
+        if t=='campana':
+            campana(s,{'aera':'#5f7fa6','madre':'#2f3c56','aeron':'#4a4f5c'}[w]);c={'aera':'#f0e4cc','madre':'#8f3f46','aeron':'#4f6a5c'}[w];g=serafino(s,c,giu=.055 if not lui else .0,largo=.010 if not lui else .016);finisci(s,g,id,'retro',{'aera':RETRO('#b8323a','#8f2029'),'madre':RETRO('#d8c8ac','#a98a64'),'aeron':RETRO('#f3efe6','#2f5a4a')}[w])
+        if t=='balletto':
+            if A_:baggy(s,'#9aa0a8','felpa',largo=.94);g=strati2(s,'#e9a9b8','#3a3d48',.0,.022);finisci(s,g,id,'balletto',BALL('#e7b6c0'))
+            else:pantaloni(s,'#d9cdb8','tela',taglio=.016,fondo=.092,lung=.020);g=serafino(s,'#3f5a4a',giu=.03,largo=.014);finisci(s,g,id,'balletto',BALL('#1d1a20','#1d1a20','pelle_liscia'))
+        if t=='capri':
+            capri(s,'#1d1b22' if A_ else '#3a3240');g=zippata(s,'#b8323a' if A_ else '#e6dcc8','tela',giu=.03,largo=.022);finisci(s,g,id,'balletto',BALL('#1d1a20','#f3efe6','pelle_liscia') if A_ else BALL('#c9b08a','#f3efe6','camoscio'))
+        if t=='retro':
+            if A_:baggy(s,'#23242b','denim',largo=.96);g=strati2(s,'#f3efe6','#5b7f5a',.0,.024);finisci(s,g,id,'retro',RETRO('#1c1b20','#1c1b20','#1c1b20','#1c1b20'))
+            elif lui:baggy(s,'#6a7f9c','denim',largo=.98);g=zippata(s,'#1f4a6a','tela',giu=.0,zip_='#f3efe6');finisci(s,g,id,'retro',RETRO('#1f4a6a','#163a54'))
+            else:pantaloni(s,'#54606e','tela',taglio=.014,fondo=.076);g=zippata(s,'#c98a4a','tela',giu=.02,largo=.022);finisci(s,g,id,'retro',RETRO('#1c1b20','#1c1b20','#1c1b20','#1c1b20'))
+        if t=='ginnica':
+            capri(s,'#7c8a6a' if A_ else '#4d5f7d','tela');g=tee(s,'#f6f0e2' if A_ else '#e8b9a0',.02,.016);finisci(s,g,id,'ginnica',dict(tomaia='#f3efe6' if A_ else '#3a4a5c',suola='#f3efe6',sotto='#b5713f',soletta='#d9cdb8',mat='camoscio'))
         if t=='largo2':
             baggy(s,'#26272e' if A_ else '#8a7a62','tela',tasche=1);g=tee(s,'#f3efe6' if A_ else '#4f6a5c',.0,.022);finisci(s,g,id,*(('forza',FORZA('#f7f5f0','#c2557a')) if A_ else ('dunk',DUNK('#2f5a4a'))))
         if t=='skate':
@@ -1420,7 +1451,7 @@ def felpa(s,col,giu=-.02,cap=1):
 def tee(s,col,giu=-.02,largo=.018,b=None):g=maglia(s,col,manica='corta',mat='maglia',largo=largo,orlo_y=giu);colletto(s,g,b or col,h=.011);return g
 def gente(id):
     tempo=id[4:] if id[4:] in('p','i') else '';ID=id;id=id[:4]
-    M=[('h_%s'%{'f1':'bob','f2':'long','f3':'dark','f4':'side','f5':'long','m1':'corto','m2':'corto','m3':'soft','m4':'corto','sa':'bob','sb':'side','ua':'corto','ub':'soft','na':'bob','no':'corto','b1':'bob','b2':'corto','b3':'long','b4':'soft','f6':'side','f7':'bob','f8':'dark','m5':'soft','m6':'corto','f9':'long','fa':'dark','fb':'bob','fc':'side','m7':'soft','m8':'corto','m9':'corto','sd':'bob','ud':'corto','sc':'bob','uc':'corto','fg':'long','fh':'side','fj':'dark','ga':'dark','gb':'bob','gc':'side','gd':'long','ge':'dark','gf':'side','gh':'bob','gi':'long','gl':'dark','mi':'soft','mj':'corto','mk':'corto','se':'side','sf':'bob','ue':'soft','mg':'corto','mh':'soft','gp':'dark','gq':'long','ha':'long','hb':'bob','hm':'soft','hn':'corto','gr':'bob','gs':'dark','gt':'long','gu':'side','gw':'dark','pa':'dark','pb':'long','pc':'bob','pd':'side'}[id[2:]],dict(molle=1))];k=id[2:]
+    M=[('h_%s'%{'f1':'bob','f2':'long','f3':'dark','f4':'side','f5':'long','m1':'corto','m2':'corto','m3':'soft','m4':'corto','sa':'bob','sb':'side','ua':'corto','ub':'soft','na':'bob','no':'corto','b1':'bob','b2':'corto','b3':'long','b4':'soft','f6':'side','f7':'bob','f8':'dark','m5':'soft','m6':'corto','f9':'long','fa':'dark','fb':'bob','fc':'side','m7':'soft','m8':'corto','m9':'corto','sd':'bob','ud':'corto','sc':'bob','uc':'corto','fg':'long','fh':'side','fj':'dark','ga':'dark','gb':'bob','gc':'side','gd':'long','ge':'dark','gf':'side','gh':'bob','gi':'long','gl':'dark','mi':'soft','mj':'corto','mk':'corto','se':'side','sf':'bob','ue':'soft','mg':'corto','mh':'soft','gp':'dark','gq':'long','ha':'long','hb':'bob','hm':'soft','hn':'corto','gj':'long','gk':'bob','gm':'dark','mn':'soft','gr':'bob','gs':'dark','gt':'long','gu':'side','gw':'dark','pa':'dark','pb':'long','pc':'bob','pd':'side'}[id[2:]],dict(molle=1))];k=id[2:]
     A,B,C,S_='#4a7f9c','#39404f','#8c4038','#e9e3d6'
     O=lambda o,volto,**q:base(dict(o,volto=volto,occhi='#5a8a7a',chioma=o.get('chioma','#5a3a2c'),**q),M)
     if tempo:
@@ -1490,6 +1521,10 @@ def gente(id):
     if k=='hb':s=O(RAG,'fc_shibu');baggy(s,B,'tela',tasche=1);g=tee(s,A,.0,.022);z='campus',CAMPUS(S_)
     if k=='hm':s=O(RAM,'maleface');baggy(s,B);g=felpa(s,A);z='sneaker',SN(S_)
     if k=='hn':s=O(RAM,'maleface');baggy(s,B,'tela',tasche=1);g=zippata(s,A,'tela');z='dunk',DUNK(S_)
+    if k=='gj':s=O(dict(RAG,gamba=1.04),'fc_dark');campana(s,B);g=serafino(s,A,giu=.055);z='retro',RETRO(S_,S_)
+    if k=='gk':s=O(RAG,'fc_shibu');baggy(s,B,'felpa',largo=.94);g=strati2(s,L_,A,.0,.022);z='balletto',BALL(S_)
+    if k=='gm':s=O(dict(RAG,gamba=1.02),'female');capri(s,B);g=zippata(s,A,'tela',giu=.03,largo=.022);z='balletto',BALL(S_,'#f3efe6','pelle_liscia')
+    if k=='mn':s=O(RAM,'maleface');baggy(s,B,largo=.98);g=strati2(s,L_,A,.0,.026);z='retro',RETRO(S_,S_)
     if k=='gr':s=O(dict(RAG,gamba=1.03),'fc_dark');pantaloni(s,B,'tela',taglio=.013,fondo=.058,tasche=1);g=zippata(s,A,'tela');z='calcio',CALC(S_,'#f7f4ec')
     if k=='gs':s=O(dict(RAG,gamba=1.05),'fc_dark');leggings(s,'#1b1a20');g=tunica(s,A,'lana',.036,lung=.30);z='plateau',PLAT()
     if k=='gt':s=O(RAG,'fc_shibu');pantaloni(s,B,'tela',taglio=.014,fondo=.072,lung=.030);g=maglia(s,A,mat='lana',largo=.022,orlo_y=-.01);costa(s,g,A);colletto(s,g,A,h=.020);z='loafer',LOAF(S_)
