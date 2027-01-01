@@ -14,8 +14,8 @@ let pross=G.t+2.6,n=0;try{while(!ok){await G.finche(()=>ok||G.t>pross||R.bot&&G.
 /** l'occhio: un tocco e resta solo il gioco, un altro e torna tutto. Le scelte e "Basta così" non spariscono mai */
 export function occhio(G){const ui=document.querySelector('#ui'),A='<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',b=document.createElement('button');b.className='occhio';b.type='button';const metti=v=>{G.pulita=v;ui.classList.toggle('pulita',v);b.innerHTML=A+(v?'':'<path d="M4 20 20 4"/>')+'</svg>';b.setAttribute('aria-label',v?'Mostra scritte e tasti':'Nascondi scritte e tasti');b.setAttribute('aria-pressed',v)};for(const n of['pointerdown','touchstart','mousedown'])b.addEventListener(n,e=>e.stopPropagation(),{passive:true});for(const n of['pointerdown','touchstart','mousedown'])b.addEventListener(n,e=>e.stopPropagation(),{passive:true});b.onclick=e=>{e.stopPropagation();suono('tasto');metti(!G.pulita);b.blur()};addEventListener('keydown',e=>{if(e.code=='KeyH'&&!e.repeat&&e.target.tagName!='INPUT'&&G.gioca_!==0)metti(!G.pulita)});metti(false);ui.append(b)}
 /* ---- i giochi ---- */
-const NOMI={tallone:'Il giro di tacco',raffica:'La raffica',raschia:'Raschiare la suola',telefonata:'La telefonata',spegni:'Spegni la cicca',illusione:'L\'illusione',trono:'Il trono',martello:'Il martello',terremoto:'Il terremoto',pressa:'La pressa',sigillo:'La ceralacca',metronomo:'Il metronomo',slalom:'Lo slalom',ripensamento:'Il ripensamento',cometa:'La cometa',tapis:'Il tapis roulant',colonna:'La colonna',salsa:'La salsa',briciola:'La briciola',wifi:'Cerca il campo',tris:'Il tris',konami:'Il codice segreto',selfie:'Il selfie',semina:'La semina',bilancia:'La bilancia',aspira:'L\'aspirapolvere',minestrone:'Il minestrone',telecomando:'Il telecomando',dj:'La DJ',campana:'La campana',cruscotto:'Il cruscotto',ferro:'Il ferro da stiro',biscotto:'Lo stampino',tappeto:'La piega del tappeto',ninna:'La ninna nanna',incolla:'La gomma',moonwalk:'Il moonwalk',rimbalzo:'La palla che rimbalza',twist:'Il twist',uva:'Pigiare l\'uva',matterello:'Il matterello',bussa:'Toc toc',batticuore:'Il batticuore',pendolo:'Il pendolo',uncinetto:'L\'uncinetto',valzer:'Il valzer',respiro:'Il respiro'};
-const SUE={aera:['tallone','raffica','spegni','raschia','illusione','trono','telefonata','martello','terremoto','ripensamento','cometa','tapis','briciola','slalom','wifi','tris','konami','selfie','telecomando','dj','campana','cruscotto','moonwalk','rimbalzo','twist','uva','incolla'],madre:['tallone','spegni','telefonata','raschia','trono','illusione','raffica','pressa','sigillo','colonna','ripensamento','briciola','salsa','semina','bilancia','aspira','minestrone','ferro','biscotto','tappeto','ninna','matterello','bussa','batticuore','pendolo','uncinetto','respiro']};
+const NOMI={tallone:'Il giro di tacco',picchio:'Il picchio',vite:'La vite',marcia:'La marcia',valanga:'La valanga',raffica:'La raffica',raschia:'Raschiare la suola',telefonata:'La telefonata',spegni:'Spegni la cicca',illusione:'L\'illusione',trono:'Il trono',martello:'Il martello',terremoto:'Il terremoto',pressa:'La pressa',sigillo:'La ceralacca',metronomo:'Il metronomo',slalom:'Lo slalom',ripensamento:'Il ripensamento',cometa:'La cometa',tapis:'Il tapis roulant',colonna:'La colonna',salsa:'La salsa',briciola:'La briciola',wifi:'Cerca il campo',tris:'Il tris',konami:'Il codice segreto',selfie:'Il selfie',semina:'La semina',bilancia:'La bilancia',aspira:'L\'aspirapolvere',minestrone:'Il minestrone',telecomando:'Il telecomando',dj:'La DJ',campana:'La campana',cruscotto:'Il cruscotto',ferro:'Il ferro da stiro',biscotto:'Lo stampino',tappeto:'La piega del tappeto',ninna:'La ninna nanna',incolla:'La gomma',moonwalk:'Il moonwalk',rimbalzo:'La palla che rimbalza',twist:'Il twist',uva:'Pigiare l\'uva',matterello:'Il matterello',bussa:'Toc toc',batticuore:'Il batticuore',pendolo:'Il pendolo',uncinetto:'L\'uncinetto',valzer:'Il valzer',respiro:'Il respiro'};
+const SUE={aera:['tallone','vite','marcia','valanga','picchio','raffica','spegni','raschia','illusione','trono','telefonata','martello','terremoto','ripensamento','cometa','tapis','briciola','slalom','wifi','tris','konami','selfie','telecomando','dj','campana','cruscotto','moonwalk','rimbalzo','twist','uva','incolla'],madre:['tallone','picchio','vite','valanga','marcia','spegni','telefonata','raschia','trono','illusione','raffica','pressa','sigillo','colonna','ripensamento','briciola','salsa','semina','bilancia','aspira','minestrone','ferro','biscotto','tappeto','ninna','matterello','bussa','batticuore','pendolo','uncinetto','respiro']};
 const uno=(R,k,m)=>(R.G.bastaP=0)||R.sotto(k,{mosse:[m],solo:1});
 /** scegli tu lo stile, tre alla volta */
 async function stile(R,k){let L=mis(SUE[k]),i=0;for(;;){const s=await R.scegli([...L.slice(i,i+3).map(m=>[NOMI[m],m]),['Altri…','+'],['Basta così','no']]);if(s=='no')return;if(s=='+'){i=i+3>=L.length?0:i+3;continue}await uno(R,k,s);if(R.bot)return}}
@@ -53,5 +53,90 @@ async function karaoke(R,k){await R.d(k=='aera'?'aera gioia: Karaoke! I sing, yo
 /** in cucina con la mamma: la ricetta la dice lei, in inglese, un passo alla volta */
 async function cucina(R,k){const G=R.G,L=mis([['madre sorriso: First, break two eggs into the bowl.','Rompi due uova',['Aggiungi il sale','Accendi il forno']],['madre sorriso: Now stir it slowly.','Mescola piano',['Taglia le cipolle','Lava la ciotola']],['madre curiosa: Add a pinch of salt. A pinch!','Un pizzico di sale',['Una tazza di zucchero','Un litro di latte']],['madre sorriso: Peel the potatoes, please.','Pela le patate',['Lava i pomodori','Grattugia il formaggio']],['madre sorpresa: The water is boiling. Turn it down!','Abbassa il fuoco',['Butta la pasta','Apri la finestra']]]).slice(0,4);await R.d('madre gioia: Apron on! Today you cook and I give orders.');let ok=0;for(const[d,g,S]of L){await R.d(d);const s=await R.scegli(mis([[g,1],...S.map(t=>[t,0])]));if(s){ok++;suono('preso')}else{suono('ciak');G.avviso('Era: '+g,1.6)}}if(ok>=3){G.riposa?.(25);await R.d('madre gioia: Delicious! You may even get a second portion.');G.avviso('Pranzo fatto insieme · +25% resistenza',2.5)}else await R.d('madre risata: We can always order pizza.')}
 /** il menu di casa */
-export async function insieme(R,k){const G=R.G,pic=G.sc<.3,a=k=='aera',L=pic?[['Scelgo io lo stile',stile],['Sotto quale scarpa?',monetina],['Salta la scarpa',salta],['Caccia alle monetine',tesoro],...(a?[['La sfilata di scarpe',sfilata],['Ripeti i miei passi',sequenza],['Il dado del destino',dado]]:[['Il timer dei biscotti',timer],['La lista della spesa',lista]]),['Un, due, tre… stella!',stella],['Indovina la mossa',indovina],['Un giro sulla scarpa',passeggiata],...(a?[]:[['Cerca l\'orecchino',orecchino]]),['Ti ricordi quando…',racconta]]:[['Sasso, carta, forbice',morra],...(a?[['Cuscinata!',cuscini]]:[['Cuciniamo insieme',cucina]]),['Karaoke',karaoke],...(a?[['La sfilata di scarpe',sfilata],['Ripeti i miei passi',sequenza],['Il dado del destino',dado]]:[['Il timer dei biscotti',timer],['La lista della spesa',lista]]),['Balliamo',ballo],['Un, due, tre… stella!',stella],...(a?[]:[['Cerca l\'orecchino',orecchino]]),['Ti ricordi quando…',racconta]];let i=0;for(;;){const s=await R.scegli([...L.slice(i,i+3).map((q,j)=>[q[0],i+j]),['Altro…','+'],['Niente','no']]);if(s=='no')return 0;if(s=='+'){i=i+3>=L.length?0:i+3;continue}await L[s][1](R,k);return 1}}
+/* ---- a turno: due amiche, una alla volta, e intanto si parlano. Mai insieme: chi non tocca sta a guardare e commenta ---- */
+const TURNI=[
+['aera','madre',[`
+aera furba: Mom! He left his socks on the stairs again.
+madre seria: Again? Shoes on, dear. We take turns. You first.`,`
+aera risata: Done! He squeaked twice. Beat that, Mom.
+madre furba: Twice? Amateur. Step aside and watch your mother.`,`
+madre serena: There. Not a squeak. That is called experience.
+aera choc: No fair, you used the heel! My turn again!`,`
+aera gioia: Flat as a pancake. Mom, do we keep him?
+madre risata: We keep him, dear. We just keep him flat.`]],
+['madre','aera',[`
+madre dolce: Aera, come here. Your brother says we are too nice to him.
+aera choc: Too nice? Us? Oh, he is going to regret that.`,`
+madre furba: I softened him up for you, darling.
+aera furba: Thanks, Mom. I like them pre flattened.`,`
+aera risata: He asked me to stop. I told him to ask you.
+madre serena: And I say no. Isn't teamwork lovely?`,`
+madre sorriso: Well, I think he learned something today.
+aera furba: He learned what the floor tastes like. Same time tomorrow?`]],
+['bea','mirel',[`
+bea furba: Look what I found, Mirel. It thinks it's a person.
+mirel seria: How sad. You take the first step, I'll take the last word.`,`
+bea risata: He cried! Did you hear that? He actually cried!
+mirel furba: Sloppy work, Bea. You left some dignity on him. Let me.`,`
+mirel serena: There. No dignity left. I checked.
+bea gioia: Ooh, harsh! Move over, I want another go.`,`
+bea furba: Score him, Mirel. Out of ten.
+mirel seria: I don't work with numbers that small.`]],
+['rox','juno',[`
+rox furba: Hey Juno, want to hear my new drum?
+juno gioia: Only if I get to play it too! Two minutes each!`,`
+rox risata: That's the intro. You take the chorus!
+juno furba: Your rhythm is fine, but you hit like a kitten. Watch!`,`
+juno risata: Personal best! I felt him give up!
+rox gioia: Nice! Now the solo. Nobody survives the solo.`,`
+juno gioia: Great session! Same drum tomorrow?
+rox risata: If he peels off the floor in time!`]],
+['kaya','tilde',[`
+kaya dolce: Tilde, this dough is lumpy. It keeps complaining.
+tilde gioia: A talking dough! Quick, you knead, I'll take notes!`,`
+kaya risata: Still lumpy. Maybe it needs science.
+tilde furba: Everything needs science! Hold my notebook!`,`
+tilde gioia: Result! He is ninety percent flat and ten percent sorry!
+kaya furba: Ninety? In my bakery that is a fail. Give him back.`,`
+kaya risata: Thin and crispy. Shall we put him in the window?
+tilde risata: With a label! Do not buy, tested on shoes!`]],
+['lena','elda',[`
+lena gioia: Elda, you have to try this rug. It makes noises!
+elda risata: At my age, dear, I step on whatever I like. After you.`,`
+lena furba: Comfy, right? He only begs a little.
+elda seria: Begs? In my day they said thank you. Let me teach him.`,`
+elda serena: See? Quiet as a mouse. A very flat mouse.
+lena risata: Elda, you are ruthless! I want to be you when I grow up!`,`
+lena gioia: So, would you buy him?
+elda furba: At half price, dear. He's damaged.`]],
+['sena','iris',[`
+sena dolce: Iris, come and look. He is so small when he is scared.
+iris serena: Like a beetle. You go first. I'll listen.`,`
+sena serena: He went quiet. I liked the part just before.
+iris furba: You stopped too early. The roots were still holding on.`,`
+iris serena: Now he is part of the ground.
+sena furba: Almost. One corner of him still has hope. I'll get it.`,`
+sena dolce: I'll draw him like this. It won't take much ink.
+iris risata: Or much paper.`]]];
+/** se una delle due e' la fidanzata, comincia cosi' */
+const FIDA={kaya:`
+kaya furba: Tilde, meet my boyfriend. He's tiny, and he owes me an apology.
+tilde gioia: A boyfriend with a flat mode? I want to see that!`,tilde:`
+tilde furba: Kaya, this is my boyfriend. Today he is also my homework.
+kaya risata: Poor thing! Does he know he's getting a bad grade?`,mirel:`
+mirel seria: Bea, that is my boyfriend. Don't be gentle, I never am.
+bea risata: You're dating that? Oh, I'm going to enjoy this.`,bea:`
+bea furba: Mirel, say hi to my boyfriend. He forgot to call me last night.
+mirel seria: He forgot? Then we'll help him remember.`,juno:`
+juno gioia: Rox! My boyfriend says he can take anything! Shall we check?
+rox furba: Anything? That's a big word for a small man.`,rox:`
+rox furba: Juno, my boyfriend said my new song is too loud.
+juno choc: He said what? Shoes on, Rox. This is serious!`,sena:`
+sena dolce: Iris, this is my boyfriend. He moved while I was drawing him.
+iris serena: Then let's help him stay still.`};
+/** con chi puo' fare a turno questa persona */
+export const compagna=k=>{const q=mis(TURNI.filter(t=>t[0]==k||t[1]==k))[0];return q?(q[0]==k?q[1]:q[0]):null};
+export async function aTurno(R,k,altra){const G=R.G,io=G.io,q=mis(TURNI.filter(t=>t.slice(0,2).includes(k)&&t.slice(0,2).includes(altra)))[0];if(!q)return 0;const[a,b,L]=q,era=!!R.p(altra);await R.piccolo();if(!era){/* arriva a luci basse, non spunta dal nulla */const b0=G.buio;G.buio=1;await G.aspetta(.45);const p=R.p(k),y=Math.atan2(p.pos.x-io.pos.x,p.pos.z-io.pos.z)+1.5;const[x,z]=R.libero(io.pos.x+Math.sin(y)*1.0,io.pos.z+Math.cos(y)*1.0,.24);await R.metti(altra,x,z,y+PI,k=='aera'||k=='madre'?{veste:'casa'}:{});G.buio=b0||0;await G.aspetta(.2)}
+if(R.p(altra)?.scalzo||R.p(k)?.scalzo){if(!era)R.togli(altra);return 0}let fine=0,n=0;try{for(let i=0;i<4;i++){for(const w of[a,b])if(R.p(w))R.p(w).guarda=io;const fi=G.S.fid;await R.d(!i&&FIDA[fi]&&(a==fi||b==fi)?FIDA[fi]:L[i]);if(i==3||fine||R.bot&&i)break;const w=i%2?b:a,o=i%2?a:b,p=R.p(w),c=R.p(o);if(!p||!c)break;/* l'altra fa un passo indietro e si gode la scena */{const v=Math.atan2(c.pos.x-io.pos.x,c.pos.z-io.pos.z),[x,z]=R.libero(io.pos.x+Math.sin(v)*.95,io.pos.z+Math.cos(v)*.95,.22);if(c.pos.distanceTo(io.pos)<.85){c.meta=V(x,0,z);c.va=.8;c.gc='walk_female';await G.finche(()=>!c.meta,2.2);c.meta=null;c.vv=0}c.guarda=io;c.em='furba'}let fa=1;G.finche(()=>{if(G.basta)fine=1;return !fa},1e9);try{await R.sotto(w,{mosse:[caso([['tallone'],['spegni'],['raffica'],['illusione'],['raschia'],['vite'],['valanga'],['picchio'],['marcia']])[0],caso(['cometa','pressa','trono','zerbino'])].slice(0,i<2?2:1),solo:1,prima:0,dopo:0,lui:0});n++}finally{fa=0}c.em='sorriso';if(fine)break}}finally{if(!era&&R.p(altra)){const b0=G.buio;G.buio=1;await G.aspetta(.45);R.togli(altra);G.buio=b0||0}}return n}
+export async function insieme(R,k){const G=R.G,pic=G.sc<.3,a=k=='aera',L=pic?[['Scelgo io lo stile',stile],[a?'Un turno a testa con la mamma':'Un turno a testa con Aera',(R,k)=>aTurno(R,k,k=='aera'?'madre':'aera')],['Sotto quale scarpa?',monetina],['Salta la scarpa',salta],['Caccia alle monetine',tesoro],...(a?[['La sfilata di scarpe',sfilata],['Ripeti i miei passi',sequenza],['Il dado del destino',dado]]:[['Il timer dei biscotti',timer],['La lista della spesa',lista]]),['Un, due, tre… stella!',stella],['Indovina la mossa',indovina],['Un giro sulla scarpa',passeggiata],...(a?[]:[['Cerca l\'orecchino',orecchino]]),['Ti ricordi quando…',racconta]]:[['Sasso, carta, forbice',morra],...(a?[['Cuscinata!',cuscini]]:[['Cuciniamo insieme',cucina]]),['Karaoke',karaoke],...(a?[['La sfilata di scarpe',sfilata],['Ripeti i miei passi',sequenza],['Il dado del destino',dado]]:[['Il timer dei biscotti',timer],['La lista della spesa',lista]]),['Balliamo',ballo],['Un, due, tre… stella!',stella],...(a?[]:[['Cerca l\'orecchino',orecchino]]),['Ti ricordi quando…',racconta]];let i=0;for(;;){const s=await R.scegli([...L.slice(i,i+3).map((q,j)=>[q[0],i+j]),['Altro…','+'],['Niente','no']]);if(s=='no')return 0;if(s=='+'){i=i+3>=L.length?0:i+3;continue}await L[s][1](R,k);return 1}}
 export const SCALZO='Prima si mette le scarpe';
