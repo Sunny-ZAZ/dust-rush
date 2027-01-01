@@ -64,3 +64,5 @@ body.pad .puntato{outline:4px solid #ffb53a!important;outline-offset:2px;box-sha
 #ui .occhio,#ui:has(.scelte.su) .occhio,#ui:has(.scelte[style*="flex"]) .occhio{left:16px;right:auto;top:70px;margin:0;width:46px;height:46px}
 .azioni{bottom:12px;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:7px;width:max-content;max-width:calc(100% - 430px)}#ui .azioni button{font-size:14.5px;padding:6px 13px;min-height:42px;gap:7px}@media(max-width:700px){.azioni{max-width:calc(100% - 370px)}#ui .azioni button{white-space:normal}}
 #ui:has(.scelte.su) .hud .tasto,#ui:has(.scelte[style*="flex"]) .hud .tasto,#ui:has(.scelte.su) .dataH,#ui:has(.scelte[style*="flex"]) .dataH{opacity:0;pointer-events:none!important}
+
+.amico .ric{opacity:.85;font-style:italic}
