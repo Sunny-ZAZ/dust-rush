@@ -53,4 +53,4 @@ body.pad .puntato{outline:4px solid #ffb53a!important;outline-offset:2px;box-sha
 #ui.pulita .occhio{opacity:.5}.pulita>.hud,.pulita>.sotto,.pulita>.avviso,.pulita>.barra,.pulita .ko{opacity:0!important}.pulita>.hud *,.pulita .ko *{pointer-events:none!important}.pulita .stop{opacity:.5}#ui.pulita .stop button{font-size:13px;padding:7px 12px}
 .tempo>span{display:block;margin-bottom:8px}.tempo>button{display:inline-block}
 
-.ko~.sotto,#ui:has(.ko) .sotto{bottom:25%}#ui:has(.ko) .resi{opacity:0}
+.ko~.sotto,#ui:has(.ko) .sotto{bottom:25%}#ui:has(.ko) .resi{opacity:0}.tempo>.lascia{margin-left:10px;opacity:.75;font-size:14px;padding:8px 14px}
