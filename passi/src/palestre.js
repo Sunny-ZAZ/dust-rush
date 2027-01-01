@@ -40,7 +40,7 @@ async function schiera(R,sp,C,y,r=1.35,largo=1){const G=R.G,Q=SQUADRE[sp],P={};a
 /** torna al suo posto camminando, e si rigira */
 const torna=async(R,k,q,C)=>{const G=R.G,p=R.p(k);if(!p||!q)return;if(Math.hypot(p.pos.x-q[0],p.pos.z-q[1])>.15){p.guarda=null;p.meta=stan(q);p.va=1;p.gc='walk_female';await G.finche(()=>!p.meta||G.basta&&0,3);p.meta=null;p.vv=0}const y0=p.yaw,y1=Math.atan2(C.x-p.pos.x,C.z-p.pos.z),dy=Math.atan2(Math.sin(y1-y0),Math.cos(y1-y0)),t0=G.t;G.finche(()=>{const u=ss(0,1,(G.t-t0)/.6);p.yaw=y0+dy*u;return u>=1},.8);p.guarda=G.io};
 /** un numero con la palla, con le parole sue */
-export async function numero(R,k,g,o={}){const f=c=>R.frase(k,c)||undefined;await R.presa(k,{giochi:[g],pesta:0,em:'furba',t_sp1:f('kp'),t_sp2:f('k2'),t_sp3:f('kp'),t_fatto:' ',prima:f('k0')||undefined,lui:Math.random()<.5?R.frase('io','k'):undefined,dopo:0,['t_'+g]:' ',t_guarda:' ',t_preso:' ',...o})}
+export async function numero(R,k,g,o={}){const f=c=>R.frase(k,c)||undefined;await R.presa(k,{giochi:[g],pesta:0,em:'furba',t_sp1:f('kp'),t_sp2:f('kp'),t_sp3:f('kp'),t_fatto:' ',prima:f('k0')||undefined,lui:Math.random()<.5?R.frase('io','k'):undefined,dopo:0,['t_'+g]:' ',t_guarda:' ',t_preso:' ',...o})}
 /** sotto le scarpe, a tema. ul: l'ultima, quella che lo riduce a una macchia */
 export async function pestone(R,k,L,o={}){const G=R.G,al=Object.keys(R.A).filter(q=>q!=k&&AMBO.some(t=>t.startsWith(q+':'))),q=al.length?mischia(al).sort((a,b)=>(usate[a]||0)-(usate[b]||0))[0]:null;if(q)usate[q]=(usate[q]||0)+1;await R.sotto(k,{mosse:L,solo:1,fondo:1,sport:1,prima:R.frase(k,'k0'),lui:0,tifo:q?[0,1]:0,tifo1:q?AMBO.find(t=>t.startsWith(q+':')):0,...o})}
 /** lo spogliatoio: tutte attorno, una alla volta. "Mi arrendo" ferma tutto, non solo il turno */
