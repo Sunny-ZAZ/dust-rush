@@ -288,7 +288,7 @@ class Persona:
         if forma is not None:V=forma(V,w)
         n=normali(V,G);V=V+pieghe(V,n,*pg,seme);s.prima=anelli(G);s.primaV=V.copy()
         if dritto is not None:   # bordo tagliato dritto
-            n_=len(V);P,G,_,_=taglia(V,G,V[:,1],abs(dritto),dritto<0);w=list(w)+s.pesa(P[n_:]);V,G,w=compatta(P,G,w)
+            for dr in(dritto if isinstance(dritto,tuple) else (dritto,)):n_=len(V);P,G,_,_=taglia(V,G,V[:,1],abs(dr),dr<0);w=list(w)+s.pesa(P[n_:]);V,G,w=compatta(P,G,w)
         s.sup.append(dict(i=len(s.M),V=V.copy(),F=G.copy(),tipo=''));V,G,w=orlo(V,G,w,orl);s.add(mat,col,V,G,w,**k);return V,G,w
     def tubo(s,mat,col,P,r,w=None,k=7,chiuso=False,piatto=1):
         P=np.asarray(P,float);n=len(P);V=[];F=[]
@@ -771,7 +771,7 @@ class Persona:
                 s.add('smalto',col,V,F,[{q+'_ToeBase':1.}]*len(V))
     def pelle(s,vista):
         """solo la pelle che si vede: sotto i vestiti non c'e' corpo"""
-        b=s.pU;F=s.F;c=s.V[F].mean(1);W=[s.dom(s.pw[t[0]]) for t in F];ok=np.array([bool(vista(p,q)) for p,q in zip(c,W)])
+        b=s.pU;F=s.F;c=s.V[F].mean(1);W=[s.dom(s.pw[t[0]]) for t in F];ok=np.array([bool(vista(p,q)) and not(getattr(s,'gin',None) and 'Leg' in q and abs(p[1]-s.gin)<.055) for p,q in zip(c,W)])
         u,inv=np.unique(F[ok],return_inverse=True);s.add('pelle',s.o['pelle'],s.V[u],inv.reshape(-1,3),[s.pw[i] for i in u],b['U'][ok],tx=b['im'])
 def id_(m):return id(m)
 tri=lambda x:abs((x%1)-.5)*2
@@ -1229,7 +1229,7 @@ def numero(s,g,n,col,dietro=0,h=.115,y1=None):
             V,F,w_=orlo(V,F,[{'C_UpperChest':1}]*len(V),.005);s.add('tela',col,V,F,s.pesa(V))
 def ginocchiere(s,col):
     """fascia imbottita attorno al ginocchio"""
-    k=s.N['L_LowerLeg'][1];s.capo(lambda p,b:abs(p[1]-k)<.075 and 'Leg' in b,lambda p,b:.004+.010*max(0,1-((p[1]-k)/.06)**2)*(1.25 if p[2]<s.N['L_LowerLeg'][2] else .6),3,'costina',col,1,(.0006,70),.003)
+    k=s.gin=s.N['L_LowerLeg'][1];s.capo(lambda p,b:abs(p[1]-k)<.11 and 'Leg' in b,lambda p,b:.004+.010*max(0,1-((p[1]-k)/.06)**2)*(1.25 if p[2]<s.N['L_LowerLeg'][2] else .6),3,'costina',col,1,(.0006,70),.003,dritto=(k+.075,-(k-.075)))
 def bermuda(s,col,mat='denim'):pantaloni(s,col,mat,taglio=.019,fondo=0,lung=s.N['L_LowerLeg'][1]-.005-s.N['L_Foot'][1])
 def capri(s,col,mat='maglia'):pantaloni(s,col,mat,taglio=.009,fondo=0,lung=s.N['L_LowerLeg'][1]-.15-s.N['L_Foot'][1])
 def serafino(s,col,mat='costina',largo=.010,giu=.01,bot='#efe6d6'):
