@@ -803,7 +803,7 @@ SCARPE={'sneaker':dict(suola=.019,disegno='zig',alto=.064,sella=.009,lacci=1,bor
 'decollete':dict(suola=.010,tacco=.055,stretto=.58,disegno='liscia',alto=.078,taglio=(.050,.022,.74),punta=.022,punta_h=.030,gonfio=.0025,solco=.0010,tondo=1.95),
 # tacco a spillo e anfibi corazzati: le scarpe delle piu' cattive
 'spillo':dict(filo=1,suola=.009,tacco=.078,stretto=.30,disegno='liscia',alto=.078,taglio=(.050,.022,.76),punta=.026,punta_h=.029,gonfio=.0025,solco=.0010,tondo=1.85),
-'corazza':dict(suola=.040,alto=.300,disegno='carro',lacci=1,bordo=.0050,punta=.020,dietro=.008,tondo=2.4,punta_h=.056,gonfio=.0115,solco=.0085,denti=.0032,largoG=.0150,collo=.0046,cuci_suola=1,tacchetto=.012,stringa=1,grinzeG=.0008,pezze=[(linguetta,'lingua','lucida',dict(e=.0008)),(punta_dritta,'punta','metallo',dict(e=.0020)),(laccia(.024),'fascia','lucida',dict(e=.0016,cuci='filo')),(tallone(.24,.35),'tallone','metallo',dict(e=.0018))]),
+'corazza':dict(suola=.040,alto=.300,disegno='carro',lacci=1,bordo=.0050,punta=.020,dietro=.008,tondo=2.4,punta_h=.056,gonfio=.0140,solco=.0085,denti=.0032,largoG=.0170,collo=.0046,cuci_suola=1,tacchetto=.012,stringa=1,grinzeG=.0008,pezze=[(linguetta,'lingua','lucida',dict(e=.0008)),(laccia(.024),'fascia','lucida',dict(e=.0016,cuci='filo')),(tallone(.24,.35),'tallone','metallo',dict(e=.0018))]),
 'tronchetto':dict(suola=.016,tacco=.050,stretto=.78,disegno='liscia',alto=.120,bordo=.0014,punta=.018,punta_h=.038,gonfio=.005,largoG=.006,grinze=.0006,solco=.0014,tondo=2.1,pezze=[(tallone(.17,.25),'tomaia','lucida',dict(e=.0012,cuci='filo'))]),
 'birk':dict(suola=.023,disegno='onde',aperta=1,alto=0,bordo=.006,punta=.013,solco=.0030,fibbie=1,fasce=[(.455,.575,.10),(.635,.765,-.10)]),
 'nuvola':dict(suola=.040,disegno='cerchi',aperta=1,alto=0,bordo=.008,punta=.015,solco=.0034,fasce=[(.43,.74,.05)]),
@@ -1103,6 +1103,12 @@ VISO_LEI=dict(volto='female',occhi='#3fb8b0',chioma='#7d3a78')
 def baggy(s,col,mat='denim',largo=1.0,cade=1.0,tasche=0):
     """pantaloni larghi di oggi: gamba dritta e ampia che cade sulla scarpa, dietro quasi fino a terra, davanti si appoggia sulle stringhe e fa le pieghe"""
     N=s.N;G_=s.o['grosso'];pantaloni(s,col,mat,taglio=.016,fondo=.090*largo,lung=.050,barile=.10,tasche=tasche);a=next(x for x in s.sup[::-1] if x.get('tipo')=='pant');V=np.array(a['V']);F=np.array(a['F']);y0=s.V[:,1].min();hem=V[:,1].min()
+    M_=s.M[a['i']]
+    for i,d in enumerate(M_['w']):    # vicino all'orlo segue solo lo stinco: con la caviglia piegata non spunta da sotto
+        if M_['V'][i,1]<hem+.10:
+            for q in 'LR':
+                f=d.pop(q+'_Foot',0)+d.pop(q+'_ToeBase',0)
+                if f:d[q+'_LowerLeg']=d.get(q+'_LowerLeg',0)+f
     for q in 'LR':
         an,kn=N[q+'_Foot'],N[q+'_LowerLeg'];sg=np.sign(an[0]);An=[r for r in anelli(F) if len(r)>12 and V[r][:,1].mean()<hem+.06 and V[r][:,0].mean()*sg>0]
         if not An:continue
@@ -1116,6 +1122,7 @@ def baggy(s,col,mat='denim',largo=1.0,cade=1.0,tasche=0):
                 # le pieghe che si ammassano sopra la scarpa: piu' forti davanti
                 e=(.0036+.0042*dav)*math.sin(math.pi*min(1,u*1.05))*math.sin(u*15.5+1.1*math.sin(t*2+sg)+.7*math.sin(t*3))+.0022*math.sin(t*5+u*4)*u;p_[0]+=sa*e;p_[2]+=ca*e;W.append(p_)
         W=np.array(W);H=[]
+        for i in range(m*3):t=T_[i%m];W[i,0]+=math.sin(t)*.0016;W[i,2]+=math.cos(t)*.0016
         for j in range(n):
             for i in range(m):x,y=j*m+i,j*m+(i+1)%m;H+=[[x,x+m,y],[y,x+m,y+m]]
         H=np.array(H);nn=normali(W,H)
