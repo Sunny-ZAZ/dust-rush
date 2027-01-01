@@ -55,69 +55,196 @@ async function cucina(R,k){const G=R.G,L=mis([['madre sorriso: First, break two 
 /** il menu di casa */
 /* ---- a turno: due amiche, una alla volta, e intanto si parlano. Mai insieme: chi non tocca sta a guardare e commenta ---- */
 const TURNI=[
-['aera','madre',[`
+['aera','madre',[
+[`
 aera furba: Mom! He left his socks on the stairs again.
 madre seria: Again? Shoes on, dear. We take turns. You first.`,`
-aera risata: Done! He squeaked twice. Beat that, Mom.
-madre furba: Twice? Amateur. Step aside and watch your mother.`,`
-madre serena: There. Not a squeak. That is called experience.
-aera choc: No fair, you used the heel! My turn again!`,`
-aera gioia: Flat as a pancake. Mom, do we keep him?
-madre risata: We keep him, dear. We just keep him flat.`]],
-['madre','aera',[`
 madre dolce: Aera, come here. Your brother says we are too nice to him.
 aera choc: Too nice? Us? Oh, he is going to regret that.`,`
+aera gioia: Mom, I'm bored. Can I break something?
+madre serena: Not the vase, darling. Use your brother.`],
+[`
+aera risata: Done! He squeaked twice. Beat that, Mom.
+madre furba: Twice? Amateur. Step aside and watch your mother.`,`
+aera furba: He said please. I pretended to be deaf.
+madre risata: That's my girl. Now let me pretend to be sorry.`,`
+aera seria: He's still got a bit of hope left, Mom. In the corner there.
+madre seria: Hope? In my house? Move over.`],
+[`
+madre serena: There. Not a squeak. That is called experience.
+aera choc: No fair, you used the heel! My turn again!`,`
 madre furba: I softened him up for you, darling.
 aera furba: Thanks, Mom. I like them pre flattened.`,`
-aera risata: He asked me to stop. I told him to ask you.
-madre serena: And I say no. Isn't teamwork lovely?`,`
+madre dolce: He asked if I still love him.
+aera risata: And you laughed, right? Tell me you laughed!`],
+[`
+aera gioia: Flat as a pancake. Mom, do we keep him?
+madre risata: We keep him, dear. We just keep him flat.`,`
 madre sorriso: Well, I think he learned something today.
-aera furba: He learned what the floor tastes like. Same time tomorrow?`]],
-['bea','mirel',[`
+aera furba: He learned what the floor tastes like. Same time tomorrow?`,`
+aera seria: Should we help him up?
+madre serena: Goodness, no. Dinner is getting cold.`]]],
+['bea','mirel',[
+[`
 bea furba: Look what I found, Mirel. It thinks it's a person.
 mirel seria: How sad. You take the first step, I'll take the last word.`,`
+mirel seria: Bea, he looked at my shoes without permission.
+bea choc: The nerve! Let's give him a closer look.`,`
+bea gioia: New game! Whoever makes him beg first wins!
+mirel furba: I never lose, Bea. Start, before I get bored.`],
+[`
 bea risata: He cried! Did you hear that? He actually cried!
 mirel furba: Sloppy work, Bea. You left some dignity on him. Let me.`,`
+bea furba: I told him nobody likes him.
+mirel seria: You were too kind. I'll tell him why.`,`
+bea seria: My sole is dirty now. I blame him.
+mirel serena: Then he'll pay for the cleaning. With interest.`],
+[`
 mirel serena: There. No dignity left. I checked.
 bea gioia: Ooh, harsh! Move over, I want another go.`,`
+mirel seria: He offered me an apology. I stepped on that, too.
+bea risata: You're evil! Teach me! No, wait, watch me!`,`
+mirel furba: I've had more resistance from a paper bag.
+bea furba: Then let's see if he tears like one.`],
+[`
 bea furba: Score him, Mirel. Out of ten.
-mirel seria: I don't work with numbers that small.`]],
-['rox','juno',[`
+mirel seria: I don't work with numbers that small.`,`
+mirel serena: Leave him there. He matches the floor.
+bea risata: Finally, something he's good at!`,`
+bea gioia: Best afternoon ever! What about him?
+mirel seria: What about who?`]]],
+['rox','juno',[
+[`
 rox furba: Hey Juno, want to hear my new drum?
 juno gioia: Only if I get to play it too! Two minutes each!`,`
+juno gioia: Rox! I need a warm up mat! A weak one!
+rox risata: Look down. They don't come any weaker.`,`
+rox seria: He said my band is just noise.
+juno choc: Then let's make some noise with him!`],
+[`
 rox risata: That's the intro. You take the chorus!
 juno furba: Your rhythm is fine, but you hit like a kitten. Watch!`,`
+rox furba: He's begging in four four time.
+juno gioia: I can get him up to double speed!`,`
+rox gioia: I think I broke his spirit. It went snap!
+juno risata: There's always a second snap! My turn!`],
+[`
 juno risata: Personal best! I felt him give up!
 rox gioia: Nice! Now the solo. Nobody survives the solo.`,`
+juno furba: Three sets done. He asked for water.
+rox risata: Water? Give him heavy metal.`,`
+juno gioia: He tried to crawl away! So slow!
+rox furba: Cute. Let me cut that tour short.`],
+[`
 juno gioia: Great session! Same drum tomorrow?
-rox risata: If he peels off the floor in time!`]],
-['kaya','tilde',[`
+rox risata: If he peels off the floor in time!`,`
+rox serena: And that's the end of the show.
+juno risata: The crowd goes wild! The loser goes flat!`,`
+juno seria: Should we say well done to him?
+rox furba: For what? We did all the work.`]]],
+['kaya','tilde',[
+[`
 kaya dolce: Tilde, this dough is lumpy. It keeps complaining.
 tilde gioia: A talking dough! Quick, you knead, I'll take notes!`,`
+tilde gioia: Kaya! I need to know how flat a person can get!
+kaya furba: Easy. Stop when you can read a newspaper through him.`,`
+kaya seria: He ate my last biscuit, Tilde.
+tilde choc: A crime! Science will decide the punishment!`],
+[`
 kaya risata: Still lumpy. Maybe it needs science.
 tilde furba: Everything needs science! Hold my notebook!`,`
+kaya furba: He's begging me to stop. So I added salt.
+tilde risata: Salt on the sorrow! Brilliant! My turn!`,`
+kaya dolce: I think he's nearly done.
+tilde furba: Nearly is not a measurement! Let me finish him off!`],
+[`
 tilde gioia: Result! He is ninety percent flat and ten percent sorry!
 kaya furba: Ninety? In my bakery that is a fail. Give him back.`,`
+tilde choc: He asked me if it would be over soon!
+kaya risata: And what did you say? No, don't tell me. I'll show him.`,`
+tilde furba: I ran the test nine times. I only needed one.
+kaya gioia: You're learning! Now watch a professional.`],
+[`
 kaya risata: Thin and crispy. Shall we put him in the window?
-tilde risata: With a label! Do not buy, tested on shoes!`]],
-['lena','elda',[`
+tilde risata: With a label! Do not buy, tested on shoes!`,`
+tilde gioia: Conclusion! He is no use to anybody!
+kaya dolce: Oh, we knew that. But it's nice to have proof.`,`
+kaya serena: Sweep up the crumbs, Tilde.
+tilde furba: All of them? One is waving at me.`]]],
+['lena','elda',[
+[`
 lena gioia: Elda, you have to try this rug. It makes noises!
 elda risata: At my age, dear, I step on whatever I like. After you.`,`
+elda seria: Lena, this boy did not say good morning.
+lena choc: Not a word? Oh, then it is going to be a bad one.`,`
+lena furba: I have new shoes and nobody to ruin.
+elda serena: Use him, dear. He was ruined already.`],
+[`
 lena furba: Comfy, right? He only begs a little.
 elda seria: Begs? In my day they said thank you. Let me teach him.`,`
+lena risata: He called me heartless! Me!
+elda furba: Heartless is a compliment, dear. Let me earn mine.`,`
+lena seria: He's getting a bit worn in the middle.
+elda risata: Good. That's the part I like best.`],
+[`
 elda serena: See? Quiet as a mouse. A very flat mouse.
 lena risata: Elda, you are ruthless! I want to be you when I grow up!`,`
+elda furba: He thought old ladies were gentle.
+lena gioia: Oh, his little face! Do we have time for one more lesson?`,`
+elda seria: My knees hurt. His problem is bigger.
+lena furba: Rest, Elda. I'll be cruel for both of us.`],
+[`
 lena gioia: So, would you buy him?
-elda furba: At half price, dear. He's damaged.`]],
-['sena','iris',[`
+elda furba: At half price, dear. He's damaged.`,`
+elda serena: Well, that was better than bingo.
+lena risata: And he lost every single round!`,`
+lena dolce: Poor thing. Do you feel sorry for him?
+elda seria: I felt something once. It passed.`]]],
+['sena','iris',[
+[`
 sena dolce: Iris, come and look. He is so small when he is scared.
 iris serena: Like a beetle. You go first. I'll listen.`,`
+iris seria: He picked a flower, Sena. And dropped it.
+sena seria: Then he should learn how the flower felt.`,`
+sena serena: I need a model who doesn't move.
+iris furba: Press him for a while. They all stop moving.`],
+[`
 sena serena: He went quiet. I liked the part just before.
 iris furba: You stopped too early. The roots were still holding on.`,`
+sena dolce: I whispered that it was over. It wasn't.
+iris risata: That was mean. Do I get to lie to him, too?`,`
+sena seria: He keeps looking up, as if someone would come.
+iris serena: Nobody comes this deep into the woods.`],
+[`
 iris serena: Now he is part of the ground.
 sena furba: Almost. One corner of him still has hope. I'll get it.`,`
+iris furba: I pulled him out like a weed, and put him back.
+sena dolce: How patient of you. I'll be less patient.`,`
+iris seria: He said sorry to the flower. Too late.
+sena serena: Sorry is a very small word. I'll step on that one.`],
+[`
 sena dolce: I'll draw him like this. It won't take much ink.
-iris risata: Or much paper.`]]];
+iris risata: Or much paper.`,`
+iris serena: Leave him for the ants.
+sena furba: The ants are fussy, Iris.`,`
+sena seria: I think we were too gentle.
+iris furba: There is always tomorrow. He isn't going anywhere.`]]]];
+/** chi aspetta il suo turno incita e prende in giro */
+const TIFO={aera:['aera: Harder! He can still spell his name!','aera: Ha! Look at his face! Oh wait, you can\'t!','aera: Save some for me! I\'ve got new insults!','aera: Ten points if he squeaks!'],
+madre:['madre: Put your weight on it, dear. Don\'t be shy.','madre: Mind the carpet. Never mind him.','madre: Lovely form, darling. Again.','madre: He\'s pulling that face again. Flatten it.'],
+bea:['bea: Twist it! Make him remember!','bea: Oh, this is better than television!','bea: Look how pathetic! I love it!','bea: Ask him if he\'s crying!'],
+mirel:['mirel: Slower. Let him think about it.','mirel: Your posture is perfect. His is not.','mirel: He looks better already. Flatter.','mirel: Don\'t stop. I\'m nearly smiling.'],
+rox:['rox: Louder! Make him hit the high note!','rox: Yes! Crush the chorus!','rox: No mercy, no refunds!','rox: Stomp it like you mean it!'],
+juno:['juno: Come on! One more! He can\'t count anyway!','juno: Full power! Don\'t hold back!','juno: Look at that technique! Ouch for him!','juno: Push! Push! Push him down!'],
+kaya:['kaya: Roll him thinner! I can still see a shape!','kaya: Smells like defeat in here. And cinnamon.','kaya: Press the edges, he\'s trying to rise!','kaya: Oh, that one was nasty! Do it again!'],
+tilde:['tilde: Add more pressure! For the data!','tilde: Fascinating! His pride went first!','tilde: Write that down! Oh, I\'m the one who writes!','tilde: He\'s making a new noise! Get another one!'],
+lena:['lena: Work that heel! He loves it! No, he doesn\'t!','lena: Oh, what a sad little crunch!','lena: Try the other side, he\'s less flat there!','lena: That shoe has never looked better!'],
+elda:['elda: Put your back into it, dear!','elda: I\'ve seen bread put up more of a fight.','elda: Don\'t let him talk. He\'ll only whine.','elda: Oh, I do enjoy a bit of theatre.'],
+sena:['sena: Stay there. The shadow is perfect.','sena: Shh. Listen to him give up.','sena: Press a little longer. He\'s nearly quiet.','sena: He\'s fading. Beautiful.'],
+iris:['iris: Deeper. Right into the soil.','iris: Leaves are braver than he is.','iris: Turn your heel. Like planting a stone.','iris: Even the crows are laughing.']};
+/** senza ripetersi finche' non sono usciti tutti */
+const sacco=new Map(),estrai=(k,L)=>{let r=sacco.get(k);if(!r?.length)sacco.set(k,r=mis(L.map((_,i)=>i)));return L[r.pop()]};
+/* le mosse lunghe dei turni: una lunga, una lunga diversa, e una a sorpresa */const LUNGHE=['tallone','spegni','raffica','illusione','raschia','vite','valanga','picchio','marcia','telefonata','trono','martello','terremoto'],FINALI=['cometa','pressa','zerbino','tapis','ripensamento','twist','uva','metronomo','colonna','rimbalzo'];
 /** se una delle due e' la fidanzata, comincia cosi' */
 const FIDA={kaya:`
 kaya furba: Tilde, meet my boyfriend. He's tiny, and he owes me an apology.
@@ -137,6 +264,6 @@ iris serena: Then let's help him stay still.`};
 /** con chi puo' fare a turno questa persona */
 export const compagna=k=>{const q=mis(TURNI.filter(t=>t[0]==k||t[1]==k))[0];return q?(q[0]==k?q[1]:q[0]):null};
 export async function aTurno(R,k,altra){const G=R.G,io=G.io,q=mis(TURNI.filter(t=>t.slice(0,2).includes(k)&&t.slice(0,2).includes(altra)))[0];if(!q)return 0;const[a,b,L]=q,era=!!R.p(altra);await R.piccolo();if(!era){/* arriva a luci basse, non spunta dal nulla */const b0=G.buio;G.buio=1;await G.aspetta(.45);const p=R.p(k),y=Math.atan2(p.pos.x-io.pos.x,p.pos.z-io.pos.z)+1.5;const[x,z]=R.libero(io.pos.x+Math.sin(y)*1.0,io.pos.z+Math.cos(y)*1.0,.24);await R.metti(altra,x,z,y+PI,k=='aera'||k=='madre'?{veste:'casa'}:{});G.buio=b0||0;await G.aspetta(.2)}
-if(R.p(altra)?.scalzo||R.p(k)?.scalzo){if(!era)R.togli(altra);return 0}let fine=0,n=0;try{for(let i=0;i<4;i++){for(const w of[a,b])if(R.p(w))R.p(w).guarda=io;const fi=G.S.fid;await R.d(!i&&FIDA[fi]&&(a==fi||b==fi)?FIDA[fi]:L[i]);if(i==3||fine||R.bot&&i)break;const w=i%2?b:a,o=i%2?a:b,p=R.p(w),c=R.p(o);if(!p||!c)break;/* l'altra fa un passo indietro e si gode la scena */{const v=Math.atan2(c.pos.x-io.pos.x,c.pos.z-io.pos.z),[x,z]=R.libero(io.pos.x+Math.sin(v)*.95,io.pos.z+Math.cos(v)*.95,.22);if(c.pos.distanceTo(io.pos)<.85){c.meta=V(x,0,z);c.va=.8;c.gc='walk_female';await G.finche(()=>!c.meta,2.2);c.meta=null;c.vv=0}c.guarda=io;c.em='furba'}let fa=1;G.finche(()=>{if(G.basta)fine=1;return !fa},1e9);try{await R.sotto(w,{mosse:[caso([['tallone'],['spegni'],['raffica'],['illusione'],['raschia'],['vite'],['valanga'],['picchio'],['marcia']])[0],caso(['cometa','pressa','trono','zerbino'])].slice(0,i<2?2:1),solo:1,prima:0,dopo:0,lui:0});n++}finally{fa=0}c.em='sorriso';if(fine)break}}finally{if(!era&&R.p(altra)){const b0=G.buio;G.buio=1;await G.aspetta(.45);R.togli(altra);G.buio=b0||0}}return n}
+if(R.p(altra)?.scalzo||R.p(k)?.scalzo){if(!era)R.togli(altra);return 0}let fine=0,n=0;try{const K=a+b,TN=4;for(let i=0;i<=TN;i++){for(const w of[a,b])if(R.p(w))R.p(w).guarda=io;const fi=G.S.fid;await R.d(!i&&FIDA[fi]&&(a==fi||b==fi)?FIDA[fi]:estrai(K+(i==0?0:i==TN||fine?3:i%2?1:2),L[i==0?0:i==TN||fine?3:i%2?1:2]));if(i==TN||fine||R.bot&&i)break;const w=i%2?b:a,o=i%2?a:b,p=R.p(w),c=R.p(o);if(!p||!c)break;/* l'altra fa un passo indietro e si gode la scena */{const v=Math.atan2(c.pos.x-io.pos.x,c.pos.z-io.pos.z),[x,z]=R.libero(io.pos.x+Math.sin(v)*.95,io.pos.z+Math.cos(v)*.95,.22);if(c.pos.distanceTo(io.pos)<.85){c.meta=V(x,0,z);c.va=.8;c.gc='walk_female';await G.finche(()=>!c.meta,2.2);c.meta=null;c.vv=0}c.guarda=io;c.em='furba'}let fa=1;G.finche(()=>{if(G.basta)fine=1;return !fa},1e9);try{await R.sotto(w,{mosse:[estrai('lunga',LUNGHE),estrai('lunga',LUNGHE),estrai('finale',FINALI)],tifo:[0,1,1],tifo1:estrai('tifo'+o,TIFO[o]),tifo2:estrai('tifo'+o,TIFO[o]),solo:1,prima:0,dopo:0});n++}finally{fa=0}c.em='sorriso';if(fine){break}}}finally{if(!era&&R.p(altra)){const b0=G.buio;G.buio=1;await G.aspetta(.45);R.togli(altra);G.buio=b0||0}}return n}
 export async function insieme(R,k){const G=R.G,pic=G.sc<.3,a=k=='aera',L=pic?[['Scelgo io lo stile',stile],[a?'Un turno a testa con la mamma':'Un turno a testa con Aera',(R,k)=>aTurno(R,k,k=='aera'?'madre':'aera')],['Sotto quale scarpa?',monetina],['Salta la scarpa',salta],['Caccia alle monetine',tesoro],...(a?[['La sfilata di scarpe',sfilata],['Ripeti i miei passi',sequenza],['Il dado del destino',dado]]:[['Il timer dei biscotti',timer],['La lista della spesa',lista]]),['Un, due, tre… stella!',stella],['Indovina la mossa',indovina],['Un giro sulla scarpa',passeggiata],...(a?[]:[['Cerca l\'orecchino',orecchino]]),['Ti ricordi quando…',racconta]]:[['Sasso, carta, forbice',morra],...(a?[['Cuscinata!',cuscini]]:[['Cuciniamo insieme',cucina]]),['Karaoke',karaoke],...(a?[['La sfilata di scarpe',sfilata],['Ripeti i miei passi',sequenza],['Il dado del destino',dado]]:[['Il timer dei biscotti',timer],['La lista della spesa',lista]]),['Balliamo',ballo],['Un, due, tre… stella!',stella],...(a?[]:[['Cerca l\'orecchino',orecchino]]),['Ti ricordi quando…',racconta]];let i=0;for(;;){const s=await R.scegli([...L.slice(i,i+3).map((q,j)=>[q[0],i+j]),['Altro…','+'],['Niente','no']]);if(s=='no')return 0;if(s=='+'){i=i+3>=L.length?0:i+3;continue}await L[s][1](R,k);return 1}}
 export const SCALZO='Prima si mette le scarpe';
