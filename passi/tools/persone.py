@@ -1373,7 +1373,7 @@ def fai(id):
             elif lui:bermuda(s,'#5a6f8f');g=tee(s,'#c9583f',-.02,.024);calze(s,'#f6f3ec',s.N['L_Foot'][1]+.10);finisci(s,g,id,'retro',RETRO('#f3efe6','#4a4f5c'))
             else:bermuda(s,'#d9cdb8','tela');g=serafino(s,'#4f6a8a',giu=.03,largo=.014);finisci(s,g,id,'ginnica',dict(tomaia='#8a5a3c',suola='#f3efe6',sotto='#b5713f',soletta='#d9cdb8',mat='camoscio'))
         if t=='gonnina':
-            g=felpa(s,'#7a86a8',.045);gonna(s,hy+.070,.335,'#e9e1d0',pieghe_=22,largo=.050,w0=.017);calze(s,'#f6f3ec',s.N['L_Foot'][1]+.12);finisci(s,g,id,'balletto' if 0 else 'retro',RETRO('#e7b6c0','#c98a9a'))
+            g=felpa(s,'#7a86a8',.045);gonna(s,hy+.052,.317,'#e9e1d0',pieghe_=22,largo=.050,w0=.009);calze(s,'#f6f3ec',s.N['L_Foot'][1]+.12);finisci(s,g,id,'balletto' if 0 else 'retro',RETRO('#e7b6c0','#c98a9a'))
         if t=='capri':
             capri(s,'#1d1b22' if A_ else '#3a3240');g=zippata(s,'#b8323a' if A_ else '#e6dcc8','tela',giu=.03,largo=.022);finisci(s,g,id,'balletto',BALL('#1d1a20','#f3efe6','pelle_liscia') if A_ else BALL('#c9b08a','#f3efe6','camoscio'))
         if t=='retro':
@@ -1531,7 +1531,7 @@ def gente(id):
     if k=='gj':s=O(dict(RAG,gamba=1.04),'fc_dark');campana(s,B);g=serafino(s,A,giu=.055);z='retro',RETRO(S_,S_)
     if k=='gk':s=O(RAG,'fc_shibu');baggy(s,B,'felpa',largo=.94);g=strati2(s,L_,A,.0,.022);z='balletto',BALL(S_)
     if k=='gn':s=O(RAG,'fc_dark');pantaloncini(s,B);g=tee(s,A,.0,.024);calze(s,'#f6f3ec',s.N['L_Foot'][1]+.09);z='retro',RETRO(S_,S_)
-    if k=='go':s=O(dict(RAG,gamba=1.03),'fc_shibu');g=zippata(s,A,'tela',giu=.045,largo=.022);gonna(s,s.N['C_Hips'][1]+.070,.345,B,pieghe_=22,largo=.050,w0=.017);calze(s,'#f6f3ec',s.N['L_Foot'][1]+.12);z='retro',RETRO(S_,S_)
+    if k=='go':s=O(dict(RAG,gamba=1.03),'fc_shibu');g=zippata(s,A,'tela',giu=.045,largo=.022);gonna(s,s.N['C_Hips'][1]+.052,.327,B,pieghe_=22,largo=.050,w0=.009);calze(s,'#f6f3ec',s.N['L_Foot'][1]+.12);z='retro',RETRO(S_,S_)
     if k=='mo':s=O(RAM,'maleface');bermuda(s,B);g=tee(s,A,-.02,.026);calze(s,'#f6f3ec',s.N['L_Foot'][1]+.10);z='retro',RETRO(S_,S_)
     if k=='gm':s=O(dict(RAG,gamba=1.02),'female');capri(s,B);g=zippata(s,A,'tela',giu=.03,largo=.022);z='balletto',BALL(S_,'#f3efe6','pelle_liscia')
     if k=='mn':s=O(RAM,'maleface');baggy(s,B,largo=.98);g=strati2(s,L_,A,.0,.026);z='retro',RETRO(S_,S_)
