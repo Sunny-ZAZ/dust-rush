@@ -19,7 +19,7 @@ await R.d(`aera paura: Careful! Mom is crossing the room, and she never looks do
 madre dubbio: What are you two whispering about?`:`madre dubbio: Did I just step on a grape?
 aera risata: No, Mom! That was... a very soft bit of carpet!
 io sforzo: I am fine. I am a carpet.`)}
-await R.libere(2,'Provate il potere come volete',[
+await R.dispetto('aera');await R.libere(2,'Provate il potere come volete',[
 ['Sfida Aera: prova a prendermi!',async()=>{await R.d(`aera furba: You against my shoes? Oh, little brother. You are on.`);const k=await R.passi('aera',{apposta:1,s:18,t:'Aera ci prova apposta'});await R.d(k?`aera sforzo: Stand still! How are you so fast?
 io gioia: Small legs, big ideas!`:`aera gioia: Got you! One point for the shoes.
 io risata: Rematch. After I am round again.`)}],
@@ -100,7 +100,7 @@ io sforzo: It was me. Again.
 aera choc: Sorry! Really! That one was an accident!`)}const md=await R.scegli([['Passa di nascosto','f'],['Distrailo con un filo d\'erba','d'],['Fattelo amico','a']]);const c=R.animale('gatto',-391.5,410.6,{seme:4});if(md=='d'){await R.tempismo(3,'Muovi il filo d\'erba al momento giusto',{v:.6});await R.d(`io furba: Look at the grass, Biscotto. Very interesting grass.`)}if(md=='a'){await R.ritmo('Fai le fusa con lui',{n:12,bpm:88});await R.d(`io dolce: See? I am a friend. A very small, not edible friend.`)}let k=0;const vi=[[-393.2,409.2],[-391,410.8],[-393.6,411.4],[-396,409.6]];c.regia=()=>({x:vi[k%4][0],z:vi[k%4][1],v:.35});
 await R.furtivo([{b:c,via:vi,r:md=='f'?1.5:.8,ang:md=='f'?.5:.35}],-392.4,411.8,'Attraversa il giardino senza farti vedere dal gatto',{visto:'Biscotto ti ha annusato! Torna indietro'});
 await R.raccogli('stella',[[-392.0,412.1],[-391.6,411.6],[-392.8,412.4]],'Cerca fra l\'erba qualcosa che brilla',{nascosti:1});
-await R.d(`io gioia: Got it! Aera, I've got the ring! It fits me like a hula hoop!`);suono('miao');
+await R.dispetto('aera');await R.d(`io gioia: Got it! Aera, I've got the ring! It fits me like a hula hoop!`);suono('miao');
 await R.d(`io paura: Oh no. Nice kitty. Good kitty.
 aera choc: Run! Run to the door!`);c.regia=()=>({x:G.io.pos.x,z:G.io.pos.z,v:c.pos.distanceTo(G.io.pos)>.5?.62:.18});
 if(await R.scegli([['Scappa a piedi!','p'],['Salta sullo skateboard!','s']])=='s'){const y=(x,z)=>G.mondo.suolo(x,z)+.03;await R.viaggio('skate',[[-392.4,411.8],[-393.2,410.6],[-394.0,409.6],[-394.6,408.6],[-394.9,407.6]].map(([x,z])=>[x,z,y(x,z)]),{v:1.0,passo:.55,largo:.14})}else await R.guida([[-393.2,410.6],[-394.4,409.2],[-394.9,407.6]],'Scappa!',{piedi:1,r:.16,tempo:38,inizio:0});c.regia=()=>({x:-390,z:413,v:.6});
