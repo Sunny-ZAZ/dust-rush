@@ -52,3 +52,15 @@ body.pad .puntato{outline:4px solid #ffb53a!important;outline-offset:2px;box-sha
 #ui .occhio{position:absolute;right:18px;top:50%;width:50px;height:50px;margin-top:-25px;padding:0;border-radius:50%;background:#14201fa8;color:#fff8ec;display:grid;place-items:center;z-index:31;pointer-events:auto;cursor:pointer;touch-action:manipulation}#ui:has(.scelte.su) .occhio,#ui:has(.scelte[style*="flex"]) .occhio{top:84px;margin:0}
 #ui.pulita .occhio{opacity:.5}.pulita>.hud,.pulita>.sotto,.pulita>.avviso,.pulita>.barra,.pulita .ko{opacity:0!important}.pulita>.hud *,.pulita .ko *{pointer-events:none!important}.pulita .stop{opacity:.5}#ui.pulita .stop button{font-size:13px;padding:7px 12px}
 .tempo>span{display:block;margin-bottom:8px}.tempo>button{display:inline-block}
+
+.ko~.sotto,#ui:has(.ko) .sotto{bottom:25%}#ui:has(.ko) .resi{opacity:0}.tempo>.lascia{margin-left:10px;opacity:.75;font-size:14px;padding:8px 14px}
+
+/* vetro: tasti e frasi lasciano vedere il gioco. Si riempiono solo quando li tocchi */
+#ui .hud .tasto{background:#14201f42;box-shadow:inset 0 0 0 1.5px #fff8ec66;color:#fff8eceb;text-shadow:0 1px 3px #000c}#ui .hud .taglia{background:#1f6f7866;box-shadow:inset 0 0 0 1.5px #bfeef08c}#ui .hud .tasto:active,#ui .hud .tasto.su{background:#ffd796d9;color:#1c2f31;text-shadow:none}
+#ui .hud .tl,#ui .occhio,#ui .stop button{background:#14201f4d;box-shadow:inset 0 0 0 1.5px #fff8ec59;text-shadow:0 1px 3px #000c}#ui .occhio:hover,#ui .occhio:focus{background:#14201f66!important}#ui .hud .mini{opacity:.78}.hud.film .mini{opacity:0!important}
+#ui .scelte button,#ui .azioni button,#ui .azioni button:first-child{background:#14201f6b;color:#fff8ec;box-shadow:inset 0 0 0 1.5px #f6d9a8b3;text-shadow:0 1px 3px #000e,0 0 8px #0009}#ui .scelte button:hover,#ui .scelte button:active,#ui .azioni button:active{background:#f6d9a8d9;color:#1c2f31;text-shadow:none}#ui .scelte button{padding:9px 16px;min-height:44px;font-size:17px}.scelte{gap:8px}
+.sotto{padding:8px 46px;background:radial-gradient(closest-side,#0e171670,#0e171638 62%,#0e171600)}.obiettivo,.avviso{background:#14201f73;text-shadow:0 1px 3px #000c}.resi{background:#14201f59}
+/* l'occhio sta sotto il menu, le azioni in basso: niente sopra il protagonista ne' uno sull'altro */
+#ui .occhio,#ui:has(.scelte.su) .occhio,#ui:has(.scelte[style*="flex"]) .occhio{left:16px;right:auto;top:70px;margin:0;width:46px;height:46px}
+.azioni{bottom:12px;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:7px;width:max-content;max-width:calc(100% - 430px)}#ui .azioni button{font-size:14.5px;padding:6px 13px;min-height:42px;gap:7px}@media(max-width:700px){.azioni{max-width:calc(100% - 370px)}#ui .azioni button{white-space:normal}}
+#ui:has(.scelte.su) .hud .tasto,#ui:has(.scelte[style*="flex"]) .hud .tasto,#ui:has(.scelte.su) .dataH,#ui:has(.scelte[style*="flex"]) .dataH{opacity:0;pointer-events:none!important}
