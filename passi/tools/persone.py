@@ -1227,22 +1227,45 @@ def campana(s,col,mat='denim',gamba=.062,largo=.76):
     """stretti sulla coscia, si aprono dal ginocchio in giu' e cadono sulla scarpa"""
     baggy(s,col,mat,largo=largo,gamba=gamba)
 def numero(s,g,n,col,dietro=0,h=.115,y1=None):
-    """il numero cucito sulla maglia, a segmenti, steso sulla stoffa"""
-    v=g['V'];N=s.N;y1=y1 or N['C_UpperChest'][1]+(.02 if dietro else -.035);w=h*.52;sp=h*.17;SEG={'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgedc','7':'abc','8':'abcdefg','9':'abcdfg'};R=[]
-    R_={'a':(0,0,w,sp),'g':(0,(h-sp)/2,w,sp),'d':(0,h-sp,w,sp),'f':(0,0,sp,h/2),'b':(w-sp,0,sp,h/2),'e':(0,h/2,sp,h/2),'c':(w-sp,h/2,sp,h/2)};L=len(n)*w+(len(n)-1)*w*.35;se=1 if dietro else -1
-    X=v[:,2]*se>N['C_Chest'][2]*se;P=v[X]
+    """il numero stampato sulla maglia: ogni cifra un pezzo solo, angoli smussati, steso sulla stoffa liscia"""
+    v=g['V'];N=s.N;y1=y1 or N['C_UpperChest'][1]+(.02 if dietro else -.035);w=h*.56;SEG={'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgedc','7':'abc','8':'abcdefg','9':'abcdfg'}
+    C,Q,k=18,36,6;se=1 if dietro else -1;P=v[v[:,2]*se>N['C_Chest'][2]*se]
+    R_={'a':(0,C,0,k),'g':(0,C,(Q-k)//2,(Q+k)//2),'d':(0,C,Q-k,Q),'f':(0,k,0,Q//2+k//2),'b':(C-k,C,0,Q//2+k//2),'e':(0,k,Q//2-k//2,Q),'c':(C-k,C,Q//2-k//2,Q)}
+    st=[w*(.45 if c=='1' else 1) for c in n];L=sum(st)+(len(n)-1)*w*.22
     def z(x,y):
-        d=(P[:,0]-x)**2+(P[:,1]-y)**2;k=np.argsort(d)[:10];return float(np.max(P[k,2]*se)*se*.7+np.mean(P[k,2])*.3)+se*.0045
+        d=(P[:,0]-x)**2+(P[:,1]-y)**2;e=np.exp(-d/(2*.011**2))*(d<.033**2)
+        m=float((P[:,2]*e).sum()/max(e.sum(),1e-12));q=P[d<max(.012**2,np.partition(d,4)[4]),2]*se
+        return max(m*se,float(q.max())-.001)*se+se*.0120
+    px=-L/2
     for i,c in enumerate(n):
-        for q in SEG[c]:
-            x0,d0,a,b=R_[q];x0+=-L/2+i*w*1.35;nx=max(2,int(a/.008));ny=max(2,int(b/.008));V=[];F=[]
-            for j in range(ny+1):
-                for m in range(nx+1):x=(x0+a*m/nx)*se;y=y1-d0-b*j/ny;V.append([x,y,z(x,y)+se*.0004*(ord(q)%3)])
-            for j in range(ny):
-                for m in range(nx):o=j*(nx+1)+m;F+=[[o,o+1,o+nx+1],[o+1,o+nx+2,o+nx+1]]
-            V=np.array(V);F=np.array(F)
-            if normali(V,F)[:,2].mean()*se<0:F=F[:,::-1]
-            V,F,w_=orlo(V,F,[{'C_UpperChest':1}]*len(V),.005);s.add('tela',col,V,F,s.pesa(V))
+        M=np.zeros((Q,C),bool)
+        for q in SEG[c]:a,b,u,t=R_[q];M[u:t,a:b]=1
+        if c=='1':M=M[:,C-k-2:].copy();M[:,:2]=0;M[3:8,0:2]=1
+        nq=M.shape[1];cx,cy=w/C,h/Q;ID={};V=[];F=[]
+        def vt(a,b):
+            if (a,b) not in ID:
+                ID[a,b]=len(V);x=(px+a*cx)*se;y=y1-b*cy;V.append([x,y,0])
+            return ID[a,b]
+        # angoli esterni smussati
+        for b in range(Q):
+            for a in range(nq):
+                if not M[b,a]:continue
+                o,e_,f,g_=vt(a,b),vt(a+1,b),vt(a,b+1),vt(a+1,b+1)
+                su=b==0 or not M[b-1,a];gi=b==Q-1 or not M[b+1,a];si=a==0 or not M[b,a-1];de=a==nq-1 or not M[b,a+1]
+                if su and si:F+=[[e_,g_,f]]
+                elif su and de:F+=[[o,g_,f]]
+                elif gi and si:F+=[[o,e_,g_]]
+                elif gi and de:F+=[[o,e_,f]]
+                else:F+=[[o,e_,f],[e_,g_,f]]
+        F=np.array(F);us=np.unique(F);mp=-np.ones(len(V),int);mp[us]=range(len(us));V=np.array(V)[us];F=mp[F]
+        Z=np.array([z(x,y) for x,y,_ in V])
+        for _ in range(6):# la stampa e' liscia anche dove la stoffa ha le grinze
+            T=Z.copy();k_=np.ones(len(Z))
+            for a,b in np.vstack([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]):T[a]+=Z[b];T[b]+=Z[a];k_[a]+=1;k_[b]+=1
+            T/=k_;Z=np.maximum(T*se,Z*se-.0006)*se
+        V[:,2]=Z
+        if normali(V,F)[:,2].mean()*se<0:F=F[:,::-1]
+        V,F,w_=orlo(V,F,[{'C_UpperChest':1}]*len(V),.004);s.add('tela',col,V,F,s.pesa(V));px+=st[i]+w*.22
 def ginocchiere(s,col):
     """fascia imbottita attorno al ginocchio"""
     k=s.gin=s.N['L_LowerLeg'][1];s.capo(lambda p,b:abs(p[1]-k)<.11 and 'Leg' in b,lambda p,b:.004+.010*max(0,1-((p[1]-k)/.06)**2)*(1.25 if p[2]<s.N['L_LowerLeg'][2] else .6),3,'costina',col,1,(.0006,70),.003,dritto=(k+.075,-(k-.075)))
