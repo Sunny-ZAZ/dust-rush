@@ -470,8 +470,11 @@ class Persona:
                 def campo(P):
                     f_=(A-P[:,2])/(A-Bz);h_=P[:,1]-(y0+np.array([alza(float(x)) for x in f_]));lt=np.abs(P[:,0]-np.interp(f_,FS,LX.mean(1)))/(W*.5);tk=T['taglio'];l_=np.interp(f_,[0,.10,.30,.52,.66],[tk[0],tk[0]*.96,tk[1],tk[1]*.92,tk[1]]);fp=tk[2]+.10*np.clip(lt,0,1.1)**2*-1
                     return np.maximum(l_-h_,(f_-fp)*.235)
-                V1,F1,_,_=taglia(V,F,campo(V),0);V1=filo_(V1,F1,14);V1=liscia(V1,F1,2,.4);V1=filo_(V1,F1,6);s.calzature[-1]=(q,albero(V1,F1),np.where(campo(V1[F1].mean(1))>.004,72*7,0)[:,None],V1,pw,alto,False)
+                V1,F1,_,_=taglia(V,F,campo(V),0);V1=filo_(V1,F1,14);V1=liscia(V1,F1,2,.4);V1=filo_(V1,F1,10)
+                V1,filo9=scollatura(V1,F1,campo,piede,mm)
+                s.calzature[-1]=(q,albero(V1,F1),np.where(campo(V1[F1].mean(1))>.004,72*7,0)[:,None],V1,pw,alto,False)
             V2,F2,w2=orlo(V1,F1,pw(V1,1),.004);s.add(c.get('mat','cuoio'),c['tomaia'],V2,F2,w2)
+            if T.get('taglio'):s.tubo(c.get('mat','cuoio'),c['tomaia'],filo9,.0012,k=7,chiuso=True,w=[x_ for x_ in pw(filo9,1) for _ in range(7)])
             at=lambda j,i:S[int(round(np.clip(j,0,nv)))*n+int(round(i))%n]
             nS=normali(S,F);no=lambda j,i:nS[int(round(np.clip(j,0,nv)))*n+int(round(i))%n]
             pu=lambda j,i,e:at(j,i)+no(j,i)*e
@@ -964,6 +967,33 @@ def cappuccio(s,col,mat='felpa'):
 def colletto(s,g,col,mat='costina',r=.056,h=.013):
     N=s.N;c=N['C_Neck']+np.array([0,.002,.004]);k=s.o['grosso']*lerp(1,s.o.get('collog',1),.6);P=[c+np.array([math.sin(a)*r*k,.006+.018*math.cos(a),math.cos(a)*r*.98*k]) for a in np.linspace(0,2*math.pi,41)[:-1]];s.tubo(mat,col,P,h/2,k=8,chiuso=True,piatto=1.5,w={'C_UpperChest':.6,'C_Neck':.4})
 via_long=None
+def scollatura(V,F,campo,piede,mm):
+    """il bordo delle decollete' aderisce al piede con una curva morbida; il fondo resta cucito alla suola"""
+    An=[r for r in anelli(F) if len(r)>=30];c0=campo(V);su=min(An,key=lambda r:np.abs(c0[r]).mean());giu=np.array([i for r in anelli(F) if r is not su for i in r if c0[i]>.004],int);V=V.copy();V0=V.copy()
+    k=1-ss(.002,.026,c0)
+    if len(giu):      # vicino alla suola non si muove niente
+        kd=KDTree(len(giu))
+        for j,i in enumerate(giu):kd.insert(tuple(V0[i]),j)
+        kd.balance();vic=np.array([kd.find(tuple(p))[2] for p in V0])
+    else:vic=np.full(len(V),1.)
+    lib=ss(.001,.010,vic);D=np.zeros_like(V)
+    for i in range(len(V)):
+        if k[i]*lib[i]<.02:continue
+        d=dista(piede,V[i],.03)
+        if d is not None:D[i]=(d[1]+d[2]*mm*.62-V[i])*k[i];D[i,1]*=.15
+    V=V+liscia(D,F,4,.5)*lib[:,None];P=V[su];Q=np.vstack([P,P[:1]]);l=np.r_[0,np.cumsum(np.linalg.norm(np.diff(Q,axis=0),axis=1))];t=np.linspace(0,l[-1],161)[:-1];C=np.array([np.interp(t,l,Q[:,j]) for j in range(3)]).T
+    for _ in range(14):C=C*.5+(np.roll(C,1,0)+np.roll(C,-1,0))*.25
+    C,_=sposta(C,piede,mm*.6,1,.03)
+    for _ in range(6):C=C*.5+(np.roll(C,1,0)+np.roll(C,-1,0))*.25
+    V[su]=np.array([np.interp(l[:-1],np.r_[t,l[-1]],np.r_[C[:,j],C[:1,j]]) for j in range(3)]).T;bo=V[su].copy()
+    for _ in range(5):V=V+(liscia(V,F,1,.5)-V)*(lib*np.clip(k*1.6,0,1))[:,None];V[su]=bo
+    X,_=sposta(V,piede,mm*.6,1,.03);V=V+(X-V)*lib[:,None];V[su]=bo
+    fe=set(su);usa=np.unique(F)      # niente puntine: nessun punto della tomaia supera il filo della scollatura
+    for i in usa:
+        if i in fe:continue
+        dd=np.linalg.norm((C-V[i])*[1,.5,1],axis=1);j=int(np.argmin(dd))
+        if dd[j]<.012 and V[i,1]>C[j,1]-.0006:V[i]=[lerp(V[i,0],C[j,0],.6),C[j,1]-.0008,V[i,2]]
+    return V,C
 def filo_(V,F,giri):
     """liscia solo i bordi aperti, lungo il loro filo: niente seghetto"""
     V=V.copy()
