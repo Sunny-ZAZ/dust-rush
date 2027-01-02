@@ -1,13 +1,13 @@
 // Il calpestamento: chi schiaccia resta dritto, sposta il peso, guarda sotto; il piede segue una curva continua e non attraversa mai chi c'e' sotto
 import {T,V,cl,lerp,damp,ss,PI,posa} from './base.js';
-const m4=new T.Matrix4();
+import {colpo as colpoA} from './fumetto.js';const m4=new T.Matrix4();
 /** quanto e' corto l'avampiede: col tacco il piede inclinato copre meno terreno */
 export const corto=p=>p.H.corto_??=(()=>{const d=(p.B.L_Foot.userData.a.z-p.B.L_ToeBase.userData.a.z)/.1106;return d<.97?Math.max(.75,d):1})();
 /** dove poggia il tacco (dietro la caviglia) e se e' un tacco vero, staccato dalla pianta: si legge dalla scarpa */
 export const tacco=p=>p.H.tacco_??=(()=>{const A=p.B.L_Foot.userData.a,Z=[];for(const g of p.H.G){const q=g.attributes.position;for(let k=0;k<q.count;k++)if(Math.abs(q.getX(k)-A.x)<.07&&q.getY(k)<-p.alza+.010&&q.getZ(k)>A.z-.11)Z.push(q.getZ(k)-A.z)}if(Z.length<4)return{z:.02,alto:0,l:.05};Z.sort((a,b)=>b-a);let i=1;while(i<Z.length&&Z[i-1]-Z[i]<.016)i++;const l=Z[0]-Z[i-1],alto=i<Z.length&&l<.075&&p.alza>.02;return{z:alto?Z[0]-l/2:Z[0]-.032,alto:alto?1:0,l}})();
 export class Piede{constructor(p,lato='R'){if(p.bimbo)throw Error('solo adulti');this.p=p;this.l=lato;this.h=0;this.inc=0;this.tor=0;this.k=0;this.kv=0;this.peso=.2;this.vh=this.vi=this.vt=this.vp=0;this.gesto='idle_subtle';this.dev=V();this.lx=this.vx=0;this.t=0;/* mete */this.M={h:0,inc:0,tor:0,peso:.2,vel:7};/* le mosse: piede avanti (av) e altra gamba su (altro), braccia aperte, busto indietro */this.av=this.altro=this.braccia=this.busto=0;this.va=this.vo=this.vb=this.vs=0;this.ur=0;this.vur=0;/* perno: 0 gira sulla pianta, 1 gira sul tacco, che sta sopra di lui */this.per=this.vq=0;this.zt=tacco(p).z}
 /** il contraccolpo: il bacino cede e risale */
-colpo(k){this.vur+=.42*k}
+colpo(k){this.vur+=.42*k;colpoA(this,k)}
 /** mette la persona in modo che la suola cada proprio su P */
 piazza(P,yaw){this.P=P.clone();this.yaw=yaw;const p=this.p,f=V(Math.sin(yaw),0,Math.cos(yaw)),d=V(f.z,0,-f.x),x=this.l=='L'?1:-1,a=p.B[this.l+'_UpperLeg'].userData.a.x;const sx=Math.abs(a)*p.scala*1.05;this.largo=sx;/* sul davanti del corpo la gamba destra sta a −d */p.pos.copy(P).addScaledVector(f,-.235*p.scala).addScaledVector(d,-x*sx);p.pos.y=P.y;p.yaw=yaw;this.f=f;this.d=d;this.x=x;const o=x*-1;this.fermo=p.pos.clone().addScaledVector(d,o*sx*1.02).addScaledVector(f,-.045)}
 /** la caviglia che porta il centro della suola in P ad altezza h */

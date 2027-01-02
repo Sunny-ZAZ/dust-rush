@@ -3,7 +3,7 @@ import {T,V} from './base.js';import {netto} from './anime.js';
 const C=T.ShaderChunk;let a=C.lights_fragment_begin;const da='directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowIntensity, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] ) : 1.0;';
 if(!a.includes(da))throw Error('ombre: versione di three diversa');
 C.lights_fragment_begin=a.replace(da,`#if UNROLLED_LOOP_INDEX == 0 && NUM_DIR_LIGHT_SHADOWS > 1
-if(receiveShadow){vec3 o0=vDirectionalShadowCoord[0].xyz;vec2 b0=abs(o0.xy-.5);float q0=smoothstep(.5,.44,max(b0.x,b0.y));DirectionalLightShadow s1=directionalLightShadows[1];vec4 c1=vDirectionalShadowCoord[1];float g0=getShadow(directionalShadowMap[0],directionalLightShadow.shadowMapSize,1.,directionalLightShadow.shadowBias,directionalLightShadow.shadowRadius,vDirectionalShadowCoord[0]);float g1=getShadow(directionalShadowMap[1],s1.shadowMapSize,1.,s1.shadowBias,s1.shadowRadius,c1);directLight.color*=smoothstep(.40,.60,mix(g1,min(g0,1.),q0));}
+if(receiveShadow){vec3 o0=vDirectionalShadowCoord[0].xyz;vec2 b0=abs(o0.xy-.5);float q0=smoothstep(.5,.44,max(b0.x,b0.y));DirectionalLightShadow s1=directionalLightShadows[1];vec4 c1=vDirectionalShadowCoord[1];float g0=getShadow(directionalShadowMap[0],directionalLightShadow.shadowMapSize,1.,directionalLightShadow.shadowBias,directionalLightShadow.shadowRadius,vDirectionalShadowCoord[0]);float g1=getShadow(directionalShadowMap[1],s1.shadowMapSize,1.,s1.shadowBias,s1.shadowRadius,c1);directLight.color*=smoothstep(.22,.78,mix(g1,min(g0,1.),q0));}
 #else
 ${da}
 #endif`);
