@@ -67,3 +67,5 @@ body.pad .puntato{outline:4px solid #ffb53a!important;outline-offset:2px;box-sha
 
 .amico .ric{opacity:.85;font-style:italic}
 .scelte.su:has(button:nth-child(7)){display:grid;grid-template-columns:1fr 1fr;width:min(470px,62vw);gap:8px}.scelte:has(button:nth-child(7)) button{font-size:14px;padding:9px 12px;line-height:1.2}
+
+.stop.resa{top:68px}#ui .stop.resa button{font-size:14px;padding:8px 14px}
