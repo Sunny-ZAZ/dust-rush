@@ -42,7 +42,7 @@ def raccogli():
     R={}
     def m(w,t,emo=None,fonte='',ch=None):
         t=t.strip();R.setdefault(firma(w,t),[w,*tono(w,t,emo,fonte,ch),t])
-    for f in ['palestre.js','partite.js','missioni23.js','uscite.js','cap12.js','cap34.js','secondarie.js','feste.js','legami.js','telefono.js','vita.js','famiglia.js','bimbi.js']:
+    for f in ['palestre.js','partite.js','missioni23.js','uscite.js','missioni25.js','cap12.js','cap34.js','secondarie.js','feste.js','legami.js','telefono.js','vita.js','famiglia.js','bimbi.js']:
         s=open('src/'+f).read()
         for a in re.finditer(r"(?:^|`)\s*(%s)(?: (\w+))?: ([^`\n]+)"%K,s,re.M):m(a[1],a[3],a[2],f)
         for a in re.finditer(r"'((?:%s)(?: \w+)?: (?:[^'\\]|\\.)+)'"%K,s):
