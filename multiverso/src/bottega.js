@@ -1,0 +1,13 @@
+// Attrezzi comuni per costruire: scatole smussate, torniti, cuscini; tutto si fonde per materiale e lascia scatole solide
+import {T,V,rng,PI,TAU} from './base.js';import {stoffa} from './materia.js';import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';import {ossatura} from './ossa.js';
+export const bottega=(seme=77)=>{const G=new T.Group(),MU=[],L=new Map(),r=rng(seme),q=new T.Quaternion(),e=new T.Euler();
+const M=(k,c,o={})=>stoffa(k,c,{mondo:1,...o});
+const add=(g,m)=>{if(g.index)g=g.toNonIndexed();/* un solo numero sbagliato spegnerebbe tutta la stanza */for(const k of['position','normal']){const a=g.attributes[k].array;for(let i=0;i<a.length;i++)if(!(Math.abs(a[i])<1e5))a[i]=k=='normal'&&i%3==1?1:0}{const a=g.attributes.normal.array;for(let i=0;i<a.length;i+=3)if(a[i]*a[i]+a[i+1]*a[i+1]+a[i+2]*a[i+2]<.01){a[i]=0;a[i+1]=1;a[i+2]=0}}for(const k of Object.keys(g.attributes))if(k!='position'&&k!='normal')g.deleteAttribute(k);if(!L.has(m))L.set(m,[]);L.get(m).push(g)};
+const met=(g,x,y,z,ry=0,rx=0,rz=0)=>g.applyMatrix4(new T.Matrix4().compose(V(x,y,z),q.setFromEuler(e.set(rx,ry,rz,'YXZ')),V(1,1,1)));
+const solido=(x,y,z,w,h,d,ry=0)=>MU.push({x,y,z,w:w/2,h:h/2,d:d/2,ry,c:Math.cos(ry),s:Math.sin(ry)});
+const box=(m,x,y,z,w,h,d,o={})=>{add(met(o.n===0||(o.n==1&&o.r<.004)?new T.BoxGeometry(w,h,d):new RoundedBoxGeometry(w,h,d,Math.min(o.n||2,2),Math.min(o.r??.008,w/2.01,h/2.01,d/2.01)),x,y,z,o.ry,o.rx,o.rz),m);if(o.s!==0)solido(x,y,z,w,h,d,o.ry||0)};
+const cil=(m,x,y,z,a,b,h,o={})=>{add(met(new T.CylinderGeometry(a,b,h,o.n||28,o.k||1),x,y,z,o.ry,o.rx,o.rz),m);if(o.s!==0)solido(x,y,z,Math.max(a,b)*1.75,h,Math.max(a,b)*1.75)};
+const tor=(m,P,x,y,z,n=40,o={})=>{add(met(new T.LatheGeometry(P.map(p=>new T.Vector2(...p)),n),x,y,z,o.ry,o.rx),m);if(o.s)solido(x,y+o.s[1]/2,z,o.s[0],o.s[1],o.s[0])};
+/* cuscino: gonfio al centro, cucito ai bordi */const cus=(m,x,y,z,w,h,d,o={})=>{const g=new T.BoxGeometry(w,h,d,Math.min(12,Math.ceil(w/.05)+2),4,Math.min(12,Math.ceil(d/.05)+2)),a=g.attributes.position;for(let i=0;i<a.count;i++){const u=a.getX(i)/w*2,v=a.getZ(i)/d*2,k=a.getY(i)/h*2,f=Math.pow(Math.max(0,(1-u**4)*(1-v**4)),.45);a.setY(i,k*h/2*(.35+.75*f)+.004*Math.sin(u*9+v*5)*f);const c=Math.pow(Math.max(Math.abs(u),Math.abs(v)),6)*.05*(1-Math.abs(k));a.setX(i,a.getX(i)*(1-(1-f)*.03+c*.5));a.setZ(i,a.getZ(i)*(1-(1-f)*.03+c*.5))}g.computeVertexNormals();add(met(g,x,y,z,o.ry,o.rx,o.rz),m);if(o.s!==0)solido(x,y,z,w,h,d,o.ry||0)};
+const fine=alt=>{const ossa=ossatura(G,L,alt);L.clear();return{G,MU,ossa}};
+return{G,MU,r,M,add,met,solido,box,cil,tor,cus,fine}};
