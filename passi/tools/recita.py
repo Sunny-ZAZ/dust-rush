@@ -49,7 +49,7 @@ if __name__=='__main__':
             q_,_,x=max(P_,key=lambda z:z[:2]);d=len(x)/SR;print(w,i,t,'voto',round(float(q_),2),round(d,2),flush=True);k=int(.12*SR);x[-k:]*=np.linspace(1,0,k)
         else:
          for s in range(4):
-            x,ok=genera(w,t,h,s+sum(map(ord,i)));x=rifila(x);d=len(x)/SR
+            x,ok=genera(w,t,h,s+int(os.environ.get('SEME',0))+sum(map(ord,i)));x=rifila(x);d=len(x)/SR
             if ok and d>nudo*.032 and d<2.2+nudo*.115:break   # troppo corta o infinita: un'altra prova
         x=x/max(.05,np.sqrt(np.mean(x[np.abs(x)>.01]**2)) if (np.abs(x)>.01).any() else 1)*.13;x=np.tanh(x*1.05)
         subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-codec:a','libmp3lame','-b:a',os.environ.get('BR','40k'),f],input=x.astype('<f4').tobytes(),check=True);R[i]=round(d,2);tot+=d;json.dump(R,open(D,'w'))
