@@ -8,7 +8,7 @@ def firma(w,t):
     while h:o=d[h%36]+o;h//=36
     return o or '0'
 F=json.load(open('src/frasi.json'));K='|'.join(set('io aera madre kaya mirel juno sena theo prof elda bruno iris lena bea rox tilde voce lei lui bimbo'.split())|set(F))
-CRUDI={'palestre.js','famiglia.js'};FREDDE={'mirel','rox','sena','prof','elda','madre','alte','sere','vera'};SPACCONE={'juno','lena','bea','aera','dafne','nives','buffa','prep'};DOLCI={'kaya','tilde','greta','curi'}
+CRUDI={'palestre.js','partite.js','famiglia.js'};FREDDE={'mirel','rox','sena','prof','elda','madre','alte','sere','vera'};SPACCONE={'juno','lena','bea','aera','dafne','nives','buffa','prep'};DOLCI={'kaya','tilde','greta','curi'}
 # chiavi di frasi.json: crudeli a voce piena, crudeli indifferenti, tenere, spaventate
 C=set('c i w e u z q1 k1 kp v o k0 k2 t h mk mn ma ms p a y f b l'.split());I=set('q0 q2 x_ignora'.split());SCUSA=set('q n'.split())
 def tono(w,t,emo,fonte,chiave):
@@ -42,7 +42,7 @@ def raccogli():
     R={}
     def m(w,t,emo=None,fonte='',ch=None):
         t=t.strip();R.setdefault(firma(w,t),[w,*tono(w,t,emo,fonte,ch),t])
-    for f in ['palestre.js','cap12.js','cap34.js','secondarie.js','feste.js','legami.js','telefono.js','vita.js','famiglia.js','bimbi.js']:
+    for f in ['palestre.js','partite.js','cap12.js','cap34.js','secondarie.js','feste.js','legami.js','telefono.js','vita.js','famiglia.js','bimbi.js']:
         s=open('src/'+f).read()
         for a in re.finditer(r"(?:^|`)\s*(%s)(?: (\w+))?: ([^`\n]+)"%K,s,re.M):m(a[1],a[3],a[2],f)
         for a in re.finditer(r"'((?:%s)(?: \w+)?: (?:[^'\\]|\\.)+)'"%K,s):

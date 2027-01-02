@@ -1,5 +1,5 @@
 // Finire sotto una scarpa, ognuna a modo suo: chi pesta come su un trampolino, chi timbra, chi scivola, chi cammina e non se ne accorge. Sempre buffo, sempre con le scarpe, mai i bambini, mai gli uomini
-import {TAU,T,V,PI,cl,lerp,ss,damp,posa,dura,passo} from './base.js';import {suono} from './suoni.js';import {Piede,tacco,corto} from './calpesta.js';import {PIC} from './gioco.js';import FR from './frasi.json';
+import {TAU,T,V,PI,cl,lerp,ss,damp,posa,dura,passo} from './base.js';import {suono} from './suoni.js';import {Piede,tacco,corto} from './calpesta.js';import {PIC} from './gioco.js';import FR from './frasi.json';import {MOSSE23,NOMI23,LARGHE23,DI_CHI} from './mosse23.js';
 /* otto caratteri fra la gente per strada, dalla piu' gentile alla piu' prepotente */
 export const CAR=['gent','prem','buffa','sbad','alte','prep','curi','sere'];
 export const chiave=p=>FR[p.chi]&&p.chi!='io'?p.chi:p.uomo?'lui':CAR[Math.abs(p.dati?.n??p.gente?.n??0)%8];
@@ -73,7 +73,8 @@ for(const L of Object.values(SPORT))LIBERE.push(...L);for(const m of['v_muro','v
 /** un salto vero: si piega, stacca coi due piedi, e ricade tutta li' */
 const salto=async(c,H,k=1,o={})=>{const K=c.K,G=c.G,T1=.20,V0=Math.sqrt(2*9.8*H),T2=2*V0/9.8,t0=G.t;let f=0;c.M.min=c.TK*.34;c.M.h=Math.min(c.M.h,.10);c.M.inc=0;c.M.vel=16;await G.finche(()=>{const t=G.t-t0;if(t<T1){K.acc=.10*ss(0,T1,t);return false}if(!f){f=1;c.M.alto=o.alto||0;c.M.h=c.TK*.34;c.M.altro=0;suono('vento',.5);G.io.em='paura'}const u=t-T1;K.acc=.10*(1-ss(0,.10,u));K.sal=Math.max(0,V0*u-4.9*u*u);return u>=T2},T1+T2+.3);K.sal=0;c.M.alto=0;c.M.peso=1;K.colpo(1.7*k);G.scossa=Math.min(1,.8*k);G.ferma_=.085;suono('gigante',1);suono('squash',1.2*k);G.luogo.ossa?.colpo(c.P,.8*k,3);sbuffo(G,c.P,1);briciole(G,c.P,1);c.st.danno+=1.5*k;const t1=G.t;await G.finche(()=>{const t=G.t-t1;K.acc=.12*Math.sin(Math.min(1,t/.34)*PI);return t>.34},.5);K.acc=0};
 /** le mosse. c: {K,M,st,att,su,giu} */
-const MOSSE={
+for(const k in DI_CHI){(NUOVE[k]??=[...NUOVE.prep.slice(0,6)]).push(...DI_CHI[k])}CATTIVE.push(...NOMI23);for(const m of LARGHE23)LARGHE.add(m);
+const MOSSE={...MOSSE23((...a)=>salto(...a)),
 /* ---- 2027: piu' peso, piu' botti, piu' faccia tosta ---- */
 martello:async c=>{/* pianta un chiodo: ogni colpo piu' alto e piu' pesante */c.lei.em='furba';for(let i=0;i<5;i++){c.su(.045+i*.022,.02+i*.012,9);c.M.busto=.02*i;await c.att(.34+i*.03);c.M.busto=-.04;await c.giu(12+i*2.4,.8+i*.05);await c.att(.16)}c.M.busto=0;c.st.danno+=6;for(const t of[.10,-.10,0]){c.M.tor=t;suono('gomma',.35);await c.att(.22)}c.lei.em='risata';await c.att(.9)},
 terremoto:async c=>{/* gli batte i piedi tutt'intorno, lui salta a ogni botto, e poi arriva quello vero */c.lei.em='furba';for(const[x,a]of[[.125,0],[.02,.19],[.118,-.05],[-.03,.20]]){c.M.min=c.TK*1.2;c.M.lx=x;c.M.av=a;c.M.h=.10;c.M.vel=10;c.M.braccia=.25;c.M.peso=0;await c.att(.34);c.M.min=0;c.M.h=0;c.M.inc=0;c.M.vel=18;await c.att(.13);c.botto();await c.att(.30);c.M.min=c.TK*1.2;c.M.h=.09;await c.att(.12)}c.M.lx=0;c.M.av=0;c.M.braccia=0;c.su(.19,.10,7);c.G.io.em='paura';await c.att(.85);await c.giu(20,1);c.st.danno+=5;c.lei.em='risata';await c.att(1.3)},

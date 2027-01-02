@@ -7,7 +7,7 @@ def firma(w,t):
     while h:o=d[h%36]+o;h//=36
     return o or '0'
 K='io aera madre kaya mirel juno sena theo prof elda bruno iris lena bea rox tilde voce lei lui bimbo'.split();R={}
-for f in ['src/cap12.js','src/cap34.js','src/secondarie.js','src/feste.js','src/legami.js','src/telefono.js','src/vita.js','src/famiglia.js','src/bimbi.js','src/palestre.js']:
+for f in ['src/cap12.js','src/cap34.js','src/secondarie.js','src/feste.js','src/legami.js','src/telefono.js','src/vita.js','src/famiglia.js','src/bimbi.js','src/palestre.js','src/partite.js']:
     s=open(f).read()
     for m in re.finditer(r"(?:^|`)\s*(%s)(?: \w+)?: ([^`\n]+)"%'|'.join(K),s,re.M):R[firma(m[1],m[2].strip())]=[m[1],m[2].strip()]
     for m in re.finditer(r"'(%s): ((?:[^'\\]|\\.)+)'"%'|'.join(K),s):t=m[2].replace("\\'","'");R[firma(m[1],t)]=[m[1],t]
