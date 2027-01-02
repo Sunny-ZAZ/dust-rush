@@ -24,6 +24,14 @@ def genera(w,t,caldo=.8,seme=0):
         G.append(y);x=emb.run(None,{'input_ids':np.array([[y]],np.int64)})[0];L+=1;pos=np.array([[L-1]])
         for (kk,_),v in zip(KV,r[1:]):P[kk]=v
     finito=i<mx-1;S=np.array([[z for z in G[1:] if z<6561]+[4299]*3],np.int64);w_=dec.run(None,dict(speech_tokens=np.concatenate((c[1],S),1),speaker_embeddings=c[2],speaker_features=c[3]))[0].squeeze();return w_.astype(np.float32),finito
+def naturale(x,t):
+    """quanto somiglia a una risata vera: 2-7 colpetti ravvicinati (circa cinque al secondo), irregolari, che si spengono"""
+    d=len(x)/SR;e=np.sqrt(np.convolve(x*x,np.ones(960)/960,'same'))[::240];M=e.max()+1e-9;pk=[i for i in range(2,len(e)-2) if e[i]==e[max(0,i-6):i+7].max() and e[i]>.18*M];g=np.diff(pk)/100
+    a,b=(.75,1.7) if 'laugh' in t else (.45,1.05);v=-4*max(0,a-d,d-b)
+    if len(pk)<2:return v-3
+    v+=1.5*np.mean((g>.11)&(g<.30))-1.2*(g.max()>.45);v+=.8*min(1,max(0,(e[pk[0]]+e[pk[1]])/2-e[pk[-1]])/M*2)
+    if len(g)>2:v-=1.0*(g.std()/g.mean()<.06)
+    return v-.5*(len(pk)>8)
 def rifila(x):
     e=np.sqrt(np.convolve(x*x,np.ones(480)/480,'same'));w=np.where(e>.006)[0]
     return x[max(0,w[0]-700):w[-1]+2400] if len(w) else x
@@ -33,7 +41,14 @@ if __name__=='__main__':
         f=f'{O}/{i}.mp3'
         if os.path.exists(f) and i in FATTE:continue
         w,t,h=v[:3];nudo=len([c for c in t if c.isalpha()])
-        for s in range(4):
+        if len(v)>3 and not v[3]:# risata sola: otto prove, si tiene la piu' vera
+            P_=[]
+            for s in range(8):
+                x,ok=genera(w,t,h,s*7+sum(map(ord,i)));x=rifila(x);P_.append((naturale(x,t)-(0 if ok else 9),s,x))
+                if P_[-1][0]>2.1:break
+            q_,_,x=max(P_,key=lambda z:z[:2]);d=len(x)/SR;print(w,i,t,'voto',round(float(q_),2),round(d,2),flush=True);k=int(.12*SR);x[-k:]*=np.linspace(1,0,k)
+        else:
+         for s in range(4):
             x,ok=genera(w,t,h,s+sum(map(ord,i)));x=rifila(x);d=len(x)/SR
             if ok and d>nudo*.032 and d<2.2+nudo*.115:break   # troppo corta o infinita: un'altra prova
         x=x/max(.05,np.sqrt(np.mean(x[np.abs(x)>.01]**2)) if (np.abs(x)>.01).any() else 1)*.13;x=np.tanh(x*1.05)

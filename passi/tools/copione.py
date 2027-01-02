@@ -16,28 +16,28 @@ def tono(w,t,emo,fonte,chiave):
     if w=='bimbo':return t,.7
     if w=='io':
         if chiave or emo in('paura','choc','sforzo'):return ('[fear] ' if r<55 else '[gasp] ' if r<80 else '[groan] ')+t,.85
-        return {'risata':'[laugh] ','gioia':'[happy] ','triste':'[sigh] ','sollievo':'[sigh] ','sorpresa':'[surprised] ','sospiro':'[sigh] '}.get(emo,'')+t,.75
+        return {'risata':'[chuckle] ','gioia':'[happy] ','triste':'[sigh] ','sollievo':'[sigh] ','sorpresa':'[surprised] ','sospiro':'[sigh] '}.get(emo,'')+t,.75
     if chiave in SCUSA:return ('[gasp] ' if r<70 else '[surprised] ')+t,.75
     if chiave in I:return ('[sigh] ' if r<45 else '')+t,.6
     if cr:
         gia=re.match(r'(ha|hee|aww|ew|ugh|oh)\b',t.lower())
         if w in FREDDE:# gelida: niente urla, una risata corta dal naso
-            if emo=='risata' or r<16:return '[sarcastic] '+t+' [chuckle]',.75
+            if emo=='risata':return '[sarcastic] '+t+' [chuckle]',.72
             return ('[sarcastic] ' if r<70 else '[sigh] ' if r<80 and not gia else '')+t,.7
         if w in DOLCI:# allegra e spietata: il contrasto fa paura
-            if emo=='risata' or r<22:return '[happy] '+t+' [laugh]',.9
+            if emo=='risata':return '[happy] '+t+' [chuckle]',.8
             return ('[happy] ' if r<65 else '[sarcastic] ')+t,.85
         # spaccona: ride forte in faccia
-        if emo=='risata' or r<26:return ('[laugh] ' if r%2 and not gia else '[sarcastic] ')+t+('' if r%2 and not gia else ' [laugh]'),.95
+        if emo=='risata':return ('[sarcastic] ' if r<55 else '[happy] ')+t+' [chuckle]',.82
         return ('[angry] ' if r<48 else '[sarcastic] ' if r<82 else '[dramatic] ')+t,.9
     # gentile o normale: risatina, mai la risata grossa
     p={'risata':('[happy] ',' [chuckle]',.75),'gioia':('[happy] ','',.75),'sorriso':('','',.7),'dolce':('','',.6),'serena':('','',.6),'furba':('[sarcastic] ','',.75),'seria':('','',.65),'paura':('[fear] ','',.8),'choc':('[gasp] ','',.8),'sorpresa':('[surprised] ','',.8),'curiosa':('','',.75),'dubbio':('','',.7),'triste':('[sigh] ','',.65),'sospiro':('[sigh] ','',.65),'sollievo':('[sigh] ','',.7),'sforzo':('[groan] ','',.8),'schifata':('[sarcastic] ','',.85)}.get(emo)
     if not p:p=('[happy] ' if chiave in('g','r','j','d','s') and r<60 else '','',.72)
     return p[0]+t+p[1],p[2]
 RISE=dict(  # risate sole: cN cattive, gN gentili
- fredda=(['[chuckle] Hm. Hm hm. [chuckle]','[sarcastic] Ha. Ha. Ha. [chuckle]'],['[chuckle] Hm hm.','[happy] [chuckle]']),
- spaccona=(['[laugh] Ha ha ha ha ha! [laugh]','[sarcastic] Ah ha ha ha! [laugh] Ha ha!'],['[happy] [chuckle] Heh heh.','[chuckle] Ha ha.']),
- dolce=(['[laugh] Hee hee hee! Ha ha ha! [laugh]','[happy] Aha ha ha ha! [laugh]'],['[chuckle] Hee hee!','[happy] [chuckle] Hee hee.']))
+ fredda=(['[chuckle]','[chuckle]'],['[chuckle]','[chuckle]']),
+ spaccona=(['[laugh]','[laugh]'],['[chuckle]','[chuckle]']),
+ dolce=(['[laugh]','[laugh]'],['[chuckle]','[chuckle]']))
 def raccogli():
     R={}
     def m(w,t,emo=None,fonte='',ch=None):
@@ -61,7 +61,11 @@ def raccogli():
         if w in('io','bimbo','theo','bruno'):continue
         st='fredda' if w in FREDDE else 'dolce' if w in DOLCI else 'spaccona'
         for j in(0,1):
-            for tip,L in zip('cg',RISE[st]):R[firma(w,f'~{tip}{j}')]=[w,L[j],.95 if tip=='c' else .7,'']
+            for tip,L in zip('cg',RISE[st]):R[firma(w,f'~{tip}{j}')]=[w,L[j],.8 if tip=='c' else .7,'']
     return R
 if __name__=='__main__':
-    R=raccogli();json.dump(R,open(sys.argv[1],'w'),ensure_ascii=False);from collections import Counter;print(len(R),Counter((re.match(r'\[(\w+)',v[1]) or [0,'-'])[1] for v in R.values()))
+    R=raccogli();# i "ha ha ha" scritti, letti ad alta voce, suonano finti: al loro posto una risatina vera
+for v in R.values():
+    if len(v)>3 and v[3]:
+        t=re.sub(r"\b(?:ah|aha|ha|hee|heh)(?:[ ,-]+(?:ha|hee|heh)\b)+[!.]*",'[chuckle]',v[1],flags=re.I);t=re.sub(r'\[chuckle\](?:\s*\[chuckle\])+','[chuckle]',t);v[1]=t
+json.dump(R,open(sys.argv[1],'w'),ensure_ascii=False);from collections import Counter;print(len(R),Counter((re.match(r'\[(\w+)',v[1]) or [0,'-'])[1] for v in R.values()))
